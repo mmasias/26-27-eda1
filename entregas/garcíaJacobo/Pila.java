@@ -14,16 +14,27 @@ public class Pila {
 
     }
 
+    public Pila() {
+        primero = null;
+        console = new Console();
+        cantidad = 0;
+        capacidadMaxima = 1000;
+    }
+
     public void apilar(int valor) {
+        assert !this.estaLlena();
         Nodo nuevo = new Nodo(valor, primero);
         primero = nuevo;
+        cantidad++;
     }
 
     public int desapilar() {
         assert !this.estaVacia();
         int valor = primero.getValor();
         primero = primero.getSiguiente();
+        cantidad--;
         return valor;
+
     }
 
     public boolean estaVacia() {
@@ -39,5 +50,13 @@ public class Pila {
             actual = actual.getSiguiente();
         }
         console.writeln();
+    }
+
+    public boolean estaLlena() {
+        return cantidad == capacidadMaxima;
+    }
+
+    public int getCantidad() {
+        return cantidad;
     }
 }
