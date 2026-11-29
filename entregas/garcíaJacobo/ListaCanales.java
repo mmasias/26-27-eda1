@@ -6,4 +6,18 @@ public class ListaCanales {
     public ListaCanales() {
         this.cabeza = null;
     }
+
+    public void insertar(Canal canal) {
+        NodoCanal nuevo = new NodoCanal(canal, null);
+        if (cabeza == null) {
+            cabeza = nuevo;
+        } else {
+            NodoCanal auxiliar = cabeza;
+            while (auxiliar.getSiguiente() != null) {
+                auxiliar = auxiliar.getSiguiente();
+            }
+            auxiliar.setSiguiente(nuevo);
+        }
+
+    }
 }
