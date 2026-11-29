@@ -3,10 +3,14 @@ package entregas.garcíaJacobo;
 public class Pila {
     private Nodo primero;
     private Console console;
+    private int cantidad;
+    private int capacidadMaxima;
 
-    public Pila() {
+    public Pila(int capacidadMaxima) {
         primero = null;
         console = new Console();
+        this.capacidadMaxima = capacidadMaxima;
+        this.cantidad = 0;
 
     }
 
