@@ -78,5 +78,8 @@ public class MaquinaExpendedora {
 
         return rechazadas;
     }
+    public boolean tieneCambio(int cambio){
+        
+    }
 
 }
