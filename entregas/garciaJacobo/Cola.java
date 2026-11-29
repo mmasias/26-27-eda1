@@ -1,4 +1,3 @@
-
 public class Cola {
     private PilaBase entrada;
     private PilaBase salida;
@@ -23,9 +22,7 @@ public class Cola {
 
             }
         }
-        
         return salida.desapilar();
-
     }
 
     public boolean estaVacia() {

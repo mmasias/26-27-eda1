@@ -2,7 +2,7 @@ public class PilaBasePrueba {
 
     public static void main(String[] args) {
         PilaBase nuevaPila = new PilaBase();
-
+        
         nuevaPila.apilar(1);
         nuevaPila.apilar(2);
         nuevaPila.apilar(3);
@@ -14,6 +14,5 @@ public class PilaBasePrueba {
         nuevaPila.desapilar();
         nuevaPila.desapilar();
         nuevaPila.mostrar();
-
     }
 }

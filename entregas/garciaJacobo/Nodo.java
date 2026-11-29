@@ -1,6 +1,5 @@
 
 class Nodo {
-
     private int valor;
     private Nodo siguiente;
 

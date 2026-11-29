@@ -5,7 +5,6 @@ public class Pila {
 
     public Pila() {
         cola = new Cola();
-
     }
 
     public void apilar(int valor) {
@@ -21,7 +20,6 @@ public class Pila {
     }
 
     public int desapilar() {
-
         assert !estaVacia();
         return cola.desencolar();
     }

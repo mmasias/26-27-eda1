@@ -1,4 +1,3 @@
-
 class PilaBase {
     private Nodo primero;
     private Console console;
@@ -27,10 +26,10 @@ class PilaBase {
 
     public void mostrar() {
         Nodo actual = primero;
-          console.write("pila-> ");
-        while (actual!=null) {
+        console.write("pila-> ");
+        while (actual != null) {
 
-            console.write("["+actual.getValor()+"]");
+            console.write("[" + actual.getValor() + "]");
             actual = actual.getSiguiente();
         }
         console.writeln();
