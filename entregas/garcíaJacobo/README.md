@@ -35,3 +35,25 @@ Mi idea es tener un atributo `saldo` que vaya acumulando el dinero que introduce
 Cada vez que el usuario introduzca una moneda, actualizaré el saldo sumando su valor. Cuando se devuelva una moneda, restaré su valor.
 
 Así no tendré que recorrer toda la pila cada vez que quiera saber cuánto dinero lleva introducido el usuario.
+
+## 5. Gestión del cambio (2Think)
+
+Mi idea inicial era recorrer las pilas de monedas empezando por la moneda de mayor valor, es decir, la de 2 euros, y continuar hasta llegar a la de 5 céntimos.
+
+Para comprobar si tengo cambio utilizaré un método llamado `tieneCambio(int cambio)`, que consultará la cantidad de monedas que tiene cada pila sin necesidad de desapilar ninguna.
+
+Sin embargo, me he dado cuenta de que utilizar siempre la moneda de mayor valor puede dar problemas.
+
+Por ejemplo, si tengo que devolver 60 céntimos y dispongo de:
+
+- Una moneda de 50 céntimos.
+- Tres monedas de 20 céntimos.
+- Ninguna moneda de 10 ni de 5 céntimos.
+
+Si utilizo primero la moneda de 50 céntimos, me faltarían 10 céntimos que no podría devolver.
+
+En cambio, si utilizo las tres monedas de 20 céntimos, sí podría devolver el cambio completo.
+
+Por lo tanto, tendré que comprobar otras combinaciones de monedas antes de decidir que la máquina no tiene cambio.
+
+Si ninguna combinación es posible, cancelaré la compra y devolveré al cliente el dinero que había introducido, ya que no puedo dejar al cliente sin su cambio.
