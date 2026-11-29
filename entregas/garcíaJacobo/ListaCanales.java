@@ -20,4 +20,16 @@ public class ListaCanales {
         }
 
     }
+
+    public Canal buscar(int codigo) {
+        NodoCanal actual = cabeza;
+        while (actual != null) {
+            if (codigo == actual.getCanal().getCodigo()) {
+                return actual.getCanal();
+            } else {
+                actual = actual.getSiguiente();
+            }
+        }
+        return null;
+    }
 }
