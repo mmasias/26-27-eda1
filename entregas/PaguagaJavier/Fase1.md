@@ -6,19 +6,19 @@ Configuración de estantes: 6 filas en total con diferente capacidad de carriles
 
 Fila	Números visibles en las etiquetas
 
-Fila 1 (superior)	11, 12, 14, 16, 18, 19, 10
+Fila 1 (superior):	11, 12, 14, 16, 18, 19, 10
 
-Fila 2	21, 22, 23, 24, 25, 26, 27, 28, 29, 20
+Fila 2:	21, 22, 23, 24, 25, 26, 27, 28, 29, 20
 
-Fila 3	31, 32, 33, 34, 35, 36, 37, 38, 30
+Fila 3:	31, 32, 33, 34, 35, 36, 37, 38, 30
 
-Fila 4	41, 42, 44, 45, 47, 48, 40
+Fila 4:	41, 42, 44, 45, 47, 48, 40
 
-Fila 5	51, 52, 53, 54, 55, 56, 57, 58
+Fila 5:	51, 52, 53, 54, 55, 56, 57, 58
 
-Fila 6 (inferior)	61, 62, 63, 64, 65, 66, 67, 68, 69, 60
+Fila 6 (inferior):	61, 62, 63, 64, 65, 66, 67, 68, 69, 60
 
-Mecanismo de dispensación: Cada casilla contiene una fila de productos iguales sujetos por un resorte helicoidal. Al activarse, el resorte gira para empujar y dejar caer el producto frontal.
+Mecanismo de dispensación: Cada casilla contiene una cola de productos iguales sujetos por un resorte helicoidal. Al activarse, el resorte gira para empujar y dejar caer el producto frontal.
 
 Zona de recolección: Compartimento inferior con una puerta abatible simple (placa de empuje) para retirar el producto dispensado.
 
@@ -59,4 +59,10 @@ Lógica de pago con tarjeta (Lector contactless/chip):
 Si la maquina no logra dispersar el producto, sea porque esta atascado, el codigo es de un producto que no existe (como 13), la maquina no tenga el cambio necesario o ya se acabo del producto, el pedido es cancelado y se devuelve el si es efecctivo, con un aviso hacia el cliente de que se cancelo el pedido y una descripcion de porque.
 
 Si el la causa de error es algo mas especifico el cual la maquina lo logra identificar para las descripciones de problema que tiene, la descripcion que dara sera ¨por favor probar mas tarde¨.
+
+---
+
+[Ver diagrama de la máquina expendedora (PDF)](./imagenes/Diagrama.pdf)
+
+(si no funciona el enlace, la imagen se encuentra en carpeta Imagenes)
 
