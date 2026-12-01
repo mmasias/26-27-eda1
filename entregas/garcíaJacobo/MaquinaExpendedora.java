@@ -11,6 +11,12 @@ public class MaquinaExpendedora {
     private Pila monedas100;
     private Pila monedas200;
     private int saldo;
+    private int devolver200;
+    private int devolver100;
+    private int devolver50;
+    private int devolver20;
+    private int devolver10;
+    private int devolver5;
     private final int CAPACIDAD_MAXIMA = 10;
 
     public MaquinaExpendedora() {
@@ -96,6 +102,12 @@ public class MaquinaExpendedora {
                                 int total = m200 * 200 + m100 * 100 + m50 * 50 + m20 * 20 + m10 * 10 + m5 * 5;
 
                                 if (cambio == total) {
+                                    devolver200 = m200;
+                                    devolver100 = m100;
+                                    devolver50 = m50;
+                                    devolver20 = m20;
+                                    devolver10 = m10;
+                                    devolver5 = m5;
                                     return true;
                                 }
                             }
@@ -107,5 +119,23 @@ public class MaquinaExpendedora {
 
         return false;
     }
+
+    private void devolverCambio() {
+        extraerMonedas(monedas200, devolver200);
+        extraerMonedas(monedas100, devolver100);
+        extraerMonedas(monedas50, devolver50);
+        extraerMonedas(monedas20, devolver20);
+        extraerMonedas(monedas10, devolver10);
+        extraerMonedas(monedas5, devolver5);
+
+    }
+
+    private void extraerMonedas(Pila pila, int cantidad) {
+        for (int i = 0; i < cantidad; i++) {
+            pila.desapilar();
+        }
+    }
+
+    
 
 }
