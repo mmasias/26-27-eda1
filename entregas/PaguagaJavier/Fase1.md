@@ -62,7 +62,7 @@ Si el la causa de error es algo mas especifico el cual la maquina lo logra ident
 
 ---
 
-[Ver diagrama de la máquina expendedora (PDF)](./imagenes/Diagrama.pdf)
+[Ver diagrama de la máquina expendedora (PDF)](./Imagenes/Diagrama.pdf)
 
 (si no funciona el enlace, la imagen se encuentra en carpeta Imagenes)
 
