@@ -78,8 +78,34 @@ public class MaquinaExpendedora {
 
         return rechazadas;
     }
-    public boolean tieneCambio(int cambio){
-        
+
+    public boolean tieneCambio(int cambio) {
+        int disponibles200 = monedas200.getCantidad();
+        int disponibles100 = monedas100.getCantidad();
+        int disponibles50 = monedas50.getCantidad();
+        int disponibles20 = monedas20.getCantidad();
+        int disponibles10 = monedas10.getCantidad();
+        int disponibles5 = monedas5.getCantidad();
+        for (int m200 = 0; m200 <= disponibles200; m200++) {
+            for (int m100 = 0; m100 <= disponibles100; m100++) {
+                for (int m50 = 0; m50 <= disponibles50; m50++) {
+                    for (int m20 = 0; m20 <= disponibles20; m20++) {
+                        for (int m10 = 0; m10 <= disponibles10; m10++) {
+                            for (int m5 = 0; m5 <= disponibles5; m5++) {
+
+                                int total = m200 * 200 + m100 * 100 + m50 * 50 + m20 * 20 + m10 * 10 + m5 * 5;
+
+                                if (cambio == total) {
+                                    return true;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        return false;
     }
 
 }
