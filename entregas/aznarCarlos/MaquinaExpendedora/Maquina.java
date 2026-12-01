@@ -110,6 +110,21 @@ System.out.println("  VENDIDO: " + canal.producto() + " (" + unidad + ")");
     
 }
 
+      
+private void guardarBandeja() {
+        for (int i = 0; i < bandeja.tamano(); i++) {
+            Moneda moneda = (Moneda) bandeja.obtener(i);
+            TuboMonedas t = buscarTubo(moneda.valor());
+            if (t != null && t.apilar(moneda)) {
+                continue;
+            }
+            recaudacion.anadir(moneda);
+            System.out.println("  (tubo de " + euros(moneda.valor()) + " lleno: la moneda va a recaudacion)");
+        }
+        bandeja.vaciar();
+    
+}
+
 
 
 
