@@ -118,7 +118,7 @@ public class MaquinaExpendedora {
             break;
     }
 }
-    }
+    
 
     public int getSaldo() {
         return saldo;
@@ -139,7 +139,7 @@ public class MaquinaExpendedora {
             case 100:
                 return introducirMonedas(monedas100, valor, cantidad);
             case 200:
-                return introducirMonedas(monedas200, valor, cantidad);
+                return introducirMonedas(monedas200 , valor, cantidad);
             default:
                 return cantidad;
         }
@@ -158,6 +158,7 @@ public class MaquinaExpendedora {
 
         return rechazadas;
     }
+
 
     
     public boolean comprar(int codigo) {
@@ -196,6 +197,9 @@ public class MaquinaExpendedora {
 
 public boolean devolverCambio(int cambio) {
 
+    
+    public boolean devolverCambio(int cambio) {
+
     int cantidad200 = 0;
     int cantidad100 = 0;
     int cantidad50 = 0;
@@ -222,7 +226,6 @@ public boolean devolverCambio(int cambio) {
                                 cantidad20 = d;
                                 cantidad10 = e;
                                 cantidad5 = f;
-
                                 encontrado = true;
                             }
                         }
@@ -262,11 +265,12 @@ public boolean devolverCambio(int cambio) {
 
     return true;
 }
+}
 
 
 public void cancelarCompra() {
 
-    while (!monedasUsuario.estaVacia()) {
+while (!monedasUsuario.estaVacia()) {
         int moneda = monedasUsuario.desapilar();
         System.out.println("Moneda devuelta: " + moneda + " céntimos");
     }
@@ -281,30 +285,9 @@ public void cancelarCompra() {
     monedasUsuario200 = 0;
 
 }
-private boolean puedeDevolverCambio(int cambio) {
 
-    for (int a = 0; a <= monedas200.getCantidad(); a++) {
-        for (int b = 0; b <= monedas100.getCantidad(); b++) {
-            for (int c = 0; c <= monedas50.getCantidad(); c++) {
-                for (int d = 0; d <= monedas20.getCantidad(); d++) {
-                    for (int e = 0; e <= monedas10.getCantidad(); e++) {
-                        for (int f = 0; f <= monedas5.getCantidad(); f++) {
 
-                            int total = a * 200 + b * 100 + c * 50
-                                      + d * 20 + e * 10 + f * 5;
 
-                            if (total == cambio) {
-                                return true;
-                            }
-                        }
-                    }
-                }
-            }
-        }
-    }
-
-    return false;
-}
 private void guardarMonedasUsuario() {
 
     for (int i = 0; i < monedasUsuario5; i++) {
@@ -343,4 +326,4 @@ private void guardarMonedasUsuario() {
     monedasUsuario200 = 0;
 }
 
-
+}
