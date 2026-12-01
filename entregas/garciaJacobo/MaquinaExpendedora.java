@@ -122,18 +122,18 @@ public class MaquinaExpendedora {
     }
 
     private void devolverCambio() {
-        extraerMonedas(monedas200, devolver200);
-        extraerMonedas(monedas100, devolver100);
-        extraerMonedas(monedas50, devolver50);
-        extraerMonedas(monedas20, devolver20);
-        extraerMonedas(monedas10, devolver10);
-        extraerMonedas(monedas5, devolver5);
-
+        extraerMonedas(monedas200, devolver200, 200);
+        extraerMonedas(monedas100, devolver100, 100);
+        extraerMonedas(monedas50, devolver50, 50);
+        extraerMonedas(monedas20, devolver20, 20);
+        extraerMonedas(monedas10, devolver10, 10);
+        extraerMonedas(monedas5, devolver5, 5);
     }
 
-    private void extraerMonedas(Pila pila, int cantidad) {
+    private void extraerMonedas(Pila pila, int cantidad, int valor) {
         for (int i = 0; i < cantidad; i++) {
             pila.desapilar();
+            console.writeln("Moneda devuelta: " + valor + " centimos");
         }
     }
 
