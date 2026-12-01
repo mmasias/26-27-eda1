@@ -198,7 +198,7 @@ public class MaquinaExpendedora {
 public boolean devolverCambio(int cambio) {
 
     
-    public boolean devolverCambio(int cambio) {
+    
 
     int cantidad200 = 0;
     int cantidad100 = 0;
@@ -265,7 +265,7 @@ public boolean devolverCambio(int cambio) {
 
     return true;
 }
-}
+
 
 
 public void cancelarCompra() {
@@ -327,3 +327,4 @@ private void guardarMonedasUsuario() {
 }
 
 }
+

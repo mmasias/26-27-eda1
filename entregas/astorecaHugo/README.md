@@ -32,7 +32,7 @@ La utilizamos para guardar los productos porque queremos que salga primero el qu
 
 **Pila:**
 
-La utilizamos para guardar las monedas de la máquina que se utilizarán para devolver el cambio. Tendremos una pila diferente para cada tipo de moneda.
+La utilizamos para guardar las monedas de la máquina que se utilizarán para devolver el cambio. Tendremos una pila diferente para cada tipo de moneda. También la utilizamos para guardar las monedas que introduce el usuario, de manera que la última moneda introducida será la primera en devolverse si cancela la operación
 
 ### ¿Por qué no utilizamos árboles?
 
