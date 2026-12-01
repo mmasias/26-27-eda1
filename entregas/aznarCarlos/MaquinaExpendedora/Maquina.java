@@ -24,4 +24,9 @@ class Maquina {
         
 
     }
+    bandeja.anadir(new Moneda(valor));
+        saldo += valor;
+        System.out.println("  Insertada " + euros(valor) + " | saldo: " + euros(saldo));
+    }
+
 }
