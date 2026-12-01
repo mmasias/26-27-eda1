@@ -41,5 +41,23 @@ boolean seleccionar(int codigo) {
         
 
     }
+    
+      
+if (canal.cantidad() == 0) {
+            System.out.println("  RECHAZADO: " + canal.producto() + " agotado. Saldo conservado.");
+            return false;
+        }
+        if (saldo < canal.precio()) {
+            System.out.println("  RECHAZADO: faltan " + euros(canal.precio() - saldo) + ". Saldo se mantiene");
+            return false;
+        }
+        int[] plan = planificarCambio(saldo - canal.precio());
+
+if (plan == null) {
+            System.out.println("  RECHAZADO: no hay monedas para dar " + euros(saldo - canal.precio())
+                    + " de cambio. Saldo mantenido.");
+            return false;
+        }
+
 
 }
