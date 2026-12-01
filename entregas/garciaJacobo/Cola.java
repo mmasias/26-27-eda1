@@ -1,5 +1,3 @@
-package entregas.garcíaJacobo;
-
 
 public class Cola {
     private Nodo primero;

@@ -1,4 +1,3 @@
-package entregas.garcíaJacobo;
 
 public class Canal {
     private int codigo;

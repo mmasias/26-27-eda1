@@ -1,4 +1,3 @@
-package entregas.garcíaJacobo;
 
 public class MaquinaExpendedora {
 
@@ -160,5 +159,96 @@ public class MaquinaExpendedora {
                 localizador.reponer(1);
             }
         }
+    }
+
+    public boolean comprar(int codigo) {
+
+        Canal canal = canales.buscar(codigo);
+
+        if (canal == null) {
+            console.writeln("El canal no existe");
+            cancelarCompra();
+            return false;
+        }
+
+        if (canal.estaAgotado()) {
+            console.writeln("El canal esta agotado");
+            cancelarCompra();
+            return false;
+        }
+
+        if (saldo < canal.getPrecio()) {
+            console.writeln("Saldo insuficiente");
+            return false;
+        }
+
+        int cambio = saldo - canal.getPrecio();
+
+        if (!tieneCambio(cambio)) {
+            console.writeln("No hay cambio suficiente");
+            cancelarCompra();
+            return false;
+        }
+
+        canal.dispensar();
+
+        console.writeln("Producto dispensado: " + canal.getNombre());
+
+        devolverCambio();
+        guardarMonedasUsuario();
+
+        saldo = 0;
+
+        return true;
+    }
+
+    private void guardarMonedasUsuario() {
+        Pila monedasRechazadas = new Pila();
+
+        while (!monedasUsuario.estaVacia()) {
+            int valor = monedasUsuario.desapilar();
+
+            int rechazadas = reponerMonedas(valor, 1);
+
+            if (rechazadas > 0) {
+                monedasRechazadas.apilar(valor);
+            }
+        }
+
+        while (!monedasRechazadas.estaVacia()) {
+            int valor = monedasRechazadas.desapilar();
+            console.writeln("Moneda devuelta: " + valor + " centimos");
+        }
+    }
+
+    public void mostrarEstado() {
+        console.writeln("\n========== ESTADO DE LA MAQUINA ==========");
+
+        console.writeln("Saldo del cliente: " + saldo + " centimos");
+
+        console.writeln("\n--- RESERVAS DE MONEDAS ---");
+
+        console.writeln("Monedas de 2 euros:");
+        monedas200.mostrar();
+
+        console.writeln("Monedas de 1 euro:");
+        monedas100.mostrar();
+
+        console.writeln("Monedas de 50 centimos:");
+        monedas50.mostrar();
+
+        console.writeln("Monedas de 20 centimos:");
+        monedas20.mostrar();
+
+        console.writeln("Monedas de 10 centimos:");
+        monedas10.mostrar();
+
+        console.writeln("Monedas de 5 centimos:");
+        monedas5.mostrar();
+
+        console.writeln("\n--- MONEDAS DEL CLIENTE ---");
+        monedasUsuario.mostrar();
+
+        console.writeln("==========================================");
     }
 }

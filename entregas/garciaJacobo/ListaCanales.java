@@ -1,4 +1,3 @@
-package entregas.garcíaJacobo;
 
 public class ListaCanales {
     private NodoCanal cabeza;

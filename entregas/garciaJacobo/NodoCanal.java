@@ -1,5 +1,3 @@
-package entregas.garcíaJacobo;
-
 public class NodoCanal {
     private Canal canal;
     private NodoCanal siguiente;
