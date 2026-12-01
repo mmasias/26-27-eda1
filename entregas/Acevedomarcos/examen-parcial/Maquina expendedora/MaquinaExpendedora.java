@@ -111,3 +111,49 @@ private int[] calcularCambio(int cambio) {
         cantidades[posicion]++;
     }
 }
+public boolean comprar(int codigo) {
+    Canal canal = canales.buscar(codigo);
+
+    if (canal == null) {
+        System.out.println("Codigo inexistente");
+        return false;
+    }
+
+    if (canal.estaAgotado()) {
+        System.out.println("Canal agotado");
+        return false;
+    }
+
+    if (saldo < canal.getPrecio()) {
+        System.out.println("Saldo insuficiente");
+        return false;
+    }
+
+    int[] cambio = calcularCambio(saldo - canal.getPrecio());
+
+    if (cambio == null) {
+        System.out.println("No hay cambio exacto");
+        cancelarCompra();
+        return false;
+    }
+
+    System.out.println(
+        "Producto: " + canal.getNombre() +
+        ", unidad " + canal.dispensar()
+    );
+
+    for (int i = 0; i < 6; i++) {
+        for (int j = 0; j < cambio[i]; j++) {
+            System.out.println(
+                "Cambio: " + tubos[i].desapilar()
+            );
+        }
+    }
+
+    while (!monedasUsuario.estaVacia()) {
+        guardarMoneda(monedasUsuario.desapilar());
+    }
+
+    saldo = 0;
+    return true;
+}
