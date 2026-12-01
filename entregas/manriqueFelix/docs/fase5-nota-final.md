@@ -1,0 +1,15 @@
+# Fase 5: Nota final
+
+Para cerrar la entrega se ha optado por mantener únicamente el núcleo obligatorio funcionando de forma completa y coherente con la tabla de modelado, sin añadir extensiones que compliquen el diseño innecesariamente.
+
+## 1. ¿Qué decisiones de modelado se cambiaron o ajustaron al implementar?
+
+- **Representación del dinero en céntimos (`int`):** En la fase de observación y modelado los precios y monedas se pensaron en euros (`1,30€`, `0,50€`, `0,20€`). Al empezar a programar el cálculo del cambio se vio rápidamente que usar `double` introducía errores de precisión en las restas decimales. Se decidió trabajar internamente siempre en céntimos con enteros (`130`, `50`, `20`) y formatear a euros únicamente al imprimir por consola.
+- **Una única clase `PilaMonedas` con capacidad configurable:** En la tabla de la Fase 2 los tubos de cambio (con tope máximo), las monedas en curso y la caja sobrante (sin tope) aparecen como tres elementos distintos del dominio. Al implementar, en lugar de crear dos o tres clases de pila casi idénticas, se unificaron en una sola `PilaMonedas` que recibe su `capacidadMaxima` en el constructor (usando `-1` cuando no tiene límite).
+- **Simulación previa del cambio antes de mover monedas:** Inicialmente el flujo parecía tan simple como guardar las monedas insertadas y sacar el cambio. Al codificar `seleccionarCanal`, quedó claro que si se volcaban las monedas a los tubos antes de comprobar si había cambio suficiente, un fallo dejaría el monedero en un estado inconsistente. Por eso `calcularCambio` primero calcula el plan de monedas a extraer sin tocar ninguna pila, y solo si hay cambio exacto se confirman el ingreso, la entrega del producto y la devolución.
+
+## 2. ¿Qué decisiones se mantuvieron aunque costaran más trabajo?
+
+- **Separar las `monedasEnCurso` de los tubos de cambio hasta confirmar la venta:** Habría sido mucho más corto llevar solo un entero `saldoActual` y meter cada moneda directamente en su tubo al insertarla. Sin embargo, mantener una pila separada para las monedas en curso obligó a gestionar el volcado posterior y el desbordamiento hacia la `cajaSobrante`, pero a cambio garantiza una regla clave de la realidad: si el usuario cancela o no hay cambio, recupera exactamente las mismas monedas que introdujo sin alterar los tubos.
+- **Respetar al pie de la letra las estructuras propias sin colecciones de Java ni recursión:** Implementar `ListaCanales`, `ColaProductos` y `PilaMonedas` desde cero con nodos enlazados lleva más código que apoyarse en `ArrayList` o `LinkedList`, pero obliga a que cada estructura exponga únicamente las operaciones que tienen sentido en la máquina (por ejemplo, impedir sacar un producto del medio de un canal).
+- **Mantener fuera el Árbol:** Aunque habría sido tentador forzar un árbol en el núcleo para "usar todas las estructuras", se mantuvo la decisión de la Fase 2 de usar `ListaCanales` porque los códigos de los canales (`33`, `45`, `23`) son planos y no tienen jerarquía real sin un menú de categorías.
