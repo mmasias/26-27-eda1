@@ -64,3 +64,20 @@ public void reponerMonedas(int valor, int cantidad) {
         guardarMoneda(valor);
     }
 }
+public void cancelarCompra() {
+    while (!monedasUsuario.estaVacia()) {
+        System.out.println(
+            "Moneda devuelta: " + monedasUsuario.desapilar()
+        );
+    }
+
+    saldo = 0;
+}
+
+public int getSaldo() {
+    return saldo;
+}
+
+public int getDepositoAuxiliar() {
+    return depositoAuxiliar;
+}
