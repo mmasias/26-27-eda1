@@ -125,6 +125,29 @@ private void guardarBandeja() {
     
 }
 
+      
+private Canal buscarCanal(int codigo) {
+        for (int i = 0; i < canales.tamano(); i++) {
+            Canal c = (Canal) canales.obtener(i);
+            if (c.codigo() == codigo) {
+                return c;
+            }
+        }
+        return null;
+    }
+
+    private TuboMonedas buscarTubo(int valor) {
+        for (int i = 0; i < tubos.tamano(); i++) {
+            TuboMonedas t = (TuboMonedas) tubos.obtener(i);
+            if (t.valor() == valor) {
+                return t;
+            }
+        }
+        return null;
+    
+}
+
+
 
 
 
