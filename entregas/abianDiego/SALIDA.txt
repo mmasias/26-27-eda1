@@ -1,0 +1,57 @@
+
+--- Venta normal: lo repuesto el dia 1 sale antes que lo del dia 2 ---
+Mete 200. Saldo: 200
+Pulsa 33
+  Sale Agua del dia 1
+  Cambio: 100
+Mete 100. Saldo: 100
+Pulsa 33
+  Sale Agua del dia 1
+Mete 100. Saldo: 100
+Pulsa 33
+  Sale Agua del dia 2
+
+--- Saldo insuficiente ---
+Mete 50. Saldo: 50
+Pulsa 33
+  Faltan 50. Saldo: 50
+Mete 50. Saldo: 100
+Pulsa 33
+  Sale Agua del dia 2
+
+--- Canal agotado ---
+Mete 100. Saldo: 100
+Pulsa 12
+  No quedan unidades. Saldo: 100
+  Devuelve: 100
+
+--- Codigo inexistente ---
+Mete 50. Saldo: 50
+Pulsa 99
+  Ese codigo no existe. Saldo: 50
+  Devuelve: 50
+
+--- Cancelar a mitad de operacion ---
+Mete 50. Saldo: 50
+Mete 20. Saldo: 70
+Mete 1 -> moneda no aceptada
+Mete 100. Saldo: 170
+  Devuelve: 100 20 50
+
+--- Sin monedas para el cambio ---
+Mete 200. Saldo: 200
+Pulsa 21
+  No hay cambio, no se vende
+  Devuelve: 200
+
+--- Tubo de monedas lleno ---
+Mete 200. Saldo: 200
+Pulsa 50
+  Sale Bocadillo del dia 1
+  Tubo de 200 lleno: va a la caja de sobrantes
+
+--- 2Think: hay que devolver 80 y hay cuatro de 20, pero se empieza por la de 50 ---
+Mete 200. Saldo: 200
+Pulsa 70
+  No hay cambio, no se vende
+  Devuelve: 200
