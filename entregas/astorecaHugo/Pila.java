@@ -57,4 +57,8 @@ public class Pila {
     public int getCantidad() {
         return cantidad;
     }
+    public int verTope() {
+        assert !estaVacia();
+        return primero.getValor();
+}
 }
