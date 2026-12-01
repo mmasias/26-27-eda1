@@ -58,6 +58,29 @@ if (plan == null) {
                     + " de cambio. Saldo mantenido.");
             return false;
         }
+        
+
+
+    String unidad = canal.dispensar();
+    Lista cambio = sacarCambio(plan);
+
+    guardarBandeja();
+
+System.out.println("  VENDIDO: " + canal.producto() + " (" + unidad + ")");
+        System.out.println("  Cambio: " + texto(cambio));
+        saldo = 0;
+        return true;
+    }
+
+    Lista cancelar() {
+        Lista devueltas = new Lista();
+        for (int i = 0; i < bandeja.tamano(); i++) devueltas.anadir(bandeja.obtener(i));
+        bandeja.vaciar();
+        saldo = 0;
+        System.out.println("  CANCELADO: devuelve " + texto(devueltas));
+        return devueltas;
+    }
+
 
 
 }
