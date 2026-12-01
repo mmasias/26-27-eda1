@@ -1,4 +1,3 @@
-
 public class Canal {
 
     private int codigo;
