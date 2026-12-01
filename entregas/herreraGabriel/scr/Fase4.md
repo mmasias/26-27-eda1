@@ -1,4 +1,4 @@
-# Fase 4: casos límite
+# Fase 4
  
 Se ejecutan con ` CasosLimite`.
  
