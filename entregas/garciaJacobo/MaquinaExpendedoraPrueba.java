@@ -1,79 +1,101 @@
+
 public class MaquinaExpendedoraPrueba {
 
     public static void main(String[] args) {
 
         Console console = new Console();
-        MaquinaExpendedora maquina = new MaquinaExpendedora();
 
         console.writeln("\n==========================================");
-        console.writeln("       MAQUINA EXPENDEDORA - PRUEBA");
+        console.writeln("       PRUEBAS MAQUINA EXPENDEDORA");
         console.writeln("==========================================");
 
-        console.writeln("\n--- 1. CREACION DE CANALES ---");
+        console.writeln("\n========== PRUEBA 1: SALDO INSUFICIENTE ==========");
 
-        Canal agua = new Canal(33, 100, "Agua");
-        Canal chetos = new Canal(45, 150, "Chetos");
+        MaquinaExpendedora maquina1 = new MaquinaExpendedora();
 
-        maquina.añadirCanal(agua);
-        maquina.añadirCanal(chetos);
+        Canal agua1 = new Canal(33, 100, "Agua");
+        maquina1.añadirCanal(agua1);
+        maquina1.reponerCanal(33, 5);
 
-        console.writeln("Canal 33: Agua - 100 centimos");
-        console.writeln("Canal 45: Chetos - 150 centimos");
+        maquina1.insertarMoneda(50);
 
-        console.writeln("\n--- 2. REPOSICION DE PRODUCTOS ---");
+        console.writeln("Precio: 100 centimos");
+        console.writeln("Saldo: 50 centimos");
 
-        maquina.reponerCanal(33, 5);
-        maquina.reponerCanal(45, 5);
+        maquina1.comprar(33);
+        maquina1.mostrarEstado();
 
-        console.writeln("Agua: 5 unidades");
-        console.writeln("Chetos: 5 unidades");
+        console.writeln("\n========== PRUEBA 2: CANAL AGOTADO ==========");
 
-        console.writeln("\n--- 3. REPOSICION DE MONEDAS ---");
+        MaquinaExpendedora maquina2 = new MaquinaExpendedora();
 
-        maquina.reponerMonedas(50, 5);
-        maquina.reponerMonedas(20, 5);
-        maquina.reponerMonedas(10, 5);
+        Canal agua2 = new Canal(33, 100, "Agua");
+        maquina2.añadirCanal(agua2);
 
-        console.writeln("5 monedas de 50 centimos");
-        console.writeln("5 monedas de 20 centimos");
-        console.writeln("5 monedas de 10 centimos");
+        maquina2.insertarMoneda(100);
+        maquina2.comprar(33);
+        maquina2.mostrarEstado();
 
-        console.writeln("\n--- 4. ESTADO INICIAL ---");
+        console.writeln("\n========== PRUEBA 3: CODIGO INEXISTENTE ==========");
 
-        maquina.mostrarEstado();
+        MaquinaExpendedora maquina3 = new MaquinaExpendedora();
 
-        console.writeln("\n--- 5. INSERTAR MONEDAS ---");
+        Canal agua3 = new Canal(33, 100, "Agua");
+        maquina3.añadirCanal(agua3);
+        maquina3.reponerCanal(33, 5);
 
-        maquina.insertarMoneda(100);
-        console.writeln("Cliente introduce 100 centimos");
+        maquina3.insertarMoneda(100);
+        maquina3.comprar(99);
+        maquina3.mostrarEstado();
 
-        maquina.insertarMoneda(50);
-        console.writeln("Cliente introduce 50 centimos");
+        console.writeln("\n========== PRUEBA 4: SIN CAMBIO ==========");
 
-        maquina.mostrarEstado();
+        MaquinaExpendedora maquina4 = new MaquinaExpendedora();
 
-        console.writeln("\n--- 6. REALIZAR COMPRA ---");
+        Canal agua4 = new Canal(33, 100, "Agua");
+        maquina4.añadirCanal(agua4);
+        maquina4.reponerCanal(33, 5);
 
-        console.writeln("Producto seleccionado: Agua");
+        maquina4.insertarMoneda(100);
+        maquina4.insertarMoneda(50);
+
         console.writeln("Precio: 100 centimos");
         console.writeln("Saldo: 150 centimos");
+        console.writeln("Reservas de monedas vacias");
 
-        boolean compraRealizada = maquina.comprar(33);
+        maquina4.comprar(33);
+        maquina4.mostrarEstado();
 
-        console.writeln("\n--- 7. RESULTADO DE LA COMPRA ---");
+        console.writeln("\n========== PRUEBA 5: TUBO LLENO ==========");
 
-        if (compraRealizada) {
-            console.writeln("COMPRA REALIZADA CORRECTAMENTE");
-        } else {
-            console.writeln("COMPRA NO REALIZADA");
-        }
+        MaquinaExpendedora maquina5 = new MaquinaExpendedora();
 
-        console.writeln("\n--- 8. ESTADO FINAL DE LA MAQUINA ---");
+        int rechazadas = maquina5.reponerMonedas(50, 12);
 
-        maquina.mostrarEstado();
+        console.writeln("Se intentan introducir 12 monedas de 50 centimos");
+        console.writeln("Capacidad maxima: 10");
+        console.writeln("Monedas rechazadas: " + rechazadas);
+
+        maquina5.mostrarEstado();
+
+        console.writeln("\n========== PRUEBA 6: CANCELAR COMPRA ==========");
+
+        MaquinaExpendedora maquina6 = new MaquinaExpendedora();
+
+        maquina6.insertarMoneda(100);
+        maquina6.insertarMoneda(50);
+
+        console.writeln("El cliente introduce 150 centimos");
+
+        maquina6.mostrarEstado();
+
+        console.writeln("\nEl cliente cancela la compra");
+
+        maquina6.cancelarCompra();
+        maquina6.mostrarEstado();
 
         console.writeln("\n==========================================");
-        console.writeln("             FIN DE LA PRUEBA");
+        console.writeln("          FIN DE TODAS LAS PRUEBAS");
         console.writeln("==========================================");
     }
 }
