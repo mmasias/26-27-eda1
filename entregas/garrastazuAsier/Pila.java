@@ -1,4 +1,5 @@
 package entregas.garrastazuAsier;
+
 public class Pila {
 
     private Object[] elementos;
@@ -13,14 +14,18 @@ public class Pila {
         if (cima < elementos.length) {
             elementos[cima] = elemento;
             cima++;
+        } else {
+            System.out.println("La pila esta llena.");
         }
     }
 
     public Object desapilar() {
         if (!estaVacia()) {
             cima--;
+
             Object elemento = elementos[cima];
             elementos[cima] = null;
+
             return elemento;
         }
 
@@ -34,6 +39,8 @@ public class Pila {
     public int getCantidad() {
         return cima;
     }
-}
-    
 
+    public boolean estaLlena() {
+        return cima == elementos.length;
+    }
+}

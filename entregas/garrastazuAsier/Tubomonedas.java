@@ -1,13 +1,11 @@
 package entregas.garrastazuAsier;
 
-public class Tubomonedas {
-
 
     private double valorMoneda;
     private Pila monedas;
     private int capacidad;
 
-    public void TuboMonedas(double valorMoneda, int capacidad) {
+    public TuboMonedas(double valorMoneda, int capacidad) {
         this.valorMoneda = valorMoneda;
         this.capacidad = capacidad;
         this.monedas = new Pila(capacidad);
@@ -18,31 +16,27 @@ public class Tubomonedas {
     }
 
     public boolean estaLleno() {
-        return monedas.getCantidad() >= capacidad;
+        return monedas.estaLlena();
     }
 
     public boolean estaVacio() {
         return monedas.estaVacia();
     }
 
-    public void guardarMoneda(Moneda moneda) {
+    public boolean guardarMoneda(Moneda moneda) {
 
-        if (!estaLleno()) {
-            monedas.apilar(moneda);
+        if (estaLleno()) {
+            return false;
         }
+
+        monedas.apilar(moneda);
+        return true;
     }
 
     public Moneda sacarMoneda() {
-
-        if (!monedas.estaVacia()) {
-            return (Moneda) monedas.desapilar();
-        }
-
-        return null;
+        return (Moneda) monedas.desapilar();
     }
 
     public int getCantidad() {
         return monedas.getCantidad();
     }
-
-}

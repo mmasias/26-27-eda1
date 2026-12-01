@@ -1,4 +1,5 @@
 package entregas.garrastazuAsier;
+
 public class Producto {
 
     private String codigo;
@@ -25,8 +26,8 @@ public class Producto {
 
     @Override
     public String toString() {
-        return codigo + " - " + nombre + " - " + precio + " €";
+        return codigo + " - " + nombre + " - "
+                + String.format("%.2f", precio) + " €";
     }
 }
-    
 

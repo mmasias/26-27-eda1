@@ -10,12 +10,20 @@ public class Lista {
     }
 
     public void insertar(Object elemento) {
-        elementos[cantidad] = elemento;
-        cantidad++;
+        if (cantidad < elementos.length) {
+            elementos[cantidad] = elemento;
+            cantidad++;
+        } else {
+            System.out.println("La lista esta llena.");
+        }
     }
 
     public Object obtener(int posicion) {
-        return elementos[posicion];
+        if (posicion >= 0 && posicion < cantidad) {
+            return elementos[posicion];
+        }
+
+        return null;
     }
 
     public int getCantidad() {

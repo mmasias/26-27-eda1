@@ -8,8 +8,13 @@ public class Saldo {
         monedas = new Pila(capacidad);
     }
 
-    public void insertarMoneda(Moneda moneda) {
+    public boolean insertarMoneda(Moneda moneda) {
+        if (monedas.estaLlena()) {
+            return false;
+        }
+
         monedas.apilar(moneda);
+        return true;
     }
 
     public double calcularTotal() {
@@ -32,17 +37,20 @@ public class Saldo {
         return total;
     }
 
-    public void devolverSaldo() {
-
-        while (!monedas.estaVacia()) {
-            Moneda moneda = (Moneda) monedas.desapilar();
-
-            System.out.println("Devolviendo " + moneda);
-        }
+    public Moneda sacarMoneda() {
+        return (Moneda) monedas.desapilar();
     }
 
     public boolean estaVacio() {
         return monedas.estaVacia();
     }
 
+    public void devolverSaldo() {
+
+        while (!monedas.estaVacia()) {
+            Moneda moneda = sacarMoneda();
+
+            System.out.println("Devolviendo " + moneda);
+        }
+    }
 }

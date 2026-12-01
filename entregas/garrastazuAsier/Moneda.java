@@ -1,7 +1,5 @@
 package entregas.garrastazuAsier;
-
 public class Moneda {
-
 
     private double valor;
 
@@ -14,7 +12,6 @@ public class Moneda {
     }
 
     public String toString() {
-        return valor + " €";
+        return String.format("%.2f", valor) + " €";
     }
 }
-

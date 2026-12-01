@@ -18,6 +18,8 @@ public class Cola {
             elementos[ultimo] = elemento;
             ultimo = (ultimo + 1) % elementos.length;
             cantidad++;
+        } else {
+            System.out.println("La cola esta llena.");
         }
     }
 
@@ -39,8 +41,11 @@ public class Cola {
         return cantidad == 0;
     }
 
+    public boolean estaLlena() {
+        return cantidad == elementos.length;
+    }
+
     public int getCantidad() {
         return cantidad;
     }
 }
-

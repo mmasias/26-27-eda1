@@ -1,5 +1,4 @@
 package entregas.garrastazuAsier;
-
 public class Canal {
 
     private String codigo;
@@ -36,10 +35,10 @@ public class Canal {
         return unidades.getCantidad();
     }
 
+
     public String toString() {
         return codigo + " - "
                 + producto.getNombre()
-                + " - Stock: "
-                + getCantidad();
+                + " - Stock: " + getCantidad();
     }
 }
