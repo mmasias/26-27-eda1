@@ -80,6 +80,23 @@ System.out.println("  VENDIDO: " + canal.producto() + " (" + unidad + ")");
         System.out.println("  CANCELADO: devuelve " + texto(devueltas));
         return devueltas;
     }
+    
+
+      private int[] planificarCambio(int importe) {
+        int[] plan = new int[tubos.tamano()];
+        for (int i = 0; i < tubos.tamano(); i++) {
+            TuboMonedas t = (TuboMonedas) tubos.obtener(i);
+            int n = importe / t.valor();
+            if (n > t.cantidad()) {
+                n = t.cantidad();
+            }
+            plan[i] = n;
+            importe -= n * t.valor();
+        }
+        return importe == 0 ? plan : null;
+    
+}
+
 
 
 
