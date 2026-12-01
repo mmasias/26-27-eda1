@@ -98,6 +98,20 @@ System.out.println("  VENDIDO: " + canal.producto() + " (" + unidad + ")");
 }
 
 
+      private Lista sacarCambio(int[] plan) {
+        Lista cambio = new Lista();
+        for (int i = 0; i < plan.length; i++) {
+            TuboMonedas t = (TuboMonedas) tubos.obtener(i);
+            for (int k = 0; k < plan[i]; k++) {
+                cambio.anadir(t.desapilar());
+            }
+        }
+        return cambio;
+    
+}
+
+
+
 
 
 }
