@@ -26,14 +26,19 @@ public class Canal {
         return unidades.estaVacia();
     }
 
-    public int getCodigo(){
+    public int getCodigo() {
         return codigo;
     }
-    public int getPrecio(){
+
+    public int getPrecio() {
         return precio;
     }
 
-    public String getNombre(){
+    public String getNombre() {
         return nombre;
+    }
+
+    public int getCantidadUnidades() {
+        return unidades.getCantidad();
     }
 }
