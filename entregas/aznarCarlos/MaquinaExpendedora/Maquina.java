@@ -6,3 +6,22 @@ class Maquina {
     private final Lista bandeja = new Lista();
     private final Lista recaudacion = new Lista();
     private int saldo;
+
+
+      void anadirCanal(Canal c) {
+        canales.anadir(c);
+    }
+
+ 
+    void anadirTubo(TuboMonedas t) {
+        tubos.anadir(t);
+    }
+
+    void insertarMoneda(int valor) {
+        if (!esValida(valor)) {
+            System.out.println("  Moneda no válida (" + euros(valor) + "), devuelta.");
+            return;
+        
+
+    }
+}
