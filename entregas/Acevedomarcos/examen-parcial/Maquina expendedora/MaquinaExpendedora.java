@@ -29,3 +29,38 @@ public class MaquinaExpendedora {
         return -1;
     }
 }
+public void insertarMoneda(int valor) {
+    if (buscarTubo(valor) == -1) {
+        System.out.println("Moneda no aceptada");
+        return;
+    }
+
+    monedasUsuario.apilar(valor);
+    saldo += valor;
+
+    System.out.println("Saldo: " + saldo);
+}
+
+private void guardarMoneda(int valor) {
+    int i = buscarTubo(valor);
+
+    if (tubos[i].getCantidad() < CAPACIDAD) {
+        tubos[i].apilar(valor);
+    } else {
+        depositoAuxiliar += valor;
+
+        System.out.println(
+            "Tubo lleno: " + valor + " al deposito auxiliar"
+        );
+    }
+}
+
+public void reponerMonedas(int valor, int cantidad) {
+    if (buscarTubo(valor) == -1) {
+        return;
+    }
+
+    for (int i = 0; i < cantidad; i++) {
+        guardarMoneda(valor);
+    }
+}
