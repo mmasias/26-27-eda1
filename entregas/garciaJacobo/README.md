@@ -57,3 +57,34 @@ En cambio, si utilizo las tres monedas de 20 céntimos, sí podría devolver el 
 Por lo tanto, tendré que comprobar otras combinaciones de monedas antes de decidir que la máquina no tiene cambio.
 
 Si ninguna combinación es posible, cancelaré la compra y devolveré al cliente el dinero que había introducido, ya que no puedo dejar al cliente sin su cambio.
+# Nota final – Máquinas expendedoras
+
+## 1. Decisiones de modelado que cambié al implementar
+
+Durante la implementación tuve que adaptar algunas decisiones iniciales para conseguir que la máquina funcionara correctamente.
+
+Una de las principales dificultades fue la gestión del cambio. Mi primera idea era utilizar directamente las monedas de mayor valor para devolver el dinero. Sin embargo, me di cuenta de que esta solución no siempre encontraba una combinación válida, aunque la máquina tuviera monedas suficientes.
+
+Por este motivo, cambié el planteamiento e implementé el método `tieneCambio(int cambio)`, que comprueba diferentes combinaciones de monedas hasta encontrar una que permita devolver la cantidad exacta.
+
+También añadí varios métodos auxiliares, como `introducirMonedas()`, `extraerMonedas()` y `devolverCambio()`, para evitar repetir código y separar las responsabilidades de cada operación.
+
+Otra adaptación fue incorporar métodos para consultar las unidades disponibles de cada canal y mostrar el estado de la máquina durante las pruebas.
+
+Por último, quedó pendiente la gestión de las monedas que no caben en las reservas cuando se completa una compra. Aunque el método `reponerMonedas()` permite detectar cuántas monedas han sido rechazadas, no he terminado de implementar su devolución al usuario en esa situación. Por tanto, lo dejo indicado como una limitación del proyecto.
+
+## 2. Decisiones que mantuve durante la implementación
+
+Mantuve la utilización de una cola para almacenar los productos de cada canal, porque quería respetar el orden de reposición. De esta manera, el producto que lleva más tiempo dentro de la máquina es el primero que sale.
+
+También mantuve una lista enlazada para almacenar los canales, ya que necesitaba poder recorrerlos y buscar un canal mediante su código.
+
+Para las monedas mantuve una pila independiente para cada denominación, evitando mezclar monedas de diferentes valores. Además, utilicé otra pila para guardar las monedas introducidas por el usuario, lo que permite devolverlas cuando cancela una compra.
+
+Por último, mantuve el atributo `saldo` para conocer directamente cuánto dinero ha introducido el usuario, sin tener que recorrer toda la pila cada vez que necesito consultar su importe.
+
+## 3. Conclusión
+
+La parte que más me costó fue implementar la comprobación del cambio, porque tuve que entender cómo probar diferentes combinaciones de monedas sin modificar las pilas de la máquina.
+
+Con este proyecto he aprendido que elegir una estructura de datos no consiste solamente en saber utilizarla, sino en entender qué comportamiento necesito representar y justificar por qué esa estructura es la adecuada.
