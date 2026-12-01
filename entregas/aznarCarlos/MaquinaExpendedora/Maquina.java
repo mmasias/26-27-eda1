@@ -6,4 +6,3 @@ class Maquina {
     private final Lista bandeja = new Lista();
     private final Lista recaudacion = new Lista();
     private int saldo;
-}
