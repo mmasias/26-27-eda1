@@ -152,4 +152,13 @@ public class MaquinaExpendedora {
         }
     }
 
+    public void reponerCanal(int codigo, int cantidad) {
+        assert cantidad > 0;
+        Canal localizador = canales.buscar(codigo);
+        if (localizador != null) {
+            for (int i = 0; i < cantidad; i++) {
+                localizador.reponer(1);
+            }
+        }
+    }
 }
