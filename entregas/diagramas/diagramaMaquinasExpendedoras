@@ -1,0 +1,98 @@
+
+@startuml
+title Diagrama de clases - Maquinas expendedoras
+
+package expendedora {
+
+    class MaquinaExpendedora {
+        - canales : Lista<Canal>
+        - monedero : Monedero
+        + agregarCanal(canal : Canal) : void
+        + insertarMoneda(valor : int) : boolean
+        + comprar(codigo : int) : String
+        + cancelar() : String
+        - buscarCanal(codigo : int) : Canal
+    }
+
+    class Canal {
+        - codigo : int
+        - precioCentimos : int
+        - productos : Cola<Producto>
+        + reponer(producto : Producto) : void
+        + dispensar() : Producto
+        + tieneProductos() : boolean
+        + getUnidades() : int
+    }
+
+    class Producto {
+        - nombre : String
+        + getNombre() : String
+    }
+
+    class Moneda {
+        - valorCentimos : int
+        + getValorCentimos() : int
+        + esDenominacionValida(valor : int) : boolean
+    }
+
+    class Monedero {
+        - tubos : Pila<Moneda>[]
+        - capacidadPorTubo : int
+        - monedasInsertadas : Pila<Moneda>
+        + insertarMoneda(moneda : Moneda) : boolean
+        + getSaldoInsertado() : int
+        + retirarCambio(cantidad : int) : Pila<Moneda>
+        + cancelarPago() : Pila<Moneda>
+        + confirmarPago() : void
+    }
+
+    MaquinaExpendedora "1" *-- "1" Monedero
+    MaquinaExpendedora "1" *-- "1..*" Canal
+    Canal "1" *-- "0..*" Producto
+    Monedero "1" *-- "0..*" Moneda : almacena
+}
+
+package estructuras {
+
+    class Nodo<T> {
+        - dato : T
+        - siguiente : Nodo<T>
+    }
+
+    class Lista<T> {
+        - primero : Nodo<T>
+        - tamanio : int
+        + agregar(elemento : T) : void
+        + obtener(indice : int) : T
+        + tamanio() : int
+        + estaVacia() : boolean
+    }
+
+    class Pila<T> {
+        - cima : Nodo<T>
+        - tamanio : int
+        + apilar(elemento : T) : void
+        + desapilar() : T
+        + cima() : T
+        + estaVacia() : boolean
+    }
+
+    class Cola<T> {
+        - primero : Nodo<T>
+        - ultimo : Nodo<T>
+        - tamanio : int
+        + encolar(elemento : T) : void
+        + desencolar() : T
+        + estaVacia() : boolean
+    }
+
+    Lista<T> *-- Nodo<T>
+    Pila<T> *-- Nodo<T>
+    Cola<T> *-- Nodo<T>
+}
+
+MaquinaExpendedora ..> Lista : utiliza
+Canal ..> Cola : utiliza
+Monedero ..> Pila : utiliza
+
+@enduml
