@@ -66,9 +66,9 @@ Se comprobarán los seis casos límite del enunciado:
 
 Una vez definido el modelo, se desarrollarán las clases Java y se comprobará que su comportamiento coincide con las decisiones tomadas en esta tabla.
 
-## Nota final
+### Nota final
 
-Desarrollo del reto
+### Desarrollo del reto
 
 Para hacer este reto, primero he pensado qué estructuras de datos eran más adecuadas para cada parte de la máquina expendedora. Después he ido creando las clases por separado y comprobando que funcionaban.
 
@@ -76,18 +76,18 @@ He utilizado una cola para los productos, porque el primero que se introduce es 
 
 Para gestionar el cambio, he creado depósitos que guardan la cantidad de monedas disponibles de cada valor.
 
-Pruebas realizadas
+### Pruebas realizadas
 
 He comprobado los seis casos principales: saldo insuficiente, canal agotado, código inexistente, falta de cambio, depósito lleno y cancelación de compra.
 
 También he añadido una prueba para comprobar que la máquina puede encontrar distintas combinaciones de monedas al devolver el cambio.
 
-Dificultades y mejoras
+### Dificultades y mejoras
 
 Lo que más me ha costado ha sido calcular el cambio, porque no siempre sirve con elegir las monedas de mayor valor.
 
 Como mejora, podría evitar repetir algunos datos de los productos en diferentes clases y añadir un menú para que el usuario pueda interactuar con la máquina.
 
-Conclusión
+### Conclusión
 
 Este reto me ha ayudado a entender mejor cómo utilizar varias estructuras de datos en un mismo programa. También he practicado cómo organizar el código en clases y comprobar que funciona mediante pruebas.
