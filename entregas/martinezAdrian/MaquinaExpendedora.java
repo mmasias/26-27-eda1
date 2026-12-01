@@ -116,15 +116,40 @@ public class MaquinaExpendedora {
     }
 
     private int[] calcularCambio(int cambio) {
-        int[] seleccion = new int[tubos.tamanio()];
-        int restante = cambio;
-        for (int i = 0; i < tubos.tamanio(); i++) {
-            Tubo tubo = tubos.obtener(i);
-            int usadas = Math.min(tubo.getCantidad(), restante / tubo.getValorMoneda());
-            seleccion[i] = usadas;
-            restante -= usadas * tubo.getValorMoneda();
+        int disp200 = tubos.obtener(0).getCantidad();
+        int disp100 = tubos.obtener(1).getCantidad();
+        int disp50 = tubos.obtener(2).getCantidad();
+        int disp20 = tubos.obtener(3).getCantidad();
+        int disp10 = tubos.obtener(4).getCantidad();
+        int disp5 = tubos.obtener(5).getCantidad();
+
+        int max200 = Math.min(disp200, cambio / 200);
+        for (int m200 = max200; m200 >= 0; m200--) {
+            int r1 = cambio - m200 * 200;
+            int max100 = Math.min(disp100, r1 / 100);
+            for (int m100 = max100; m100 >= 0; m100--) {
+                int r2 = r1 - m100 * 100;
+                int max50 = Math.min(disp50, r2 / 50);
+                for (int m50 = max50; m50 >= 0; m50--) {
+                    int r3 = r2 - m50 * 50;
+                    int max20 = Math.min(disp20, r3 / 20);
+                    for (int m20 = max20; m20 >= 0; m20--) {
+                        int r4 = r3 - m20 * 20;
+                        int max10 = Math.min(disp10, r4 / 10);
+                        for (int m10 = max10; m10 >= 0; m10--) {
+                            int r5 = r4 - m10 * 10;
+                            if (r5 % 5 == 0) {
+                                int m5 = r5 / 5;
+                                if (m5 <= disp5) {
+                                    return new int[]{m200, m100, m50, m20, m10, m5};
+                                }
+                            }
+                        }
+                    }
+                }
+            }
         }
-        return restante == 0 ? seleccion : null;
+        return null;
     }
 
     private void entregarCambio(int[] monedasCambio) {
