@@ -222,9 +222,13 @@ public class MaquinaExpendedora {
     }
 
     public void mostrarEstado() {
-        console.writeln("\n========== ESTADO DE LA MAQUINA ==========");
+        console.writeln("\n==========================================");
+        console.writeln("          ESTADO DE LA MAQUINA");
+        console.writeln("==========================================");
 
-        console.writeln("Saldo del cliente: " + saldo + " centimos");
+        console.writeln("\nSaldo del cliente: " + saldo + " centimos");
+
+        canales.mostrar(console);
 
         console.writeln("\n--- RESERVAS DE MONEDAS ---");
 
@@ -249,6 +253,6 @@ public class MaquinaExpendedora {
         console.writeln("\n--- MONEDAS DEL CLIENTE ---");
         monedasUsuario.mostrar();
 
-        console.writeln("==========================================");
+        console.writeln("\n==========================================");
     }
 }

@@ -31,4 +31,29 @@ public class ListaCanales {
         }
         return null;
     }
+
+    public void mostrar(Console console) {
+        NodoCanal actual = cabeza;
+
+        console.writeln("\n========== CANALES DE LA MAQUINA ==========");
+
+        while (actual != null) {
+            Canal canal = actual.getCanal();
+
+            console.writeln("\nCodigo: " + canal.getCodigo());
+            console.writeln("Producto: " + canal.getNombre());
+            console.writeln("Precio: " + canal.getPrecio() + " centimos");
+            console.writeln("Unidades disponibles: " + canal.getCantidadUnidades());
+
+            if (canal.estaAgotado()) {
+                console.writeln("Estado: AGOTADO");
+            } else {
+                console.writeln("Estado: DISPONIBLE");
+            }
+
+            actual = actual.getSiguiente();
+        }
+
+        console.writeln("==========================================");
+    }
 }

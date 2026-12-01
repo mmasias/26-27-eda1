@@ -1,14 +1,11 @@
-
 public class MaquinaExpendedoraPrueba {
 
     public static void main(String[] args) {
 
         Console console = new Console();
-
         MaquinaExpendedora maquina = new MaquinaExpendedora();
 
-        console.writeln("\n");
-        console.writeln("==========================================");
+        console.writeln("\n==========================================");
         console.writeln("       MAQUINA EXPENDEDORA - PRUEBA");
         console.writeln("==========================================");
 
