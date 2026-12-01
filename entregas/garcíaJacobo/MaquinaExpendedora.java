@@ -30,7 +30,7 @@ public class MaquinaExpendedora {
         monedas100 = new Pila(CAPACIDAD_MAXIMA);
         monedas200 = new Pila(CAPACIDAD_MAXIMA);
         saldo = 0;
-        console=new Console();
+        console = new Console();
     }
 
     public void insertarMoneda(int valor) {
@@ -142,7 +142,13 @@ public class MaquinaExpendedora {
         while (!monedasUsuario.estaVacia()) {
             int moneda = monedasUsuario.desapilar();
             saldo = saldo - moneda;
-             console.writeln("Moneda devuelta: " + moneda + " centimos");
+            console.writeln("Moneda devuelta: " + moneda + " centimos");
+        }
+    }
+
+    public void añadirCanal(Canal canal) {
+        if (canales.buscar(canal.getCodigo()) == null) {
+            canales.insertar(canal);
         }
     }
 
