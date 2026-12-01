@@ -1,0 +1,8 @@
+public enum EstadoVenta {
+    EXITOSA,
+    CANAL_INEXISTENTE,
+    SIN_STOCK,
+    SALDO_INSUFICIENTE,
+    SIN_CAMBIO_EXACTO,
+    SIN_PAGO
+}
