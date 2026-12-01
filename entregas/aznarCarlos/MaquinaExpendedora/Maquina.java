@@ -19,7 +19,7 @@ class Maquina {
 
     void insertarMoneda(int valor) {
         if (!esValida(valor)) {
-            System.out.println("  Moneda no válida (" + euros(valor) + "), devuelta.");
+            System.out.println("  Moneda no valida (" + euros(valor) + "), devuelta.");
             return;
         
 
@@ -27,6 +27,19 @@ class Maquina {
     bandeja.anadir(new Moneda(valor));
         saldo += valor;
         System.out.println("  Insertada " + euros(valor) + " | saldo: " + euros(saldo));
+    }
+
+      
+boolean seleccionar(int codigo) {
+        System.out.println("  Selecciona " + codigo + " con saldo " + euros(saldo));
+
+        
+        Canal canal = buscarCanal(codigo);
+        if (canal == null) {
+            System.out.println("  RECHAZADO: el codigo no existe. se mantiene el saldo");
+            return false;
+        
+
     }
 
 }
