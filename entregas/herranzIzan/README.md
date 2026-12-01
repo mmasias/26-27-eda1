@@ -88,6 +88,14 @@ Lo que más me ha costado ha sido calcular el cambio, porque no siempre sirve co
 
 Como mejora, podría evitar repetir algunos datos de los productos en diferentes clases y añadir un menú para que el usuario pueda interactuar con la máquina.
 
+### Decisiones durante la implementación
+
+Una decisión que cambié fue guardar por separado los datos de los canales, como el nombre y el precio, porque necesitaba consultarlos antes de dispensar un producto.
+
+Una decisión que mantuve fue utilizar una cola para los productos, ya que me parecía importante respetar el orden de reposición.
+
+También mantuve la idea de calcular el cambio con las monedas disponibles, aunque fue una de las partes que más me costó implementar.
+
 ### Conclusión
 
 Este reto me ha ayudado a entender mejor cómo utilizar varias estructuras de datos en un mismo programa. También he practicado cómo organizar el código en clases y comprobar que funciona mediante pruebas.
