@@ -118,35 +118,84 @@ public class MaquinaExpendedora {
     return true;
 }
 
+
 public boolean devolverCambio(int cambio) {
-    
 
-    while (cambio >= 200 && !monedas200.estaVacia()) {
+    int cantidad200 = 0;
+    int cantidad100 = 0;
+    int cantidad50 = 0;
+    int cantidad20 = 0;
+    int cantidad10 = 0;
+    int cantidad5 = 0;
+
+    boolean encontrado = false;
+
+    for (int a = 0; a <= monedas200.getCantidad() && !encontrado; a++) {
+        for (int b = 0; b <= monedas100.getCantidad() && !encontrado; b++) {
+            for (int c = 0; c <= monedas50.getCantidad() && !encontrado; c++) {
+                for (int d = 0; d <= monedas20.getCantidad() && !encontrado; d++) {
+                    for (int e = 0; e <= monedas10.getCantidad() && !encontrado; e++) {
+                        for (int f = 0; f <= monedas5.getCantidad() && !encontrado; f++) {
+
+                            int total = a * 200 + b * 100 + c * 50
+                                      + d * 20 + e * 10 + f * 5;
+
+                            if (total == cambio) {
+                                cantidad200 = a;
+                                cantidad100 = b;
+                                cantidad50 = c;
+                                cantidad20 = d;
+                                cantidad10 = e;
+                                cantidad5 = f;
+
+                                encontrado = true;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    if (!encontrado) {
+        return false;
+    }
+
+    for (int i = 0; i < cantidad200; i++) {
         monedas200.desapilar();
-        cambio = cambio - 200;
-    }
-    while (cambio >= 100 && !monedas100.estaVacia()) {
-        monedas100.desapilar();
-        cambio = cambio - 100;
-    }
-    while (cambio >= 50 && !monedas50.estaVacia()) {
-        monedas50.desapilar();
-        cambio = cambio - 50;
-    }
-    while (cambio >= 20 && !monedas20.estaVacia()) {
-        monedas20.desapilar();
-        cambio = cambio - 20;
-    }
-    while (cambio >= 10 && !monedas10.estaVacia()) {
-        monedas10.desapilar();
-        cambio = cambio - 10;
-    }
-    while (cambio >= 5 && !monedas5.estaVacia()) {
-        monedas5.desapilar();
-        cambio = cambio - 5;
     }
 
-    return cambio == 0;
+    for (int i = 0; i < cantidad100; i++) {
+        monedas100.desapilar();
+    }
+
+    for (int i = 0; i < cantidad50; i++) {
+        monedas50.desapilar();
+    }
+
+    for (int i = 0; i < cantidad20; i++) {
+        monedas20.desapilar();
+    }
+
+    for (int i = 0; i < cantidad10; i++) {
+        monedas10.desapilar();
+    }
+
+    for (int i = 0; i < cantidad5; i++) {
+        monedas5.desapilar();
+    }
+
+    return true;
+}
+
+public void cancelarCompra() {
+
+    while (!monedasUsuario.estaVacia()) {
+        int moneda = monedasUsuario.desapilar();
+        System.out.println("Moneda devuelta: " + moneda + " céntimos");
+    }
+
+    saldo = 0;
 }
 }
 
