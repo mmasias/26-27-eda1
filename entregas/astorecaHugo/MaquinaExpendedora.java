@@ -101,22 +101,35 @@ public class MaquinaExpendedora {
     }
     public boolean comprar(int codigo) {
 
-        Canal canal = buscarCanal(codigo);
+    Canal canal = buscarCanal(codigo);
+
     if (canal == null) {
         return false;
     }
+
     if (canal.estaAgotado()) {
         return false;
     }
+
     if (saldo < canal.getPrecio()) {
         return false;
     }
+
+    int cambio = saldo - canal.getPrecio();
+
+    if (!devolverCambio(cambio)) {
+        return false;
+    }
+
     canal.dispensar();
 
-    saldo = saldo - canal.getPrecio();
+    saldo = 0;
+
+    monedasUsuario = new Pila();
 
     return true;
 }
+
 
 
 public boolean devolverCambio(int cambio) {
@@ -196,6 +209,30 @@ public void cancelarCompra() {
     }
 
     saldo = 0;
+}
+private boolean puedeDevolverCambio(int cambio) {
+
+    for (int a = 0; a <= monedas200.getCantidad(); a++) {
+        for (int b = 0; b <= monedas100.getCantidad(); b++) {
+            for (int c = 0; c <= monedas50.getCantidad(); c++) {
+                for (int d = 0; d <= monedas20.getCantidad(); d++) {
+                    for (int e = 0; e <= monedas10.getCantidad(); e++) {
+                        for (int f = 0; f <= monedas5.getCantidad(); f++) {
+
+                            int total = a * 200 + b * 100 + c * 50
+                                      + d * 20 + e * 10 + f * 5;
+
+                            if (total == cambio) {
+                                return true;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    return false;
 }
 }
 
