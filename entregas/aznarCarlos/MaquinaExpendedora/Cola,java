@@ -1,0 +1,38 @@
+
+class Cola {
+
+    private Nodo frente, fin;
+    private int tamano;
+
+    void encolar(Object dato) {
+        Nodo n = new Nodo(dato);
+        if (fin == null) {
+            frente = n;
+        } else {
+            fin.siguiente = n;
+        }
+        fin = n;
+        tamano++;
+    }
+
+    Object desencolar() {
+        if (frente == null) {
+            return null;
+        }
+        Object dato = frente.dato;
+        frente = frente.siguiente;
+        if (frente == null) {
+            fin = null;
+        }
+        tamano--;
+        return dato;
+    }
+
+    int tamano() {
+        return tamano;
+    }
+
+    boolean estaVacia() {
+        return tamano == 0;
+    }
+}
