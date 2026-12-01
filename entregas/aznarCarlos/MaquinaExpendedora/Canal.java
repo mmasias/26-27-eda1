@@ -1,7 +1,9 @@
+
 class Canal {
+
     private final int codigo;
     private final String producto;
-    private final int precio;      
+    private final int precio;
     private final Chocobom unidades = new Chocobom();
 
     Canal(int codigo, String producto, int precio) {
@@ -10,14 +12,27 @@ class Canal {
         this.precio = precio;
     }
 
-    
-    void reponer(String etiqueta) { unidades.encolar(etiqueta); }
+    void reponer(String etiqueta) {
+        unidades.encolar(etiqueta);
+    }
 
-    
-    String dispensar() { return (String) unidades.desencolar(); }
+    String dispensar() {
+        return (String) unidades.desencolar();
+    }
 
-    int codigo() { return codigo; }
-    String producto() { return producto; }
-    int precio() { return precio; }
-    int cantidad() { return unidades.tamano(); }
+    int codigo() {
+        return codigo;
+    }
+
+    String producto() {
+        return producto;
+    }
+
+    int precio() {
+        return precio;
+    }
+
+    int cantidad() {
+        return unidades.tamano();
+    }
 }
