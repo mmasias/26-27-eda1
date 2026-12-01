@@ -5,3 +5,5 @@
 | Tubo de monedas de cambio  | Por la boca del tubo al confirmarse un pago | Por el mismo extremo al devolver cambio | Pila | Lista: permite insertar o retirar monedas por el medio, algo físicamente imposible en un tubo cerrado. |
 | Depósito temporal de saldo  | A medida que el usuario inserta monedas | Al cancelar (devuelve lo insertado) o al confirmar (pasa a tubos o caja) | Pila (o Cola) | Lista: nunca se consulta ni extrae una moneda concreta por posición; solo se acumula y se vacía entera. |
 | Caja de recaudación | Por desvío cuando un tubo alcanza su capacidad máxima | Solo cuando el técnico vacía la máquina (nunca como cambio) | Lista | Cola: el orden de llegada no importa al recaudar; solo interesa acumular y vaciar. |
+
+Opino que el árbol tiene cabida en este modelo, más espcíficamente un arbol binario para dividir en dos los números de canales de la máquina y encontrar uno en especifico más fácilmente.
