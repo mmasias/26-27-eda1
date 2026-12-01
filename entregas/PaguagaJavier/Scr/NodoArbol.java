@@ -1,19 +1,19 @@
 public class NodoArbol {
-    private Objecto dato;
+    private Object dato;
     private NodoArbol izquierdo;
     private NodoArbol derecho;
 
-    public NodoArbol(Objecto dato) {
+    public NodoArbol(Object dato) {
         this.dato = dato;
         this.izquierdo = null;
         this.derecho = null;
     }
 
-    public Objecto obtenerDato() {
+    public Object obtenerDato() {
         return dato;
     }
 
-    public void establecerDato(Objecto dato) {
+    public void establecerDato(Object dato) {
         this.dato = dato;
     }
 

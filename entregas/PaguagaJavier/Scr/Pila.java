@@ -15,24 +15,24 @@ public class Pila {
         return cantidad;
     }
 
-    public void apilar(Objecto dato) {
+    public void apilar(Object dato) {
         Nodo nuevoNodo = new Nodo(dato);
         nuevoNodo.establecerSiguiente(cima);
         cima = nuevoNodo;
         cantidad = cantidad + 1;
     }
 
-    public Objecto desapilar() {
+    public Object desapilar() {
         if (estaVacia()) {
             return null;
         }
-        Objecto datoExtraido = cima.obtenerDato();
+        Object datoExtraido = cima.obtenerDato();
         cima = cima.obtenerSiguiente();
         cantidad = cantidad - 1;
         return datoExtraido;
     }
 
-    public Objecto obtenerCima() {
+    public Object obtenerCima() {
         if (estaVacia()) {
             return null;
         }

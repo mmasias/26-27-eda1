@@ -17,7 +17,7 @@ public class Cola {
         return cantidad;
     }
 
-    public void encolar(Objecto dato) {
+    public void encolar(Object dato) {
         Nodo nuevoNodo = new Nodo(dato);
         if (estaVacia()) {
             frente = nuevoNodo;
@@ -29,11 +29,11 @@ public class Cola {
         cantidad = cantidad + 1;
     }
 
-    public Objecto desencolar() {
+    public Object desencolar() {
         if (estaVacia()) {
             return null;
         }
-        Objecto datoExtraido = frente.obtenerDato();
+        Object datoExtraido = frente.obtenerDato();
         frente = frente.obtenerSiguiente();
         if (frente == null) {
             finalCola = null;
@@ -42,7 +42,7 @@ public class Cola {
         return datoExtraido;
     }
 
-    public Objecto obtenerFrente() {
+    public Object obtenerFrente() {
         if (estaVacia()) {
             return null;
         }

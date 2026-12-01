@@ -1,17 +1,17 @@
 public class Nodo {
-    private Objecto dato;
+    private Object dato;
     private Nodo siguiente;
 
-    public Nodo(Objecto dato) {
+    public Nodo(Object dato) {
         this.dato = dato;
         this.siguiente = null;
     }
 
-    public Objecto obtenerDato() {
+    public Object obtenerDato() {
         return dato;
     }
 
-    public void establecerDato(Objecto dato) {
+    public void establecerDato(Object dato) {
         this.dato = dato;
     }
 

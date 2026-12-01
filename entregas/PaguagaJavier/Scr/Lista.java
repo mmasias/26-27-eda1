@@ -15,7 +15,7 @@ public class Lista {
         return cantidad;
     }
 
-    public void agregarAlFinal(Objecto dato) {
+    public void agregarAlFinal(Object dato) {
         Nodo nuevoNodo = new Nodo(dato);
         if (cabeza == null) {
             cabeza = nuevoNodo;
@@ -29,7 +29,7 @@ public class Lista {
         cantidad = cantidad + 1;
     }
 
-    public Objecto obtenerEnPosicion(int posicion) {
+    public Object obtenerEnPosicion(int posicion) {
         if (posicion < 0 || posicion >= cantidad) {
             return null;
         }
