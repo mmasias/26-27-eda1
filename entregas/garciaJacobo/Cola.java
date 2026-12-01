@@ -31,4 +31,16 @@ public class Cola {
     public boolean estaVacia() {
         return primero == null;
     }
+
+    public int getCantidad() {
+        int cantidad = 0;
+        Nodo actual = primero;
+
+        while (actual != null) {
+            cantidad++;
+            actual = actual.getSiguiente();
+        }
+
+        return cantidad;
+    }
 }
