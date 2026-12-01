@@ -5,6 +5,10 @@ public class MaquinaExpendedora {
     private TecladoCodigo teclado;
     private int saldoInsertadoEnCentimos;
     private boolean falloMecanicoSimulado;
+    private int codigoPendienteTarjeta;
+    private Lista historialVentas;
+    private int contadorVentas;
+    private ArbolBinario menuCategorias;
 
     public MaquinaExpendedora(int capacidadPorTubo) {
         this.canales = new Lista();
@@ -13,6 +17,10 @@ public class MaquinaExpendedora {
         this.teclado = new TecladoCodigo();
         this.saldoInsertadoEnCentimos = 0;
         this.falloMecanicoSimulado = false;
+        this.codigoPendienteTarjeta = -1;
+        this.historialVentas = new Lista();
+        this.contadorVentas = 0;
+        this.menuCategorias = new ArbolBinario();
 
         tubosCambio.agregarAlFinal(new TuboMonedas(200, capacidadPorTubo));
         tubosCambio.agregarAlFinal(new TuboMonedas(100, capacidadPorTubo));
@@ -55,6 +63,18 @@ public class MaquinaExpendedora {
         return cajaExceso.obtenerCantidad();
     }
 
+    public Lista obtenerHistorialVentas() {
+        return historialVentas;
+    }
+
+    public void establecerMenuCategorias(ArbolBinario menuCategorias) {
+        this.menuCategorias = menuCategorias;
+    }
+
+    public ArbolBinario obtenerMenuCategorias() {
+        return menuCategorias;
+    }
+
     public boolean insertarMoneda(int valorEnCentimos) {
         if (!Moneda.esValorValido(valorEnCentimos)) {
             System.out.println("Moneda no aceptada.");
@@ -75,6 +95,7 @@ public class MaquinaExpendedora {
 
     public void cancelarOperacion() {
         teclado.limpiar();
+        codigoPendienteTarjeta = -1;
         if (saldoInsertadoEnCentimos == 0) {
             System.out.println("Operacion cancelada. No habia saldo insertado.");
             return;
@@ -130,7 +151,169 @@ public class MaquinaExpendedora {
         System.out.println("Dispensado: " + productoEntregado.obtenerNombre() + " (canal " + codigoSeleccionado + ").");
         entregarMonedasSegunPlan(planCambio, cambioNecesario);
         saldoInsertadoEnCentimos = 0;
+        registrarVenta(codigoSeleccionado, productoEntregado, "EFECTIVO", PagoTarjeta.ESTADO_APROBADO);
         return true;
+    }
+
+    public boolean iniciarPagoConTarjeta() {
+        if (saldoInsertadoEnCentimos > 0) {
+            System.out.println("Devolviendo efectivo previo antes de iniciar pago con tarjeta.");
+            devolverEfectivoActual();
+        }
+        if (!teclado.estaCompleto()) {
+            System.out.println("Debe introducir un codigo de dos digitos para pagar con tarjeta.");
+            return false;
+        }
+        int codigoSeleccionado = teclado.obtenerCodigoCompleto();
+        teclado.limpiar();
+
+        Canal canalSeleccionado = buscarCanal(codigoSeleccionado);
+        if (canalSeleccionado == null) {
+            System.out.println("El codigo " + codigoSeleccionado + " no existe. Pago con tarjeta cancelado.");
+            codigoPendienteTarjeta = -1;
+            return false;
+        }
+        if (canalSeleccionado.estaVacio()) {
+            System.out.println("Producto agotado en canal " + codigoSeleccionado + ". Pago con tarjeta cancelado.");
+            codigoPendienteTarjeta = -1;
+            return false;
+        }
+
+        codigoPendienteTarjeta = codigoSeleccionado;
+        System.out.println("Codigo " + codigoSeleccionado + " preseleccionado para pago con tarjeta. Introduzca de nuevo el codigo para confirmar.");
+        return true;
+    }
+
+    public boolean confirmarPagoConTarjeta(String estadoTerminal) {
+        if (codigoPendienteTarjeta == -1) {
+            System.out.println("No hay ningun pago con tarjeta pendiente de confirmacion.");
+            return false;
+        }
+        if (!teclado.estaCompleto()) {
+            System.out.println("Debe introducir la segunda confirmacion de dos digitos.");
+            return false;
+        }
+        int codigoConfirmado = teclado.obtenerCodigoCompleto();
+        teclado.limpiar();
+
+        int codigoOperacion = codigoPendienteTarjeta;
+        codigoPendienteTarjeta = -1;
+
+        Canal canalSeleccionado = buscarCanal(codigoOperacion);
+        if (canalSeleccionado == null || canalSeleccionado.estaVacio()) {
+            System.out.println("Producto no disponible para completar el pago. Operacion cancelada.");
+            return false;
+        }
+
+        int precioProducto = canalSeleccionado.obtenerProductoReferencia().obtenerPrecioEnCentimos();
+        PagoTarjeta pagoTarjeta = new PagoTarjeta(codigoOperacion, codigoConfirmado, precioProducto);
+        if (!pagoTarjeta.coincidenCodigos()) {
+            System.out.println("Doble confirmacion fallida: los codigos no coinciden. Pago cancelado.");
+            return false;
+        }
+
+        pagoTarjeta.procesarRespuestaTerminal(estadoTerminal);
+        String estadoFinal = pagoTarjeta.obtenerEstado();
+
+        if (PagoTarjeta.ESTADO_RECHAZADO.equals(estadoFinal)) {
+            System.out.println("Pago con tarjeta rechazado. Operacion cancelada.");
+            return false;
+        }
+        if (PagoTarjeta.ESTADO_TIEMPO_AGOTADO.equals(estadoFinal)) {
+            System.out.println("Tiempo agotado en terminal de tarjeta. Por favor probar mas tarde.");
+            return false;
+        }
+        if (!PagoTarjeta.ESTADO_APROBADO.equals(estadoFinal)) {
+            System.out.println("Error en terminal de tarjeta. Por favor probar mas tarde.");
+            return false;
+        }
+
+        if (falloMecanicoSimulado) {
+            falloMecanicoSimulado = false;
+            System.out.println("No se pudo dispensar el producto. Cargo en tarjeta anulado. Por favor probar mas tarde.");
+            return false;
+        }
+
+        Producto productoEntregado = canalSeleccionado.dispensarUnidad();
+        System.out.println("Pago con tarjeta aprobado (" + Moneda.formatearCentimos(precioProducto) + ").");
+        System.out.println("Dispensado: " + productoEntregado.obtenerNombre() + " (canal " + codigoOperacion + ").");
+        registrarVenta(codigoOperacion, productoEntregado, "TARJETA", PagoTarjeta.ESTADO_APROBADO);
+        return true;
+    }
+
+    public void imprimirHistorialVentas() {
+        System.out.println("--- HISTORIAL DE VENTAS ---");
+        if (historialVentas.estaVacia()) {
+            System.out.println("No se han realizado ventas.");
+            return;
+        }
+        int totalEfectivoEnCentimos = 0;
+        int totalTarjetaEnCentimos = 0;
+        for (int indice = 0; indice < historialVentas.obtenerCantidad(); indice++) {
+            RegistroVenta registroVenta = (RegistroVenta) historialVentas.obtenerEnPosicion(indice);
+            System.out.println(registroVenta.formatearResumen());
+            if ("EFECTIVO".equals(registroVenta.obtenerMetodoPago())) {
+                totalEfectivoEnCentimos = totalEfectivoEnCentimos + registroVenta.obtenerPrecioEnCentimos();
+            } else if ("TARJETA".equals(registroVenta.obtenerMetodoPago())) {
+                totalTarjetaEnCentimos = totalTarjetaEnCentimos + registroVenta.obtenerPrecioEnCentimos();
+            }
+        }
+        int totalGeneralEnCentimos = totalEfectivoEnCentimos + totalTarjetaEnCentimos;
+        System.out.println("Total operaciones: " + historialVentas.obtenerCantidad());
+        System.out.println("Recaudado en efectivo: " + Moneda.formatearCentimos(totalEfectivoEnCentimos));
+        System.out.println("Recaudado con tarjeta: " + Moneda.formatearCentimos(totalTarjetaEnCentimos));
+        System.out.println("Recaudacion total: " + Moneda.formatearCentimos(totalGeneralEnCentimos));
+    }
+
+    public void mostrarMenuPreorden() {
+        System.out.println("--- MENU POR CATEGORIAS (PREORDEN) ---");
+        imprimirListaCategorias(menuCategorias.recorrerPreorden());
+    }
+
+    public void mostrarMenuInorden() {
+        System.out.println("--- MENU POR CATEGORIAS (INORDEN) ---");
+        imprimirListaCategorias(menuCategorias.recorrerInorden());
+    }
+
+    public void mostrarMenuPostorden() {
+        System.out.println("--- MENU POR CATEGORIAS (POSTORDEN) ---");
+        imprimirListaCategorias(menuCategorias.recorrerPostorden());
+    }
+
+    private void imprimirListaCategorias(Lista listaCategorias) {
+        if (listaCategorias.estaVacia()) {
+            System.out.println("Menu por categorias vacio.");
+            return;
+        }
+        for (int indice = 0; indice < listaCategorias.obtenerCantidad(); indice++) {
+            CategoriaMenu categoriaActual = (CategoriaMenu) listaCategorias.obtenerEnPosicion(indice);
+            System.out.println("[Categoria] " + categoriaActual.obtenerNombreCategoria());
+            Lista codigos = categoriaActual.obtenerCodigosCanales();
+            for (int indiceCanal = 0; indiceCanal < codigos.obtenerCantidad(); indiceCanal++) {
+                int codigoCanal = ((Integer) codigos.obtenerEnPosicion(indiceCanal)).intValue();
+                Canal canalAsociado = buscarCanal(codigoCanal);
+                if (canalAsociado != null) {
+                    Producto producto = canalAsociado.obtenerProductoReferencia();
+                    System.out.println("   -> Canal " + codigoCanal
+                            + ": " + producto.obtenerNombre()
+                            + " | " + Moneda.formatearCentimos(producto.obtenerPrecioEnCentimos())
+                            + " | Stock: " + canalAsociado.obtenerCantidadUnidades());
+                }
+            }
+        }
+    }
+
+    private void registrarVenta(int codigoCanal, Producto producto, String metodoPago, String estadoPago) {
+        contadorVentas = contadorVentas + 1;
+        RegistroVenta nuevoRegistro = new RegistroVenta(
+                contadorVentas,
+                codigoCanal,
+                producto.obtenerNombre(),
+                producto.obtenerPrecioEnCentimos(),
+                metodoPago,
+                estadoPago
+        );
+        historialVentas.agregarAlFinal(nuevoRegistro);
     }
 
     public Canal buscarCanal(int codigo) {

@@ -1,18 +1,12 @@
 public class Principal {
 
     public static void main(String[] argumentos) {
-        probarCompraExitosaYReposicion();
-        probarSaldoInsuficiente();
-        probarCanalAgotado();
-        probarCodigoInexistente();
-        probarSinMonedasParaCambio();
-        probarTuboDeMonedasLleno();
-        probarCancelarMitadDeOperacion();
-        probarFalloMecanicoAlDispensar();
-        probarContraejemploAlgoritmoVorazCambio();
+        probarCasosLimiteFaseCuatro();
+        probarExtensionMenuCategorias();
+        probarExtensionTarjetaYHistorial();
     }
 
-    private static MaquinaExpendedora crearMaquinaBase(int capacidadPorTubo) {
+    private static MaquinaExpendedora crearMaquinaCompleta(int capacidadPorTubo) {
         MaquinaExpendedora maquinaExpendedora = new MaquinaExpendedora(capacidadPorTubo);
 
         maquinaExpendedora.cargarMonedasEnTubo(200, 2);
@@ -27,8 +21,51 @@ public class Principal {
         maquinaExpendedora.registrarCanal(14, "Galletas", 120, 2);
         maquinaExpendedora.registrarCanal(16, "Refresco Cola", 150, 2);
         maquinaExpendedora.registrarCanal(23, "Patatas Fritas", 140, 2);
+        maquinaExpendedora.registrarCanal(31, "Cafe Solo", 110, 2);
+        maquinaExpendedora.registrarCanal(60, "Chicles Menta", 75, 4);
 
+        configurarMenuCategorias(maquinaExpendedora);
         return maquinaExpendedora;
+    }
+
+    private static void configurarMenuCategorias(MaquinaExpendedora maquinaExpendedora) {
+        CategoriaMenu categoriaPrincipal = new CategoriaMenu("Menu Principal");
+        CategoriaMenu categoriaBebidas = new CategoriaMenu("Bebidas");
+        CategoriaMenu categoriaSnacks = new CategoriaMenu("Snacks");
+
+        CategoriaMenu categoriaBebidasFrias = new CategoriaMenu("Bebidas Frias");
+        categoriaBebidasFrias.agregarCodigoCanal(11);
+        categoriaBebidasFrias.agregarCodigoCanal(12);
+        categoriaBebidasFrias.agregarCodigoCanal(16);
+
+        CategoriaMenu categoriaBebidasCalientes = new CategoriaMenu("Bebidas Calientes");
+        categoriaBebidasCalientes.agregarCodigoCanal(31);
+
+        CategoriaMenu categoriaSalados = new CategoriaMenu("Salados");
+        categoriaSalados.agregarCodigoCanal(23);
+
+        CategoriaMenu categoriaDulces = new CategoriaMenu("Dulces");
+        categoriaDulces.agregarCodigoCanal(14);
+        categoriaDulces.agregarCodigoCanal(60);
+
+        NodoArbol nodoRaiz = new NodoArbol(categoriaPrincipal);
+        NodoArbol nodoBebidas = new NodoArbol(categoriaBebidas);
+        NodoArbol nodoSnacks = new NodoArbol(categoriaSnacks);
+        NodoArbol nodoBebidasFrias = new NodoArbol(categoriaBebidasFrias);
+        NodoArbol nodoBebidasCalientes = new NodoArbol(categoriaBebidasCalientes);
+        NodoArbol nodoSalados = new NodoArbol(categoriaSalados);
+        NodoArbol nodoDulces = new NodoArbol(categoriaDulces);
+
+        nodoBebidas.establecerIzquierdo(nodoBebidasFrias);
+        nodoBebidas.establecerDerecho(nodoBebidasCalientes);
+        nodoSnacks.establecerIzquierdo(nodoSalados);
+        nodoSnacks.establecerDerecho(nodoDulces);
+        nodoRaiz.establecerIzquierdo(nodoBebidas);
+        nodoRaiz.establecerDerecho(nodoSnacks);
+
+        ArbolBinario arbolCategorias = new ArbolBinario();
+        arbolCategorias.establecerRaiz(nodoRaiz);
+        maquinaExpendedora.establecerMenuCategorias(arbolCategorias);
     }
 
     private static void marcarCodigo(MaquinaExpendedora maquinaExpendedora, int primerDigito, int segundoDigito) {
@@ -45,107 +82,102 @@ public class Principal {
         System.out.println("==================================================");
     }
 
-    private static void probarCompraExitosaYReposicion() {
-        imprimirCabecera("CASO 0: COMPRA EXITOSA Y REPOSICION EN PILA");
-        MaquinaExpendedora maquinaExpendedora = crearMaquinaBase(10);
-        maquinaExpendedora.insertarMoneda(200);
-        marcarCodigo(maquinaExpendedora, 1, 4);
-        maquinaExpendedora.confirmarCompra();
-        System.out.println("Saldo final: " + maquinaExpendedora.obtenerSaldoInsertadoEnCentimos());
-        Canal canalGalletas = maquinaExpendedora.buscarCanal(14);
-        System.out.println("Unidades restantes canal 14: " + canalGalletas.obtenerCantidadUnidades());
-        canalGalletas.reponerUnidades(2);
-        System.out.println("Unidades tras reponer canal 14: " + canalGalletas.obtenerCantidadUnidades());
-    }
+    private static void probarCasosLimiteFaseCuatro() {
+        imprimirCabecera("FASE 4: CASOS LIMITE EN EFECTIVO");
+        MaquinaExpendedora maquinaExpendedora = crearMaquinaCompleta(10);
 
-    private static void probarSaldoInsuficiente() {
-        imprimirCabecera("CASO 1: SALDO INSUFICIENTE");
-        MaquinaExpendedora maquinaExpendedora = crearMaquinaBase(10);
         maquinaExpendedora.insertarMoneda(50);
         marcarCodigo(maquinaExpendedora, 1, 1);
         maquinaExpendedora.confirmarCompra();
-        System.out.println("Saldo conservado para completar o cancelar: " + maquinaExpendedora.obtenerSaldoInsertadoEnCentimos());
-        System.out.println("Unidades intactas en canal 11: " + maquinaExpendedora.buscarCanal(11).obtenerCantidadUnidades());
-    }
+        maquinaExpendedora.cancelarOperacion();
 
-    private static void probarCanalAgotado() {
-        imprimirCabecera("CASO 2: CANAL AGOTADO");
-        MaquinaExpendedora maquinaExpendedora = crearMaquinaBase(10);
         maquinaExpendedora.insertarMoneda(100);
         maquinaExpendedora.insertarMoneda(50);
         marcarCodigo(maquinaExpendedora, 1, 2);
         maquinaExpendedora.confirmarCompra();
-        System.out.println("Saldo tras devolucion: " + maquinaExpendedora.obtenerSaldoInsertadoEnCentimos());
-    }
 
-    private static void probarCodigoInexistente() {
-        imprimirCabecera("CASO 3: CODIGO INEXISTENTE (HUECO 13)");
-        MaquinaExpendedora maquinaExpendedora = crearMaquinaBase(10);
         maquinaExpendedora.insertarMoneda(100);
         marcarCodigo(maquinaExpendedora, 1, 3);
         maquinaExpendedora.confirmarCompra();
-        System.out.println("Saldo tras devolucion: " + maquinaExpendedora.obtenerSaldoInsertadoEnCentimos());
-    }
 
-    private static void probarSinMonedasParaCambio() {
-        imprimirCabecera("CASO 4: SIN MONEDAS PARA EL CAMBIO");
-        MaquinaExpendedora maquinaExpendedora = new MaquinaExpendedora(10);
-        maquinaExpendedora.registrarCanal(14, "Galletas", 120, 2);
-        maquinaExpendedora.insertarMoneda(200);
-        marcarCodigo(maquinaExpendedora, 1, 4);
-        maquinaExpendedora.confirmarCompra();
-        System.out.println("Saldo tras devolucion: " + maquinaExpendedora.obtenerSaldoInsertadoEnCentimos());
-        System.out.println("Unidades sin consumir en canal 14: " + maquinaExpendedora.buscarCanal(14).obtenerCantidadUnidades());
-    }
+        MaquinaExpendedora maquinaSinCambio = new MaquinaExpendedora(10);
+        maquinaSinCambio.registrarCanal(14, "Galletas", 120, 2);
+        maquinaSinCambio.insertarMoneda(200);
+        marcarCodigo(maquinaSinCambio, 1, 4);
+        maquinaSinCambio.confirmarCompra();
 
-    private static void probarTuboDeMonedasLleno() {
-        imprimirCabecera("CASO 5: TUBO DE MONEDAS LLENO Y CAJA DE EXCESO");
-        MaquinaExpendedora maquinaExpendedora = new MaquinaExpendedora(3);
-        maquinaExpendedora.cargarMonedasEnTubo(50, 3);
-        TuboMonedas tuboCincuenta = maquinaExpendedora.buscarTuboPorValor(50);
-        System.out.println("Tubo de 50 lleno: " + tuboCincuenta.estaLleno());
-        System.out.println("Cantidad en tubo de 50: " + tuboCincuenta.obtenerCantidad());
-        System.out.println("Caja de exceso antes: " + maquinaExpendedora.obtenerCantidadEnCajaExceso());
-        maquinaExpendedora.insertarMoneda(50);
-        System.out.println("Cantidad en tubo de 50 despues: " + tuboCincuenta.obtenerCantidad());
-        System.out.println("Caja de exceso despues: " + maquinaExpendedora.obtenerCantidadEnCajaExceso());
-    }
+        MaquinaExpendedora maquinaTuboPequeno = new MaquinaExpendedora(2);
+        maquinaTuboPequeno.cargarMonedasEnTubo(50, 2);
+        maquinaTuboPequeno.insertarMoneda(50);
+        System.out.println("Monedas en caja de exceso: " + maquinaTuboPequeno.obtenerCantidadEnCajaExceso());
 
-    private static void probarCancelarMitadDeOperacion() {
-        imprimirCabecera("CASO 6: CANCELAR A MITAD DE OPERACION");
-        MaquinaExpendedora maquinaExpendedora = crearMaquinaBase(10);
-        maquinaExpendedora.insertarMoneda(100);
-        maquinaExpendedora.insertarMoneda(20);
-        TecladoCodigo teclado = maquinaExpendedora.obtenerTeclado();
-        teclado.pulsarDigito(1);
-        teclado.pulsarDigito(9);
-        teclado.borrarUltimoDigito();
-        teclado.pulsarDigito(6);
-        maquinaExpendedora.cancelarOperacion();
-        System.out.println("Saldo despues de cancelar: " + maquinaExpendedora.obtenerSaldoInsertadoEnCentimos());
-        System.out.println("Teclado completo despues de cancelar: " + teclado.estaCompleto());
-    }
-
-    private static void probarFalloMecanicoAlDispensar() {
-        imprimirCabecera("CASO 7: ATASCO O FALLO MECANICO AL DISPENSAR");
-        MaquinaExpendedora maquinaExpendedora = crearMaquinaBase(10);
         maquinaExpendedora.activarFalloMecanicoSimulado();
         maquinaExpendedora.insertarMoneda(200);
         marcarCodigo(maquinaExpendedora, 1, 6);
         maquinaExpendedora.confirmarCompra();
-        System.out.println("Saldo tras fallo mecanico: " + maquinaExpendedora.obtenerSaldoInsertadoEnCentimos());
-        System.out.println("Unidades sin consumir en canal 16: " + maquinaExpendedora.buscarCanal(16).obtenerCantidadUnidades());
     }
 
-    private static void probarContraejemploAlgoritmoVorazCambio() {
-        imprimirCabecera("CASO EXTRA 2THINK: FALLO DEL VORAZ CON 60 CENTIMOS (1x50 + 3x20)");
-        MaquinaExpendedora maquinaExpendedora = new MaquinaExpendedora(10);
-        maquinaExpendedora.cargarMonedasEnTubo(50, 1);
-        maquinaExpendedora.cargarMonedasEnTubo(20, 3);
-        maquinaExpendedora.registrarCanal(23, "Patatas Fritas", 140, 2);
+    private static void probarExtensionMenuCategorias() {
+        imprimirCabecera("FASE 5 - EXTENSION 3: MENU POR CATEGORIAS (ARBOL BINARIO)");
+        MaquinaExpendedora maquinaExpendedora = crearMaquinaCompleta(10);
+        maquinaExpendedora.mostrarMenuPreorden();
+        maquinaExpendedora.mostrarMenuInorden();
+        maquinaExpendedora.mostrarMenuPostorden();
+    }
+
+    private static void probarExtensionTarjetaYHistorial() {
+        imprimirCabecera("FASE 5 - EXTENSIONES 1 Y 2: PAGO CON TARJETA E HISTORIAL");
+        MaquinaExpendedora maquinaExpendedora = crearMaquinaCompleta(10);
+
+        System.out.println("[Compra 1: Efectivo exitoso]");
         maquinaExpendedora.insertarMoneda(200);
-        marcarCodigo(maquinaExpendedora, 2, 3);
+        marcarCodigo(maquinaExpendedora, 1, 4);
         maquinaExpendedora.confirmarCompra();
-        System.out.println("Saldo tras devolucion: " + maquinaExpendedora.obtenerSaldoInsertadoEnCentimos());
+
+        System.out.println("[Compra 2: Tarjeta con doble confirmacion erronea]");
+        marcarCodigo(maquinaExpendedora, 2, 3);
+        if (maquinaExpendedora.iniciarPagoConTarjeta()) {
+            marcarCodigo(maquinaExpendedora, 2, 4);
+            maquinaExpendedora.confirmarPagoConTarjeta(PagoTarjeta.ESTADO_APROBADO);
+        }
+
+        System.out.println("[Compra 3: Tarjeta rechazada]");
+        marcarCodigo(maquinaExpendedora, 2, 3);
+        if (maquinaExpendedora.iniciarPagoConTarjeta()) {
+            marcarCodigo(maquinaExpendedora, 2, 3);
+            maquinaExpendedora.confirmarPagoConTarjeta(PagoTarjeta.ESTADO_RECHAZADO);
+        }
+
+        System.out.println("[Compra 4: Tarjeta tiempo agotado]");
+        marcarCodigo(maquinaExpendedora, 3, 1);
+        if (maquinaExpendedora.iniciarPagoConTarjeta()) {
+            marcarCodigo(maquinaExpendedora, 3, 1);
+            maquinaExpendedora.confirmarPagoConTarjeta(PagoTarjeta.ESTADO_TIEMPO_AGOTADO);
+        }
+
+        System.out.println("[Compra 5: Tarjeta aprobada con atasco mecanico]");
+        maquinaExpendedora.activarFalloMecanicoSimulado();
+        marcarCodigo(maquinaExpendedora, 1, 6);
+        if (maquinaExpendedora.iniciarPagoConTarjeta()) {
+            marcarCodigo(maquinaExpendedora, 1, 6);
+            maquinaExpendedora.confirmarPagoConTarjeta(PagoTarjeta.ESTADO_APROBADO);
+        }
+
+        System.out.println("[Compra 6: Tarjeta aprobada exitosa]");
+        marcarCodigo(maquinaExpendedora, 1, 6);
+        if (maquinaExpendedora.iniciarPagoConTarjeta()) {
+            marcarCodigo(maquinaExpendedora, 1, 6);
+            maquinaExpendedora.confirmarPagoConTarjeta(PagoTarjeta.ESTADO_APROBADO);
+        }
+
+        System.out.println("[Compra 7: Tarjeta aprobada exitosa en canal 60]");
+        marcarCodigo(maquinaExpendedora, 6, 0);
+        if (maquinaExpendedora.iniciarPagoConTarjeta()) {
+            marcarCodigo(maquinaExpendedora, 6, 0);
+            maquinaExpendedora.confirmarPagoConTarjeta(PagoTarjeta.ESTADO_APROBADO);
+        }
+
+        System.out.println();
+        maquinaExpendedora.imprimirHistorialVentas();
     }
 }
