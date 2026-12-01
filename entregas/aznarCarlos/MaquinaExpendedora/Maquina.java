@@ -148,6 +148,35 @@ private Canal buscarCanal(int codigo) {
 }
 
 
+      private boolean esValida(int valor) {
+        for (int v : VALIDAS) {
+            if (v == valor) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    static String euros(int centimos) {
+        return (centimos / 100) + "," + (centimos % 100 < 10 ? "0" : "") + (centimos % 100) + "€";
+    }
+
+    private static String texto(Lista monedas) {
+        if (monedas.estaVacia()) {
+            return "(nada)";
+        }
+        String resultado = "";
+        for (int i = 0; i < monedas.tamano(); i++) {
+            if (i > 0) {
+                resultado += " + ";
+            }
+            resultado += euros(((Moneda) monedas.obtener(i)).valor());
+        }
+        return resultado;
+    }
+}
+
+
 
 
 
