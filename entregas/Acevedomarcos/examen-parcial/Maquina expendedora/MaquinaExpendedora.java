@@ -81,3 +81,33 @@ public int getSaldo() {
 public int getDepositoAuxiliar() {
     return depositoAuxiliar;
 }
+private int[] calcularCambio(int cambio) {
+    int[] cantidades = new int[6];
+
+    while (true) {
+        int total = 0;
+
+        for (int i = 0; i < 6; i++) {
+            total += cantidades[i] * valores[i];
+        }
+
+        if (total == cambio) {
+            return cantidades;
+        }
+
+        int posicion = 0;
+
+        while (posicion < 6 &&
+               cantidades[posicion] == tubos[posicion].getCantidad()) {
+
+            cantidades[posicion] = 0;
+            posicion++;
+        }
+
+        if (posicion == 6) {
+            return null;
+        }
+
+        cantidades[posicion]++;
+    }
+}
