@@ -105,5 +105,26 @@ public class MaquinaExpendedora {
 
         return total >= cambio;
     }
+    public boolean comprar(int codigo) {
+        Canal canal = buscarCanal(codigo);
+
+    if (canal == null) {
+        return false;
+    }
+
+    if (canal.estaAgotado()) {
+        return false;
+    }
+
+    if (saldo < canal.getPrecio()) {
+        return false;
+    }
+
+    canal.dispensar();
+
+    saldo = saldo - canal.getPrecio();
+
+    return true;
+}
 }
 
