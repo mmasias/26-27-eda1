@@ -17,7 +17,7 @@ Si el usuario cancela, la máquina le devuelve las monedas que había introducid
 | Canales de la máquina | Al preparar la máquina | Al buscar un canal por su código | Lista | Árbol: no necesitamos tanta organización para buscar los canales. |
 | Productos de cada canal | Al reponer por detrás | Al vender por delante | Cola | Pila: saldría primero el producto más nuevo y queremos vender primero el más antiguo. |
 | Monedas de la máquina | Cuando se guardan las monedas | Cuando se devuelve el cambio | Pilas separadas por valor | Cola: no necesitamos respetar el orden en el que entraron las monedas. |
-| Monedas del usuario | Cuando introduce dinero | Cuando compra o cancela | Cola | Pila: devolvería primero la última moneda introducida. |
+| Monedas del usuario | Cuando introduce dinero | Cuando compra o cancela | Pila | Estructura descartada: Cola, porque queremos trabajar con las monedas siguiendo el orden LIFO (última en entrar, primera en salir). |
 | Saldo del usuario | Al introducir cada moneda | Al comprar o cancelar | Variable | Lista: no hace falta guardar otra lista porque ya tenemos las monedas en una cola. |
 
 ### ¿Por qué hemos elegido estas estructuras?
