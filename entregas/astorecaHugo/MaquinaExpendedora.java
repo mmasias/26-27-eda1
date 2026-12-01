@@ -10,6 +10,12 @@ public class MaquinaExpendedora {
     private Pila monedas50;
     private Pila monedas100;
     private Pila monedas200;
+    private int monedasUsuario5;
+    private int monedasUsuario10;
+    private int monedasUsuario20;
+    private int monedasUsuario50;
+    private int monedasUsuario100;
+    private int monedasUsuario200;
 
     private int saldo;
 
@@ -26,6 +32,12 @@ public class MaquinaExpendedora {
         monedas50 = new Pila(CAPACIDAD_MAXIMA);
         monedas100 = new Pila(CAPACIDAD_MAXIMA);
         monedas200 = new Pila(CAPACIDAD_MAXIMA);
+        monedasUsuario5 = 0;
+        monedasUsuario10 = 0;
+        monedasUsuario20 = 0;
+        monedasUsuario50 = 0;
+        monedasUsuario100 = 0;
+        monedasUsuario200 = 0;
 
         saldo = 0;
     }
@@ -39,15 +51,73 @@ public class MaquinaExpendedora {
     }
 
     public void insertarMoneda(int valor) {
-        switch (valor) {
-            case 5, 10, 20, 50, 100, 200:
+        
+    switch (valor) {
+        case 5:
+            if (monedas5.getCantidad() + monedasUsuario5 < CAPACIDAD_MAXIMA) {
                 monedasUsuario.apilar(valor);
+                monedasUsuario5++;
                 saldo = saldo + valor;
-                break;
+            } else {
+                System.out.println("Compartimento de 5 céntimos lleno. Moneda devuelta.");
+            }
+            break;
 
-            default:
-                break;
-        }
+        case 10:
+            if (monedas10.getCantidad() + monedasUsuario10 < CAPACIDAD_MAXIMA) {
+                monedasUsuario.apilar(valor);
+                monedasUsuario10++;
+                saldo = saldo + valor;
+            } else {
+                System.out.println("Compartimento de 10 céntimos lleno. Moneda devuelta.");
+            }
+            break;
+
+        case 20:
+            if (monedas20.getCantidad() + monedasUsuario20 < CAPACIDAD_MAXIMA) {
+                monedasUsuario.apilar(valor);
+                monedasUsuario20++;
+                saldo = saldo + valor;
+            } else {
+                System.out.println("Compartimento de 20 céntimos lleno. Moneda devuelta.");
+            }
+            break;
+
+        case 50:
+            if (monedas50.getCantidad() + monedasUsuario50 < CAPACIDAD_MAXIMA) {
+                monedasUsuario.apilar(valor);
+                monedasUsuario50++;
+                saldo = saldo + valor;
+            } else {
+                System.out.println("Compartimento de 50 céntimos lleno. Moneda devuelta.");
+            }
+            break;
+
+        case 100:
+            if (monedas100.getCantidad() + monedasUsuario100 < CAPACIDAD_MAXIMA) {
+                monedasUsuario.apilar(valor);
+                monedasUsuario100++;
+                saldo = saldo + valor;
+            } else {
+                System.out.println("Compartimento de 100 céntimos lleno. Moneda devuelta.");
+            }
+            break;
+
+        case 200:
+            if (monedas200.getCantidad() + monedasUsuario200 < CAPACIDAD_MAXIMA) {
+                monedasUsuario.apilar(valor);
+                monedasUsuario200++;
+                saldo = saldo + valor;
+            } else {
+                System.out.println("Compartimento de 200 céntimos lleno. Moneda devuelta.");
+            }
+            break;
+
+        default:
+            System.out.println("Moneda no válida.");
+            break;
+    }
+}
     }
 
     public int getSaldo() {
@@ -89,16 +159,7 @@ public class MaquinaExpendedora {
         return rechazadas;
     }
 
-    public boolean tieneCambio(int cambio) {
-        int total = monedas5.getCantidad() * 5
-                  + monedas10.getCantidad() * 10
-                  + monedas20.getCantidad() * 20
-                  + monedas50.getCantidad() * 50
-                  + monedas100.getCantidad() * 100
-                  + monedas200.getCantidad() * 200;
-
-        return total >= cambio;
-    }
+    
     public boolean comprar(int codigo) {
 
     Canal canal = buscarCanal(codigo);
@@ -118,14 +179,15 @@ public class MaquinaExpendedora {
     int cambio = saldo - canal.getPrecio();
 
     if (!devolverCambio(cambio)) {
+        cancelarCompra();
         return false;
     }
 
     canal.dispensar();
 
-    saldo = 0;
+    guardarMonedasUsuario();
 
-    monedasUsuario = new Pila();
+    saldo = 0;
 
     return true;
 }
@@ -201,6 +263,7 @@ public boolean devolverCambio(int cambio) {
     return true;
 }
 
+
 public void cancelarCompra() {
 
     while (!monedasUsuario.estaVacia()) {
@@ -209,6 +272,14 @@ public void cancelarCompra() {
     }
 
     saldo = 0;
+
+    monedasUsuario5 = 0;
+    monedasUsuario10 = 0;
+    monedasUsuario20 = 0;
+    monedasUsuario50 = 0;
+    monedasUsuario100 = 0;
+    monedasUsuario200 = 0;
+
 }
 private boolean puedeDevolverCambio(int cambio) {
 
@@ -234,5 +305,42 @@ private boolean puedeDevolverCambio(int cambio) {
 
     return false;
 }
+private void guardarMonedasUsuario() {
+
+    for (int i = 0; i < monedasUsuario5; i++) {
+        monedas5.apilar(5);
+    }
+
+    for (int i = 0; i < monedasUsuario10; i++) {
+        monedas10.apilar(10);
+    }
+
+    for (int i = 0; i < monedasUsuario20; i++) {
+        monedas20.apilar(20);
+    }
+
+    for (int i = 0; i < monedasUsuario50; i++) {
+        monedas50.apilar(50);
+    }
+
+    for (int i = 0; i < monedasUsuario100; i++) {
+        monedas100.apilar(100);
+    }
+
+    for (int i = 0; i < monedasUsuario200; i++) {
+        monedas200.apilar(200);
+    }
+
+    while (!monedasUsuario.estaVacia()) {
+        monedasUsuario.desapilar();
+    }
+
+    monedasUsuario5 = 0;
+    monedasUsuario10 = 0;
+    monedasUsuario20 = 0;
+    monedasUsuario50 = 0;
+    monedasUsuario100 = 0;
+    monedasUsuario200 = 0;
 }
+
 
