@@ -36,10 +36,10 @@ public class Canal {
         return unidades.getCantidad();
     }
 
-    @Override
     public String toString() {
-        return codigo + " - " + producto.getNombre()
-                + " - Stock: " + getCantidad();
+        return codigo + " - "
+                + producto.getNombre()
+                + " - Stock: "
+                + getCantidad();
     }
-
 }
