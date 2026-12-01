@@ -1,0 +1,109 @@
+public class MaquinaExpendedora {
+
+    private ListaCanal canales;
+
+    private Pila monedasUsuario;
+
+    private Pila monedas5;
+    private Pila monedas10;
+    private Pila monedas20;
+    private Pila monedas50;
+    private Pila monedas100;
+    private Pila monedas200;
+
+    private int saldo;
+
+    private final int CAPACIDAD_MAXIMA = 10;
+
+    public MaquinaExpendedora() {
+        canales = new ListaCanal();
+
+        monedasUsuario = new Pila();
+
+        monedas5 = new Pila(CAPACIDAD_MAXIMA);
+        monedas10 = new Pila(CAPACIDAD_MAXIMA);
+        monedas20 = new Pila(CAPACIDAD_MAXIMA);
+        monedas50 = new Pila(CAPACIDAD_MAXIMA);
+        monedas100 = new Pila(CAPACIDAD_MAXIMA);
+        monedas200 = new Pila(CAPACIDAD_MAXIMA);
+
+        saldo = 0;
+    }
+
+    public void agregarCanal(Canal canal) {
+        canales.insertar(canal);
+    }
+
+    public Canal buscarCanal(int codigo) {
+        return canales.buscar(codigo);
+    }
+
+    public void insertarMoneda(int valor) {
+        switch (valor) {
+            case 5, 10, 20, 50, 100, 200:
+                monedasUsuario.apilar(valor);
+                saldo = saldo + valor;
+                break;
+
+            default:
+                break;
+        }
+    }
+
+    public int getSaldo() {
+        return saldo;
+    }
+
+    public int reponerMonedas(int valor, int cantidad) {
+        assert cantidad > 0;
+
+        switch (valor) {
+            case 5:
+                return introducirMonedas(monedas5, valor, cantidad);
+
+            case 10:
+                return introducirMonedas(monedas10, valor, cantidad);
+
+            case 20:
+                return introducirMonedas(monedas20, valor, cantidad);
+
+            case 50:
+                return introducirMonedas(monedas50, valor, cantidad);
+
+            case 100:
+                return introducirMonedas(monedas100, valor, cantidad);
+
+            case 200:
+                return introducirMonedas(monedas200, valor, cantidad);
+
+            default:
+                return cantidad;
+        }
+    }
+
+    private int introducirMonedas(Pila pila, int valor, int cantidad) {
+        int rechazadas = 0;
+
+        for (int i = 0; i < cantidad; i++) {
+            if (!pila.estaLlena()) {
+                pila.apilar(valor);
+            } else {
+                rechazadas++;
+            }
+        }
+
+        return rechazadas;
+    }
+
+    public boolean tieneCambio(int cambio) {
+        int total = monedas5.getCantidad() * 5
+                  + monedas10.getCantidad() * 10
+                  + monedas20.getCantidad() * 20
+                  + monedas50.getCantidad() * 50
+                  + monedas100.getCantidad() * 100
+                  + monedas200.getCantidad() * 200;
+
+        return total >= cambio;
+    }
+}
+
