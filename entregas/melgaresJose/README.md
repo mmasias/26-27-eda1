@@ -13,7 +13,6 @@ Acompañé a un amigo a comprar a las máquinas, y le observé pelear con la má
 | Monedas | Entran por arriba a un tubo | Sale por debajo del mismo tubo | Array, al haber un límite al tubo | Cola, por la forma de insertarse  |
 | Productos | Desde adelante al fondo por el reponedor| Por el frente | Pila | Array, pues hay un número fijo de *slots* |
 | Catálogo de productos | Por medio de la pantalla | Por el mismo lugar | Lista | Array, aunque limita el número de productos posibles |
-| Teclas marcadas por el usuario |	En el orden exacto para armar el código	| Cola  | Array de tamaño 2 |
 
 Tiene lugar el árbol binario/no-binario? **SI**, para la búsqueda de productos en el catálogo de forma más rápida y efectiva. Permite evitar buscarlos secuencialmente como en una lista y ordenar los datos internamente.
 

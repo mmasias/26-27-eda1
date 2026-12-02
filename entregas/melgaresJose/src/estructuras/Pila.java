@@ -1,3 +1,5 @@
+package estructuras;
+
 public class Pila {
     private Nodo cima;
 
@@ -5,13 +7,13 @@ public class Pila {
         cima = null;
     }
 
-    public void apilar(int valor) {
+    public void apilar(String valor) {
         cima = new Nodo(valor, cima);
     }
 
-    public int desapilar() {
+    public String desapilar() {
         assert !estaVacia();
-        int valor = cima.getValor();
+        String valor = cima.getValor();
         cima = cima.getSiguiente();
         return valor;
     }

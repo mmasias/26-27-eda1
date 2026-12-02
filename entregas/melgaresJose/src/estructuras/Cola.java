@@ -1,3 +1,5 @@
+package estructuras;
+
 public class Cola {
     private Nodo primero;
     private Nodo ultimo;
@@ -7,7 +9,7 @@ public class Cola {
         ultimo = null;
     }
 
-    public void encolar(int valor) {
+    public void encolar(String valor) {
         Nodo nuevo = new Nodo(valor, null);
         if (ultimo == null) {
             primero = nuevo;
@@ -17,9 +19,9 @@ public class Cola {
         ultimo = nuevo;
     }
 
-    public int desencolar() {
+    public String desencolar() {
         assert !estaVacia();
-        int valor = primero.getValor();
+        String valor = primero.getValor();
         primero = primero.getSiguiente();
         if (primero == null) {
             ultimo = null;
