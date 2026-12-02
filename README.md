@@ -44,11 +44,11 @@ La máquina tiene seis compartimentos de monedas, uno para cada denominación. C
 
 Si un compartimento está lleno, la moneda se devuelve al usuario.
 
-Cuando se realiza una compra, la máquina comprueba primero si puede devolver el cambio. Para hacerlo, intenta utilizar las monedas de mayor valor, buscando otra combinación si es necesario.
+Cuando se realiza una compra, la máquina comprueba primero si puede devolver el cambio exacto. Para hacerlo, intenta utilizar las monedas de mayor valor, buscando otra combinación si es necesario.
 
 Si no puede devolver el cambio exacto, no realiza la venta y devuelve el dinero introducido.
 
-Si el usuario cancela, se le devuelve el importe introducido.
+Si el usuario cancela, la máquina intenta devolver el importe utilizando monedas de mayor valor para conservar las monedas pequeñas. Si no encuentra una combinación exacta, devuelve las monedas originales.
 
 ## 6. Casos que se deben probar
 
