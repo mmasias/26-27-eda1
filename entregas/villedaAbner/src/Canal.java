@@ -8,4 +8,8 @@ public class Canal {
         this.precio = precio;
         this.numeroCanal = numeroCanal; 
     }
+
+    public int obtenerNumeroCanal(){
+        return numeroCanal;
+    }
 }

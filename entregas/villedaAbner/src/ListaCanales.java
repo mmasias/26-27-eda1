@@ -1,8 +1,19 @@
 public class ListaCanales {
+    private NodoCanal primero;
 
-    public void añadirCanal(int i, int j) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'añadirCanal'");
+    public ListaCanales() {
+        primero = null;
     }
+
+    public void añadirCanal(int numeroCanal, int precioCanal) {
+        Canal canalCreado = new Canal(precioCanal, numeroCanal);
+        NodoCanal nodoCreado = new NodoCanal(canalCreado, primero);
+        if(primero != null){
+            primero = nodoCreado; 
+        }
+        
+    }
+
     
+
 }
