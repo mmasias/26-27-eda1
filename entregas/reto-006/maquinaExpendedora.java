@@ -86,31 +86,24 @@ public class maquinaExpendedora {
     }
 
     public boolean insertarMoneda(int valor) {
-
         if (valor == 5 && cantidad5 + pendientes5 < capacidadMaxima) {
             monedasUsuario.apilar(valor);
             pendientes5++;
-
         } else if (valor == 10 && cantidad10 + pendientes10 < capacidadMaxima) {
             monedasUsuario.apilar(valor);
             pendientes10++;
-
         } else if (valor == 20 && cantidad20 + pendientes20 < capacidadMaxima) {
             monedasUsuario.apilar(valor);
             pendientes20++;
-
         } else if (valor == 50 && cantidad50 + pendientes50 < capacidadMaxima) {
             monedasUsuario.apilar(valor);
             pendientes50++;
-
         } else if (valor == 100 && cantidad100 + pendientes100 < capacidadMaxima) {
             monedasUsuario.apilar(valor);
             pendientes100++;
-
         } else if (valor == 200 && cantidad200 + pendientes200 < capacidadMaxima) {
             monedasUsuario.apilar(valor);
             pendientes200++;
-
         } else {
             System.out.println("Moneda no valida o tubo lleno.");
             return false;
@@ -122,5 +115,38 @@ public class maquinaExpendedora {
         System.out.println("Saldo actual: " + saldo + " centimos.");
 
         return true;
+    }
+
+    public int cancelar() {
+        int dineroDevuelto = 0;
+
+        while (!monedasUsuario.esta_vacia()) {
+            int moneda = monedasUsuario.desapilar();
+
+            dineroDevuelto += moneda;
+            quitarPendiente(moneda);
+        }
+
+        saldo = 0;
+
+        System.out.println("Se devuelven " + dineroDevuelto + " centimos.");
+
+        return dineroDevuelto;
+    }
+
+    private void quitarPendiente(int moneda) {
+        if (moneda == 5) {
+            pendientes5--;
+        } else if (moneda == 10) {
+            pendientes10--;
+        } else if (moneda == 20) {
+            pendientes20--;
+        } else if (moneda == 50) {
+            pendientes50--;
+        } else if (moneda == 100) {
+            pendientes100--;
+        } else if (moneda == 200) {
+            pendientes200--;
+        }
     }
 }
