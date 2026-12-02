@@ -1,6 +1,6 @@
 # Reto 006 - Máquinas expendedoras
 
-> Dinero en céntimos (200 = 2 €).
+El dinero lo puse en céntimos (200 = 2 €).
 
 ## Fase 1: observación
 
@@ -44,7 +44,7 @@ flowchart LR
 |Tubos|Al montar, 2 € → 5 cént.|Se recorren en ese orden|Lista|6 variables: código repetido|
 |Hucha|Moneda a tubo lleno|Solo el técnico|`int`|Pila: no se reutilizan|
 
-**Árbol:** no. Solo tendría sentido en el menú por categorías (extensión no hecha).
+Árbol: no. Solo tendría sentido en el menú por categorías (extensión no hecha).
 
 ## Fase 3: clases
 
@@ -120,19 +120,17 @@ Salida de cada caso: [`SALIDA.txt`](SALIDA.txt)
 ```
  Tubos: [50 x1] [20 x3]      Cambio: 60
 
- Mayor primero:  50 -> faltan 10 -> no hay      ✗
- Posible:        20 + 20 + 20                   ✓
+ Mayor primero:  50 -> faltan 10 -> no hay
+ Posible:        20 + 20 + 20
 ```
 
 Sí falla, y en la máquina importa porque los tubos se vacían. Lo acepto: lo peor que pasa es que no vende, nunca da mal el cambio.
 
 ## Nota final
 
-| | |
-|-|-|
-|**Cambié**|`saldo` como `int` → **Pila** de monedas insertadas, para que cancelar devuelva las mismas monedas|
-|**Cambié**|Dar cambio de una vez → primero `hayCambio`, después sacar (mismo método `pagarConTubos`)|
-|**Mantuve**|Tubo como **Pila** con capacidad aunque bastaba un contador: así es el tubo real|
-|**Mantuve**|Mayor moneda primero aunque a veces falla (ver 2Think)|
+- Cambié: el saldo iba a ser un `int`, pero al hacer cancelar vi que tenía que devolver las mismas monedas, así que puse una pila.
+- Cambié: antes sacaba el cambio de una vez, ahora primero miro si hay (`hayCambio`) y después lo saco.
+- Mantuve: el tubo como pila con capacidad aunque bastaba un contador, porque así es el tubo de verdad.
+- Mantuve: la moneda más grande primero aunque a veces falla.
 
 Extensiones: ninguna, preferí un núcleo pequeño y defendible.
