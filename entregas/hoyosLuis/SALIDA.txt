@@ -1,0 +1,89 @@
+
+=== Montaje de la máquina ===
+  Ya existe un canal con el código 33, no se añade.
+  Tubos: [2,00€: 4/5] [1,00€: 5/10] [0,50€: 5/10] [0,20€: 10/20] [0,10€: 10/20] [0,05€: 10/20] Hucha: 0,00€
+
+=== Venta normal: sale la unidad más antigua ===
+  Inserta 1,00€ -> saldo 1,00€
+  Inserta 0,50€ -> saldo 1,50€
+  Pulsa 33
+  Dispensa Agua (repuesto el día 1).
+  Cambio de 0,35€:
+    devuelve 0,20€
+    devuelve 0,10€
+    devuelve 0,05€
+  Tubos: [2,00€: 4/5] [1,00€: 6/10] [0,50€: 6/10] [0,20€: 9/20] [0,10€: 9/20] [0,05€: 9/20] Hucha: 0,00€
+
+=== Caso 1: saldo insuficiente ===
+  Inserta 0,50€ -> saldo 0,50€
+  Pulsa 45
+  Saldo insuficiente: faltan 0,70€.
+  Inserta 1,00€ -> saldo 1,50€
+  Pulsa 45
+  Dispensa Café (repuesto el día 2).
+  Cambio de 0,30€:
+    devuelve 0,20€
+    devuelve 0,10€
+
+=== Caso 2: canal agotado ===
+  Inserta 2,00€ -> saldo 2,00€
+  Pulsa 23
+  Dispensa Chocolatina (repuesto el día 1).
+  Cambio de 0,50€:
+    devuelve 0,50€
+  Inserta 2,00€ -> saldo 2,00€
+  Pulsa 23
+  Canal 23 (Chocolatina) agotado. Se conserva el saldo de 2,00€.
+  Pulsa cancelar.
+    devuelve 2,00€
+
+=== Caso 3: código inexistente ===
+  Inserta 1,00€ -> saldo 1,00€
+  Pulsa 99
+  Código inexistente. Se conserva el saldo de 1,00€.
+  Inserta 0,20€ -> saldo 1,20€
+  Pulsa 33
+  Dispensa Agua (repuesto el día 1).
+  Cambio de 0,05€:
+    devuelve 0,05€
+
+=== Caso 4: sin monedas para el cambio ===
+  Tubos: [2,00€: 0/5] [1,00€: 0/10] [0,50€: 0/10] [0,20€: 0/20] [0,10€: 0/20] [0,05€: 0/20] Hucha: 0,00€
+  Inserta 2,00€ -> saldo 2,00€
+  Pulsa 33
+  No hay monedas para dar 0,85€ de cambio. Venta rechazada.
+    devuelve 2,00€
+  Inserta 1,00€ -> saldo 1,00€
+  Inserta 0,10€ -> saldo 1,10€
+  Inserta 0,05€ -> saldo 1,15€
+  Pulsa 33
+  Dispensa Agua (repuesto el día 1).
+  Sin cambio.
+  Tubos: [2,00€: 0/5] [1,00€: 1/10] [0,50€: 0/10] [0,20€: 0/20] [0,10€: 1/20] [0,05€: 1/20] Hucha: 0,00€
+
+=== Caso 5: tubo de monedas lleno ===
+  Tubos: [2,00€: 5/5] [1,00€: 8/10] [0,50€: 6/10] [0,20€: 9/20] [0,10€: 8/20] [0,05€: 8/20] Hucha: 0,00€
+  Inserta 2,00€ -> saldo 2,00€
+  Inserta 2,00€ -> saldo 4,00€
+  Pulsa 12
+  Dispensa Bocadillo (repuesto el día 2).
+  Tubo de 2,00€ lleno: la moneda va a la hucha.
+  Tubo de 2,00€ lleno: la moneda va a la hucha.
+  Sin cambio.
+  Tubos: [2,00€: 5/5] [1,00€: 8/10] [0,50€: 6/10] [0,20€: 9/20] [0,10€: 8/20] [0,05€: 8/20] Hucha: 4,00€
+  Moneda de 0,01€ no aceptada: sale por la bandeja.
+
+=== Caso 6: cancelar a mitad de operación ===
+  Inserta 0,50€ -> saldo 0,50€
+  Inserta 0,20€ -> saldo 0,70€
+  Inserta 0,20€ -> saldo 0,90€
+  Pulsa cancelar.
+    devuelve 0,20€
+    devuelve 0,20€
+    devuelve 0,50€
+  Pulsa cancelar.
+  No hay nada que devolver.
+
+=== 2Think: la moneda mayor primero puede fallar ===
+  Tubos: [2,00€: 0/5] [1,00€: 0/10] [0,50€: 1/10] [0,20€: 3/20] [0,10€: 0/20] [0,05€: 0/20] Hucha: 0,00€
+  ¿Puede dar 0,60€? false (aunque 3 x 0,20€ = 0,60€)
