@@ -1,3 +1,4 @@
+```
 USUARIO
   │
   ├─ Inserta monedas ──► [ZONA TEMPORAL / SALDO]
@@ -18,3 +19,4 @@ USUARIO
                                         2. Monedas insertadas → tubos
                                            (o hucha si el tubo está lleno)
                                         3. Se entrega el cambio
+```
