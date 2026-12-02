@@ -23,6 +23,14 @@
 ### ¿Árbol?
 - El árbol fue descartado ya que el enunciado pide la mayor simplicidad posible, el árbol representa sobreingeniería, y el enunciado menciona un modelo pequeño y defendible, una máquina tiene pocos canales, si tuviera miles, el arbol estaría considerado pero al ser pocos una lista cumple la misma función, una estrutura mas sencilla es la indicada para el problema.
 
+## ¿Qué decisión de modelado se cambió al implementar?
 
+- Eliminar las clases Moneda y Producto: Al principio la idea era modificar Pila, Cola y Nodo para guardar objetos de tipo Moneda y Producto. Al ver las estructuras base de clase (que trabajan con int), se decidió no complicarlas ni meter cosas raras: se dejaron Pila y Cola intactas usando int (céntimos para las monedas y número de lote para las unidades del canal).
 
+- Envolver Pila y Cola en Tubo y Canal: En la tabla parecía que una Pila bastaba para un tubo, pero al programar salió un problema real: la Pila sola no sabe cuántas monedas tiene ni si llegó a su límite sin tener que desapilar todo (y eso también era necesario para puedeDarCambio()). Por eso se crearon Tubo (con contador y CAPACIDAD_MAXIMA) y Canal (con precio y numeroCanal) envolviendo a la Pila y la Cola.
 
+## ¿Qué decisión se mantuvo aunque costara?
+
+- Usar listas  propias (ListaCanales y ListaMonedero) con sus nodos a medida (NodoCanal y NodoTubo): Un array habría sido mucho más corto y rápido de picar, pero se mantuvo el diseño de listas dinámicas sin librerías ni genéricos, aunque costara pelearse con las referencias primero/siguiente, el orden de inserción al final para el monedero y los null al buscar.
+
+- Mantener el comportamiento real de Pila y Cola (y sus nombres): Con Tubo teniendo un contador, habría sido fácil hacer trampa y dar cambio restando del contador sin tocar la Pila. Se mantuvo el apilar() y desapilar() reales y el encolar()/desencolar() en cada canal para que el código reflejara fielmente la tabla.
