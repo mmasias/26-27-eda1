@@ -89,5 +89,43 @@ public class pruebas {
 
         maquina6.cancelar();
 
+
+        System.out.println();
+        System.out.println("===== PRUEBA 9: CAMBIO CON VARIAS DENOMINACIONES =====");
+
+        maquinaExpendedora maquina7 = new maquinaExpendedora();
+
+        maquina7.agregarCanal(7, "Agua", 20);
+        maquina7.reponerCanal(7, 2);
+
+        maquina7.agregarCanal(8, "Chicle", 10);
+        maquina7.reponerCanal(8, 2);
+
+        maquina7.insertarMoneda(20);
+        maquina7.comprar(7);
+
+        maquina7.insertarMoneda(10);
+        maquina7.comprar(8);
+
+        maquina7.insertarMoneda(50);
+        maquina7.comprar(7);
+
+
+        System.out.println();
+        System.out.println("===== PRUEBA 10: MONEDA CON TUBO LLENO =====");
+
+        maquinaExpendedora maquina8 = new maquinaExpendedora();
+
+        maquina8.agregarCanal(9, "Chicle", 5);
+        maquina8.reponerCanal(9, 10);
+
+        for (int i = 0; i < 10; i++) {
+            maquina8.insertarMoneda(5);
+            maquina8.comprar(9);
+        }
+
+        maquina8.insertarMoneda(5);
+        maquina8.cancelar();
+
     }
 }

@@ -1,3 +1,4 @@
+
 public class maquinaExpendedora {
 
     private listaCanales canales;
@@ -105,7 +106,7 @@ public class maquinaExpendedora {
             monedasUsuario.apilar(valor);
             pendientes200++;
         } else {
-            System.out.println("Moneda no valida o tubo lleno.");
+            System.out.println("Moneda devuelta: moneda no valida o tubo lleno.");
             return false;
         }
 
