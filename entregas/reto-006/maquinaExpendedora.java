@@ -179,4 +179,115 @@ public class maquinaExpendedora {
             monedas.desapilar();
         }
     }
+
+    private boolean devolverCambio(int cambio) {
+        for (int a = 0; a <= cantidad5; a++) {
+            for (int b = 0; b <= cantidad10; b++) {
+                for (int c = 0; c <= cantidad20; c++) {
+                    for (int d = 0; d <= cantidad50; d++) {
+                        for (int e = 0; e <= cantidad100; e++) {
+                            for (int f = 0; f <= cantidad200; f++) {
+
+                                int total = a * 5 + b * 10 + c * 20
+                                        + d * 50 + e * 100 + f * 200;
+
+                                if (total == cambio) {
+                                    quitarMonedas(monedas5, a);
+                                    quitarMonedas(monedas10, b);
+                                    quitarMonedas(monedas20, c);
+                                    quitarMonedas(monedas50, d);
+                                    quitarMonedas(monedas100, e);
+                                    quitarMonedas(monedas200, f);
+
+                                    cantidad5 -= a;
+                                    cantidad10 -= b;
+                                    cantidad20 -= c;
+                                    cantidad50 -= d;
+                                    cantidad100 -= e;
+                                    cantidad200 -= f;
+
+                                    return true;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        return false;
+    }
+
+    private void guardarMonedasUsuario() {
+        while (!monedasUsuario.esta_vacia()) {
+            int moneda = monedasUsuario.desapilar();
+
+            if (moneda == 5) {
+                monedas5.apilar(moneda);
+                cantidad5++;
+            } else if (moneda == 10) {
+                monedas10.apilar(moneda);
+                cantidad10++;
+            } else if (moneda == 20) {
+                monedas20.apilar(moneda);
+                cantidad20++;
+            } else if (moneda == 50) {
+                monedas50.apilar(moneda);
+                cantidad50++;
+            } else if (moneda == 100) {
+                monedas100.apilar(moneda);
+                cantidad100++;
+            } else if (moneda == 200) {
+                monedas200.apilar(moneda);
+                cantidad200++;
+            }
+        }
+
+        pendientes5 = 0;
+        pendientes10 = 0;
+        pendientes20 = 0;
+        pendientes50 = 0;
+        pendientes100 = 0;
+        pendientes200 = 0;
+    }
+
+    public boolean comprar(int codigo) {
+        canal canalBuscado = canales.buscar(codigo);
+
+        if (canalBuscado == null) {
+            System.out.println("El canal no existe.");
+            return false;
+        }
+
+        if (canalBuscado.estaAgotado()) {
+            System.out.println("El canal esta agotado.");
+            return false;
+        }
+
+        if (saldo < canalBuscado.getPrecio()) {
+            System.out.println("Saldo insuficiente.");
+            return false;
+        }
+
+        int cambio = saldo - canalBuscado.getPrecio();
+
+        if (!hayCambio(cambio)) {
+            System.out.println("La maquina no dispone del cambio exacto.");
+            return false;
+        }
+
+        devolverCambio(cambio);
+
+        canalBuscado.dispensar();
+
+        guardarMonedasUsuario();
+
+        saldo = 0;
+
+        System.out.println("Producto dispensado: " + canalBuscado.getNombre());
+        System.out.println("Precio: " + canalBuscado.getPrecio() + " centimos.");
+        System.out.println("Cambio devuelto: " + cambio + " centimos.");
+
+        return true;
+    }
 }
