@@ -149,4 +149,34 @@ public class maquinaExpendedora {
             pendientes200--;
         }
     }
+
+    private boolean hayCambio(int cambio) {
+        for (int a = 0; a <= cantidad5; a++) {
+            for (int b = 0; b <= cantidad10; b++) {
+                for (int c = 0; c <= cantidad20; c++) {
+                    for (int d = 0; d <= cantidad50; d++) {
+                        for (int e = 0; e <= cantidad100; e++) {
+                            for (int f = 0; f <= cantidad200; f++) {
+
+                                int total = a * 5 + b * 10 + c * 20
+                                        + d * 50 + e * 100 + f * 200;
+
+                                if (total == cambio) {
+                                    return true;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        return false;
+    }
+
+    private void quitarMonedas(pila monedas, int cantidad) {
+        for (int i = 0; i < cantidad; i++) {
+            monedas.desapilar();
+        }
+    }
 }
