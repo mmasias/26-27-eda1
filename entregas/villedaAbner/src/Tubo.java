@@ -4,27 +4,36 @@ public class Tubo {
     private final int CAPACIDAD_MAXIMA = 20;
     private int contador;
 
-    public Tubo(int valorMoneda){
+    public Tubo(int valorMoneda) {
         tubo = new Pila();
         this.valorMoneda = valorMoneda;
         contador = 0;
     }
 
-    public void meterMoneda(int valor){
+    public void meterMoneda(int valor) {
         tubo.apilar(valor);
         contador++;
     }
 
-    public int sacarMoneda(){
+    public int sacarMoneda() {
         contador--;
         return tubo.desapilar();
     }
 
-    public int valorMoneda(){
+    public int obtenerCantidad() {
+        return contador;
+    }
+
+    public int valorMoneda() {
         return valorMoneda;
     }
 
-    public boolean estaLleno(){
+    public boolean estaLleno() {
         return contador == CAPACIDAD_MAXIMA;
+        
     }
+
+    public boolean estaVacio() {
+    return contador == 0;
+}
 }

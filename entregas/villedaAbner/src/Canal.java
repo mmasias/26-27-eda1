@@ -13,8 +13,8 @@ public class Canal {
         canal.encolar(lote);
     }
 
-    public void sacarUnidad(){
-        canal.desencolar();
+    public int sacarUnidad(){
+       return canal.desencolar();
     }
 
     public boolean  estaVacio(){
@@ -23,5 +23,9 @@ public class Canal {
 
     public int obtenerNumeroCanal(){
         return numeroCanal;
+    }
+
+    public int obtenerPrecio() {
+       return precio;
     }
 }

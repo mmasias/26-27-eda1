@@ -33,8 +33,14 @@ public class ListaMonedero {
         return temporal.getTubo();
     }
 
+    public void insertarMoneda(int valor){
+        buscarTubo(valor).meterMoneda(valor);
+    }
+
     public NodoTubo obtenerPrimero(){
         return primero;
     }
+
+   
 
 }
