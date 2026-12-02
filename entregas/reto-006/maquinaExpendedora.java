@@ -57,4 +57,31 @@ public class maquinaExpendedora {
         pendientes100 = 0;
         pendientes200 = 0;
     }
+
+    public void agregarCanal(int codigo, String nombre, int precio) {
+        if (canales.buscar(codigo) != null) {
+            System.out.println("Ya existe un canal con ese codigo.");
+        } else if (precio <= 0) {
+            System.out.println("El precio debe ser mayor que cero.");
+        } else {
+            canal nuevoCanal = new canal(codigo, nombre, precio);
+            canales.insertar(nuevoCanal);
+
+            System.out.println("Canal añadido correctamente.");
+        }
+    }
+
+    public void reponerCanal(int codigo, int cantidad) {
+        canal canalBuscado = canales.buscar(codigo);
+
+        if (canalBuscado == null) {
+            System.out.println("El canal no existe.");
+        } else if (cantidad <= 0) {
+            System.out.println("La cantidad debe ser mayor que cero.");
+        } else {
+            canalBuscado.reponer(cantidad);
+
+            System.out.println("Productos repuestos correctamente.");
+        }
+    }
 }
