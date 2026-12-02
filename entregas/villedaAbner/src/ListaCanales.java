@@ -8,12 +8,18 @@ public class ListaCanales {
     public void añadirCanal(int numeroCanal, int precioCanal) {
         Canal canalCreado = new Canal(precioCanal, numeroCanal);
         NodoCanal nodoCreado = new NodoCanal(canalCreado, primero);
-        if(primero != null){
-            primero = nodoCreado; 
-        }
+       primero = nodoCreado;
         
     }
 
-    
+    public Canal buscarCanal(int numeroCanal){
+        NodoCanal temporal = primero;
+
+        while (temporal != null && temporal.getCanal().obtenerNumeroCanal() != numeroCanal) {
+            temporal = temporal.getSiguiente();
+        }
+
+        return temporal.getCanal();
+    }
 
 }
