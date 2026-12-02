@@ -8,6 +8,18 @@ public class Canal {
         this.precio = precio;
         this.numeroCanal = numeroCanal; 
     }
+    
+    public void reponerUnidad(int lote){
+        canal.encolar(lote);
+    }
+
+    public void sacarUnidad(){
+        canal.desencolar();
+    }
+
+    public boolean  estaVacio(){
+        return canal.estaVacia();
+    }
 
     public int obtenerNumeroCanal(){
         return numeroCanal;

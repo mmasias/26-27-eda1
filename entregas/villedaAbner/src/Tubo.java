@@ -10,7 +10,19 @@ public class Tubo {
         contador = 0;
     }
 
-    
+    public void meterMoneda(int valor){
+        tubo.apilar(valor);
+        contador++;
+    }
+
+    public int sacarMoneda(){
+        contador--;
+        return tubo.desapilar();
+    }
+
+    public int valorMoneda(){
+        return valorMoneda;
+    }
 
     public boolean estaLleno(){
         return contador == CAPACIDAD_MAXIMA;
