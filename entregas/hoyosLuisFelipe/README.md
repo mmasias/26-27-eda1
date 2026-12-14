@@ -2,7 +2,7 @@
 
 > **Luis Felipe Hoyos Vega** · EDA I · 2026-2027
 
-Un modelo, sin código. Las decisiones, con lo que se descartó y por qué, están en la [tabla de modelado](tablaDeModelado.md).
+Un modelo, sin código. Las decisiones, con lo que se descartó y por qué, están en la [tabla de modelado](tablaDeModelado.md). Cómo se hizo, con el prompt usado con la IA, está en el [proceso](proceso.md).
 
 ## ¿Por qué dos árboles?
 
