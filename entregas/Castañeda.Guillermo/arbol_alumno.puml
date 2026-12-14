@@ -1,0 +1,27 @@
+@startwbs
+* Alumno / Grado\n(Arbol · Nodo · Lista)
+** Curso 1
+*** 1º Cuatrimestre (max. 5 asignaturas)
+**** RegistroAsignatura 1\n[asignatura, estado, calificación, créditos]
+**** RegistroAsignatura 2\n[asignatura, estado, calificación, créditos]
+**** ... (hasta 5)
+*** 2º Cuatrimestre (max. 5 asignaturas)
+**** RegistroAsignatura 1\n[asignatura, estado, calificación, créditos]
+**** ... (hasta 5)
+** Curso 2
+*** 1º Cuatrimestre (max. 5 asignaturas)
+**** RegistroAsignatura\n[asignatura, estado, calificación, créditos]
+*** 2º Cuatrimestre (max. 5 asignaturas)
+**** RegistroAsignatura\n[asignatura, estado, calificación, créditos]
+** Curso 3
+*** 1º Cuatrimestre (max. 5 asignaturas)
+**** RegistroAsignatura\n[asignatura, estado, calificación, créditos]
+*** 2º Cuatrimestre (max. 5 asignaturas)
+**** RegistroAsignatura\n[asignatura, estado, calificación, créditos]
+** Curso 4
+*** 1º Cuatrimestre (max. 5 asignaturas)
+**** RegistroAsignatura\n[asignatura, estado, calificación, créditos]
+*** 2º Cuatrimestre (max. 5 asignaturas)
+**** RegistroAsignatura\n[asignatura, estado, calificación, créditos]
+** Validación con Grafo de Prerrequisitos\n[comprueba estados frente a dependencias]
+@endwbs
