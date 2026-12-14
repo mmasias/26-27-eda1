@@ -1,0 +1,157 @@
+@startuml carrera
+left to right direction
+skinparam defaultFontName Helvetica
+skinparam rectangleFontSize 11
+skinparam roundCorner 12
+skinparam shadowing false
+skinparam ArrowColor #4A4A4A
+
+title Mi carrera · cada intento de asignatura es un nodo
+
+legend right
+  <back:#F8C9C4> rojo </back> suspendida
+  <back:#FFD8A8> naranja </back> 2º intento
+  <back:#FFF6CC> amarillo </back> optativa (elegir una por plaza)
+  <color:#C0392B>- - ></color> repite
+  <color:#E74C3C><b>——></b></color> se cursa antes de aprobar la previa
+endlegend
+
+rectangle "Semestre 1 · 1º curso" as SEM1 #F7F7F7;line:999999 {
+  rectangle "TEO" as TEO #DCEAFB
+  rectangle "PRG1" as PRG1 #DCEAFB
+  rectangle "IGPS" as IGPS #F8C9C4;line:C0392B;text:7B241C
+  rectangle "MAT1" as MAT1 #DCEAFB
+  rectangle "FIS" as FIS #DCEAFB
+}
+
+rectangle "Semestre 2 · 1º curso" as SEM2 #F7F7F7;line:999999 {
+  rectangle "MAT2" as MAT2 #F8C9C4;line:C0392B;text:7B241C
+  rectangle "PRG2" as PRG2 #DCEAFB
+  rectangle "TIC" as TIC #DCEAFB
+  rectangle "DISC" as DISC #F8C9C4;line:C0392B;text:7B241C
+  rectangle "LOG" as LOG #F8C9C4;line:C0392B;text:7B241C
+}
+
+rectangle "Semestre 3 · 2º curso" as SEM3 #F7F7F7;line:999999 {
+  rectangle "REDES" as REDES #DDF1E1
+  rectangle "EST" as EST #DDF1E1
+  rectangle "BD1" as BD1 #DDF1E1
+  rectangle "EDA1" as EDA1 #DDF1E1
+  rectangle "NUM" as NUM #DDF1E1
+  rectangle "IGPS (2º)" as IGPS_2 #FFD8A8;line:D35400;line.bold
+}
+
+rectangle "Semestre 4 · 2º curso" as SEM4 #F7F7F7;line:999999 {
+  rectangle "LP" as LP #DDF1E1
+  rectangle "SO" as SO #DDF1E1
+  rectangle "BD2" as BD2 #DDF1E1
+  rectangle "EDA2" as EDA2 #DDF1E1
+  rectangle "ING2" as ING2 #DDF1E1
+  rectangle "MAT2 (2º)" as MAT2_2 #FFD8A8;line:D35400;line.bold
+  rectangle "DISC (2º)" as DISC_2 #FFD8A8;line:D35400;line.bold
+  rectangle "LOG (2º)" as LOG_2 #FFD8A8;line:D35400;line.bold
+}
+
+rectangle "Semestre 5 · 3º curso" as SEM5 #F7F7F7;line:999999 {
+  rectangle "IS1" as IS1 #FCE9D2
+  rectangle "SDPP" as SDPP #FCE9D2
+  rectangle "ETI" as ETI #FCE9D2
+  rectangle "ING3" as ING3 #FCE9D2
+  rectangle "ORG" as ORG #FFF6CC;line.dashed
+  rectangle "INVM" as INVM #FFF6CC;line.dashed
+  rectangle "TPCV" as TPCV #FFF6CC;line.dashed
+  rectangle "CONT1" as CONT1 #FFF6CC;line.dashed
+  rectangle "LAB1" as LAB1 #FFF6CC;line.dashed
+}
+
+rectangle "Semestre 6 · 3º curso" as SEM6 #F7F7F7;line:999999 {
+  rectangle "IS2" as IS2 #FCE9D2
+  rectangle "DSI" as DSI #FCE9D2
+  rectangle "SEG" as SEG #FCE9D2
+  rectangle "ING4" as ING4 #FCE9D2
+  rectangle "RRHH" as RRHH #FFF6CC;line.dashed
+  rectangle "MKE" as MKE #FFF6CC;line.dashed
+  rectangle "SIC" as SIC #FFF6CC;line.dashed
+  rectangle "CONT2" as CONT2 #FFF6CC;line.dashed
+  rectangle "LAB2" as LAB2 #FFF6CC;line.dashed
+}
+
+rectangle "Semestre 7 · 4º curso" as SEM7 #F7F7F7;line:999999 {
+  rectangle "PRACT" as PRACT #E9E2F5
+  rectangle "PW1" as PW1 #E9E2F5
+  rectangle "IA" as IA #E9E2F5
+  rectangle "PROY" as PROY #E9E2F5
+  rectangle "AUT" as AUT #FFF6CC;line.dashed
+  rectangle "MKD" as MKD #FFF6CC;line.dashed
+  rectangle "ANI" as ANI #FFF6CC;line.dashed
+  rectangle "MFIN" as MFIN #FFF6CC;line.dashed
+  rectangle "TGPS1" as TGPS1 #FFF6CC;line.dashed
+}
+
+rectangle "Semestre 8 · 4º curso" as SEM8 #F7F7F7;line:999999 {
+  rectangle "TFG" as TFG #E9E2F5
+  rectangle "PW2" as PW2 #E9E2F5
+  rectangle "ECO" as ECO #E9E2F5
+  rectangle "APL" as APL #FFF6CC;line.dashed
+  rectangle "CCI" as CCI #FFF6CC;line.dashed
+  rectangle "CPM" as CPM #FFF6CC;line.dashed
+  rectangle "AEF" as AEF #FFF6CC;line.dashed
+  rectangle "TGPS2" as TGPS2 #FFF6CC;line.dashed
+}
+
+SEM1 -[hidden]-> SEM2
+SEM2 -[hidden]-> SEM3
+SEM3 -[hidden]-> SEM4
+SEM4 -[hidden]-> SEM5
+SEM5 -[hidden]-> SEM6
+SEM6 -[hidden]-> SEM7
+SEM7 -[hidden]-> SEM8
+
+PRG1 --> PRG2
+PRG2 --> EDA1
+DISC_2 -[#E74C3C,bold]-> EDA1
+EDA1 --> EDA2
+PRG2 --> LP
+EDA1 --> LP
+LP --> PW1
+BD2 --> PW1
+PW1 --> PW2
+MAT1 --> MAT2
+MAT1 --> EST
+MAT2_2 -[#E74C3C,bold]-> NUM
+LOG_2 -[#E74C3C,bold]-> BD1
+BD1 --> BD2
+TEO --> REDES
+TIC --> REDES
+TEO --> SO
+PRG2 --> SO
+SO --> SDPP
+REDES --> SDPP
+EDA2 --> SDPP
+REDES --> SEG
+DISC_2 --> SEG
+SO --> SEG
+IGPS_2 --> IS1
+PRG2 --> IS1
+BD2 --> IS1
+IS1 --> IS2
+IS1 --> DSI
+IS2 --> PROY
+DSI --> PROY
+EDA2 --> IA
+EST --> IA
+LOG_2 --> IA
+ING2 --> ING3
+ING3 --> ING4
+CONT1 --> CONT2
+CONT2 --> AEF
+LAB1 --> LAB2
+TGPS1 --> TGPS2
+MAT1 --> MFIN
+PROY --> TFG
+IS2 --> TFG
+IGPS .[#C0392B].> IGPS_2 : repite
+MAT2 .[#C0392B].> MAT2_2 : repite
+DISC .[#C0392B].> DISC_2 : repite
+LOG .[#C0392B].> LOG_2 : repite
+@enduml
