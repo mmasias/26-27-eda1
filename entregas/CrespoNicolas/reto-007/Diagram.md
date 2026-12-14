@@ -4,30 +4,30 @@
 
 ```mermaid
 flowchart LR
-    N_GRADO["Grado en Ingeniería Informática"] --> N_PLAN["Plan de Estudios (Arreglo [4])"]
+    N_GRADO["Grado en Ingeniería Informática"] --> N_PLAN["Plan de Estudios (Arreglo 4)"]
 
-    N_PLAN -->|cursos[0]| C1["1er Curso (Arreglo [2])"]
-    N_PLAN -->|cursos[1]| C2["2º Curso (Arreglo [2])"]
-    N_PLAN -->|cursos[2]| C3["3er Curso (Arreglo [2])"]
-    N_PLAN -->|cursos[3]| C4["4º Curso (Arreglo [2])"]
+    N_PLAN -->|cursos 0| C1["1er Curso (Arreglo 2)"]
+    N_PLAN -->|cursos 1| C2["2º Curso (Arreglo 2)"]
+    N_PLAN -->|cursos 2| C3["3er Curso (Arreglo 2)"]
+    N_PLAN -->|cursos 3| C4["4º Curso (Arreglo 2)"]
 
-    C1 -->|sem[0]| C1_S1["1º-S1"]
-    C1 -->|sem[1]| C1_S2["1º-S2"]
+    C1 -->|sem 0| C1_S1["1º-S1"]
+    C1 -->|sem 1| C1_S2["1º-S2"]
     C1_S1 -->|lista| A11_1["Tec. y Est. Ordenadores"] --> A11_2["Programación I"] --> A11_3["Intro. Gestión Proy. SW"] --> A11_4["Matemática I"] --> A11_5["Física"]
     C1_S2 -->|lista| A12_1["Matemática II"] --> A12_2["Programación II"] --> A12_3["TIC"] --> A12_4["Matemática Discreta"] --> A12_5["Lógica"]
 
-    C2 -->|sem[0]| C2_S1["2º-S1"]
-    C2 -->|sem[1]| C2_S2["2º-S2"]
+    C2 -->|sem 0| C2_S1["2º-S1"]
+    C2 -->|sem 1| C2_S2["2º-S2"]
     C2_S1 -->|lista| A21_1["Matemática Numérica"] --> A21_2["EDA I"] --> A21_3["Bases de Datos I"] --> A21_4["Redes de Ordenadores"] --> A21_5["Estadística"]
     C2_S2 -->|lista| A22_1["Prog. Orientada a Objetos"] --> A22_2["Bases de Datos II"] --> A22_3["Lenguajes de Prog."] --> A22_4["Inglés"] --> A22_5["EDA II"]
 
-    C3 -->|sem[0]| C3_S1["3º-S1"]
-    C3 -->|sem[1]| C3_S2["3º-S2"]
+    C3 -->|sem 0| C3_S1["3º-S1"]
+    C3 -->|sem 1| C3_S2["3º-S2"]
     C3_S1 -->|lista| A31_1["Ing. de Software I"] --> A31_2["Sist. Distribuidos"] --> A31_3["Ética y Legislación"] --> A31_4["Inglés III"] --> A31_5["Optativa I"]
     C3_S2 -->|lista| A32_1["Ing. de Software II"] --> A32_2["Dirección Sist. Info."] --> A32_3["Seguridad y Criptografía"] --> A32_4["Inglés IV"] --> A32_5["Optativa II"]
 
-    C4 -->|sem[0]| C4_S1["4º-S1"]
-    C4 -->|sem[1]| C4_S2["4º-S2"]
+    C4 -->|sem 0| C4_S1["4º-S1"]
+    C4 -->|sem 1| C4_S2["4º-S2"]
     C4_S1 -->|lista| A41_1["Practicum"] --> A41_2["Programación Web I"] --> A41_3["Inteligencia Artificial"] --> A41_4["Proyectos"] --> A41_5["Optativa III"]
     C4_S2 -->|lista| A42_1["Trabajo Fin de Grado (12 Cr)"] --> A42_2["Programación Web II"] --> A42_3["Economía y Emprend."] --> A42_4["Optativa IV"]
 ```
