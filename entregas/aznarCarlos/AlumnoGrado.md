@@ -1,22 +1,7 @@
 # Diagrama alumno 
 ![Alt text](image.png)
 <details>
-```
-@startmindmap
-<style>
-mindmapDiagram {
-  BackgroundColor #FFFFFF
-  node {
-    RoundCorner 8
-    LineThickness 2
-    FontSize 13
-    Shadowing 0
-  }
-  arrow {
-    LineColor #4A6078
-    LineThickness 2
-  }
-}
+
 </style>
 <summary>Ver código PlantUML</summary>
  
