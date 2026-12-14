@@ -24,9 +24,9 @@ Al contrastar el planteamiento base (*4 cursos, 2 semestres por curso, 5 asignat
 
 ## 4. Contrato mínimo de los nodos del Grado
 
-* **`Grado`**: `nombre` (*"Grado en Ingeniería Informática"*), lista de 4 `Curso`.
+* **`Grado`**: `nombre` (*"Grado en Ingeniería Informática"*), `creditosTotales` (`240`), lista de 4 `Curso`.
 * **`Curso`**: `numero` (`1`..`4`), lista de 2 `Semestre`.
-* **`Semestre`**: `numero` (`1`..`2`), `creditosTotales` (`30`), lista de `Asignatura` obligatorias y, cuando corresponde (3º y 4º), un `BloqueOptativa`.
+* **`Semestre`**: `numero` (`1`..`2`), `creditosSemestre` (`30`), lista de `Asignatura` obligatorias y, cuando corresponde (3º y 4º), un `BloqueOptativa`.
 * **`BloqueOptativa`**: `nombre` (`Optativa I`..`IV`), `creditos` (`6`), lista de 5 `Asignatura` optativas disponibles.
 * **`Asignatura`**: `codigo`, `nombre`, `creditos` (`6` o `12`) y `tipo` (`OBLIGATORIA` / `OPTATIVA`).
 
