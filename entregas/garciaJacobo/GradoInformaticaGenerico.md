@@ -72,7 +72,9 @@ Para mantener una organización correcta del árbol, establezco las siguientes c
 - No establezco un límite fijo en el número de cursos, cuatrimestres o asignaturas.
 - ## 7. Diagrama UML completo del árbol
 
-El siguiente diagrama representa un ejemplo del grado de Ingeniería Informática. En él se muestra cómo organizo el grado en cursos, cuatrimestres, asignaturas y optativas.
+## 7. Diagrama del árbol completo
+
+El siguiente diagrama representa un ejemplo del grado de Ingeniería Informática. En él se muestra la organización de los cursos, cuatrimestres, asignaturas y grupos de optativas.
 
 ```mermaid
 flowchart TB
@@ -95,22 +97,36 @@ flowchart TB
     C4 --> C41["1.º Cuatrimestre"]
     C4 --> C42["2.º Cuatrimestre"]
 
-    C11 --> A1["Asignatura"]
-    C11 --> A2["Asignatura"]
-    C12 --> A3["Asignatura"]
+    C11 --> A1["Asignatura 1"]
+    C11 --> A2["Asignatura 2"]
+    C12 --> A3["Asignatura 3"]
 
-    C21 --> A4["Asignatura"]
-    C22 --> A5["Asignatura"]
+    C21 --> A4["Asignatura 4"]
+    C21 --> A5["Asignatura 5"]
+    C22 --> A6["Asignatura 6"]
 
-    C31 --> A6["Asignatura"]
-    C32 --> A7["Asignatura"]
+    C31 --> A7["Asignatura 7"]
+    C31 --> O1["Optativas"]
+    O1 --> OA1["Optativa 1"]
+    O1 --> OA2["Optativa 2"]
 
-    C41 --> A8["Asignatura"]
-    C42 --> O["Optativas"]
+    C32 --> A8["Asignatura 8"]
+    C32 --> O2["Optativas"]
+    O2 --> OA3["Optativa 3"]
+    O2 --> OA4["Optativa 4"]
 
-    O --> O1["Optativa 1"]
-    O --> O2["Optativa 2"]
-    O --> O3["Optativa 3"]
+    C41 --> A9["Asignatura 9"]
+    C42 --> A10["Asignatura 10"]
+    C42 --> O3["Optativas"]
+    O3 --> OA5["Optativa 5"]
+    O3 --> OA6["Optativa 6"]
 ```
 
-Todos los elementos del diagrama se representan utilizando el mismo tipo de nodo. Para conectarlos utilizo las referencias `primerHijo` y `siguienteHermano`.
+**Funcionamiento del árbol:**
+
+- El grado es la raíz.
+- Cada curso es hijo del grado.
+- Cada cuatrimestre es hijo de su curso.
+- Las asignaturas son hijas de su cuatrimestre.
+- Cuando hay asignaturas optativas, creo un nodo `Optativas` que las agrupa.
+- Cada nodo puede tener tantos hijos como necesite.
