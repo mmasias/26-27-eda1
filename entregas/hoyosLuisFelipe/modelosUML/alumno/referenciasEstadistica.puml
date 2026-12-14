@@ -1,0 +1,58 @@
+@startuml
+
+title Estadística: 3 convocatorias en el árbol del alumno, 1 solo nodo en el árbol del grado
+
+hide empty members
+
+package "Árbol del grado" {
+object "Grado en Ingeniería Informática" as grado
+object "Curso Segundo" as gc
+object "Semestre I" as gs
+object "Estadística" as gA #D6EAF8 {
+  código = GII-CSJ038
+  créditos = 6
+}
+}
+
+package "Árbol del alumno" {
+object "Luis Felipe Hoyos Vega" as alumno
+object "2025-2026" as a2
+object "Semestre 1" as a2p1
+object "Estadística" as a2p1c6 #F8D7DA {
+  nota = 1.5
+  estado = suspensa
+}
+object "Extraordinaria" as a2p3
+object "Estadística" as a2p3c2 #F8D7DA {
+  nota = 4.3
+  estado = suspensa
+}
+object "2026-2027" as a3
+object "Semestre 1" as a3p1
+object "Estadística" as a3p1c5 #FFF3CD {
+  estado = en curso
+}
+}
+
+grado -d-> gc
+gc -d-> gs
+gs -d-> gA
+alumno -u-> a2
+a2 -u-> a2p1
+a2p1 -u-> a2p1c6
+a2p1c6 .u.> gA : referencia
+a2 -u-> a2p3
+a2p3 -u-> a2p3c2
+a2p3c2 .u.> gA : referencia
+alumno -u-> a3
+a3 -u-> a3p1
+a3p1 -u-> a3p1c5
+a3p1c5 .u.> gA : referencia
+
+' orden cronológico de años y periodos: enlaces invisibles, solo afectan al dibujo
+a2 -[hidden]r- a3
+a2p1 -[hidden]r- a2p3
+a2p3 -[hidden]r- a3p1
+
+
+@enduml

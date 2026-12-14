@@ -1,0 +1,245 @@
+@startuml
+
+title Árbol del alumno: completo
+
+hide empty members
+left to right direction
+
+object "Luis Felipe Hoyos Vega" as alumno {
+  grado → Grado en Ingeniería Informática
+  ingreso = 2024-2025, Semestre 2
+}
+object "2024-2025" as a1
+object "Semestre 2" as a1p1
+object "Programación I" as a1p1c1 #DFF0D8 {
+  asignatura → GII-IYA003
+  grupo = Nuevo Ingreso
+  nota = 8.8
+  estado = aprobada
+}
+object "Matemática I" as a1p1c2 #F8D7DA {
+  asignatura → GII-IYA009
+  grupo = Nuevo Ingreso
+  nota = 0.5
+  estado = suspensa
+}
+object "Física" as a1p1c3 #DFF0D8 {
+  asignatura → GII-IYA011
+  grupo = Nuevo Ingreso
+  nota = 6.0
+  estado = aprobada
+}
+object "Tecnologías de la Información y Comunicación" as a1p1c4 #DFF0D8 {
+  asignatura → GII-CSJ145
+  grupo = II 1201
+  nota = 5.6
+  estado = aprobada
+}
+object "Lógica" as a1p1c5 #F8D7DA {
+  asignatura → GII-IYA008
+  grupo = II 1201
+  nota = 2.8
+  estado = suspensa
+}
+object "Extraordinaria" as a1p2
+object "Lógica" as a1p2c1 #DFF0D8 {
+  asignatura → GII-IYA008
+  nota = 5.8
+  estado = aprobada
+}
+object "Matemática I" as a1p2c2 #F8D7DA {
+  asignatura → GII-IYA009
+  nota = 2.0
+  estado = suspensa
+}
+object "2025-2026" as a2
+object "Semestre 1" as a2p1
+object "Tecnología y Estructura de Ordenadores" as a2p1c1 #DFF0D8 {
+  asignatura → GII-IYA001
+  grupo = II 1101 + IOI 3101
+  nota = 5.1
+  estado = aprobada
+}
+object "Introducción a la Gestión de Proyectos de Software" as a2p1c2 #DFF0D8 {
+  asignatura → GII-IYA058
+  grupo = II 1101
+  nota = 5.9
+  estado = aprobada
+}
+object "Matemática I" as a2p1c3 #F8D7DA {
+  asignatura → GII-IYA009
+  grupo = IOI 1101, II 1101
+  nota = 3.7
+  estado = suspensa
+}
+object "Redes de Ordenadores" as a2p1c4 #DFF0D8 {
+  asignatura → GII-IYA022
+  grupo = II 2101
+  nota = 5.4
+  estado = aprobada
+}
+object "Bases de Datos I" as a2p1c5 #DFF0D8 {
+  asignatura → GII-IYA023
+  grupo = II 2101
+  nota = 8.8
+  estado = aprobada
+}
+object "Estadística" as a2p1c6 #F8D7DA {
+  asignatura → GII-CSJ038
+  grupo = II + IOI 2101
+  nota = 1.5
+  estado = suspensa
+}
+object "Semestre 2" as a2p2
+object "Matemática II" as a2p2c1 #DFF0D8 {
+  asignatura → GII-IYA010
+  grupo = II 1201
+  nota = 5.9
+  estado = aprobada
+}
+object "Programación II" as a2p2c2 #DFF0D8 {
+  asignatura → GII-IYA005
+  grupo = II 1201 + CA 3201 + IOI 3201
+  nota = 7.9
+  estado = aprobada
+}
+object "Matemática Discreta" as a2p2c3 #DFF0D8 {
+  asignatura → GII-IYA007
+  grupo = II 1201
+  nota = 5.4
+  estado = aprobada
+}
+object "Bases de Datos II" as a2p2c4 #DFF0D8 {
+  asignatura → GII-IYA024
+  grupo = II 2201
+  nota = 8.5
+  estado = aprobada
+}
+object "Inglés II" as a2p2c5 #F8D7DA {
+  asignatura → GII-IDI002
+  grupo = II 2201
+  nota = 1.0
+  estado = suspensa
+}
+object "Extraordinaria" as a2p3
+object "Inglés II" as a2p3c1 #DFF0D8 {
+  asignatura → GII-IDI002
+  nota = 5.2
+  estado = aprobada
+}
+object "Estadística" as a2p3c2 #F8D7DA {
+  asignatura → GII-CSJ038
+  nota = 4.3
+  estado = suspensa
+}
+object "Matemática I" as a2p3c3 #F8D7DA {
+  asignatura → GII-IYA009
+  nota = 3.0
+  estado = suspensa
+}
+object "2026-2027" as a3
+object "Semestre 1" as a3p1
+object "Ética y Legislación Informática" as a3p1c1 #FFF3CD {
+  asignatura → GII-IYA041
+  grupo = II 3101
+  estado = en curso
+}
+object "Matemática I" as a3p1c2 #FFF3CD {
+  asignatura → GII-IYA009
+  grupo = IOI 1101 + II 1101
+  estado = en curso
+}
+object "Laboratorio de Nuevas Tendencias en Tecnologías I" as a3p1c3 #FFF3CD {
+  asignatura → GII-IYA061
+  grupo = II 3101
+  estado = en curso
+}
+object "Estructuras de Datos y Algoritmos I" as a3p1c4 #FFF3CD {
+  asignatura → GII-IYA025
+  grupo = II 2101 + IOI 4101
+  estado = en curso
+}
+object "Estadística" as a3p1c5 #FFF3CD {
+  asignatura → GII-CSJ038
+  grupo = IOI 2101 + II 2101
+  estado = en curso
+}
+object "Matemática Numérica" as a3p1c6 #FFF3CD {
+  asignatura → GII-IYA028
+  grupo = IOI + IIAA + II 2101
+  estado = en curso
+}
+object "Semestre 2" as a3p2
+object "Dirección de Sistemas de Información" as a3p2c1 #E2E3E5 {
+  asignatura → GII-IYA042
+  estado = matriculada
+}
+object "Laboratorio de Nuevas Tendencias en Tecnologías II" as a3p2c2 #E2E3E5 {
+  asignatura → GII-IYA062
+  estado = matriculada
+}
+object "Lenguajes de Programación" as a3p2c3 #E2E3E5 {
+  asignatura → GII-IYA027
+  estado = matriculada
+}
+object "Sistemas Operativos" as a3p2c4 #E2E3E5 {
+  asignatura → GII-IYA004
+  estado = matriculada
+}
+object "Estructuras de Datos y Algoritmos II" as a3p2c5 #E2E3E5 {
+  asignatura → GII-IYA026
+  estado = matriculada
+}
+
+alumno --> a1
+a1 --> a1p1
+a1p1 --> a1p1c1
+a1p1 --> a1p1c2
+a1p1 --> a1p1c3
+a1p1 --> a1p1c4
+a1p1 --> a1p1c5
+a1 --> a1p2
+a1p2 --> a1p2c1
+a1p2 --> a1p2c2
+alumno --> a2
+a2 --> a2p1
+a2p1 --> a2p1c1
+a2p1 --> a2p1c2
+a2p1 --> a2p1c3
+a2p1 --> a2p1c4
+a2p1 --> a2p1c5
+a2p1 --> a2p1c6
+a2 --> a2p2
+a2p2 --> a2p2c1
+a2p2 --> a2p2c2
+a2p2 --> a2p2c3
+a2p2 --> a2p2c4
+a2p2 --> a2p2c5
+a2 --> a2p3
+a2p3 --> a2p3c1
+a2p3 --> a2p3c2
+a2p3 --> a2p3c3
+alumno --> a3
+a3 --> a3p1
+a3p1 --> a3p1c1
+a3p1 --> a3p1c2
+a3p1 --> a3p1c3
+a3p1 --> a3p1c4
+a3p1 --> a3p1c5
+a3p1 --> a3p1c6
+a3 --> a3p2
+a3p2 --> a3p2c1
+a3p2 --> a3p2c2
+a3p2 --> a3p2c3
+a3p2 --> a3p2c4
+a3p2 --> a3p2c5
+
+legend right
+|= estado |= color |
+| aprobada | <back:#DFF0D8>      </back> |
+| suspensa / no presentado | <back:#F8D7DA>      </back> |
+| en curso | <back:#FFF3CD>      </back> |
+| matriculada (aún no empieza) | <back:#E2E3E5>      </back> |
+endlegend
+
+@enduml
