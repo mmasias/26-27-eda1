@@ -74,7 +74,7 @@ Para mantener una organización correcta del árbol, establezco las siguientes c
 
 ## 7. Diagrama del árbol completo
 
-El siguiente diagrama representa un ejemplo del grado de Ingeniería Informática. Cada cuatrimestre contiene una asignatura de ejemplo y, en tercero y cuarto, también se incluyen los grupos de optativas.
+El siguiente diagrama representa un ejemplo del grado de Ingeniería Informática. Cada cuatrimestre contiene una asignatura obligatoria de ejemplo y, en tercero y cuarto, un nodo de optativas con cinco asignaturas disponibles.
 
 ```mermaid
 flowchart TB
@@ -99,34 +99,47 @@ flowchart TB
 
     C11 --> A1["Asignatura"]
     C12 --> A2["Asignatura"]
-
     C21 --> A3["Asignatura"]
     C22 --> A4["Asignatura"]
 
     C31 --> A5["Asignatura"]
-    C31 --> O1["Optativas"]
-    O1 --> OA1["Optativa 1"]
-    O1 --> OA2["Optativa 2"]
+    C31 --> O31["Optativas"]
+    O31 --> O311["Optativa 1"]
+    O31 --> O312["Optativa 2"]
+    O31 --> O313["Optativa 3"]
+    O31 --> O314["Optativa 4"]
+    O31 --> O315["Optativa 5"]
 
     C32 --> A6["Asignatura"]
-    C32 --> O2["Optativas"]
-    O2 --> OA3["Optativa 3"]
-    O2 --> OA4["Optativa 4"]
+    C32 --> O32["Optativas"]
+    O32 --> O321["Optativa 1"]
+    O32 --> O322["Optativa 2"]
+    O32 --> O323["Optativa 3"]
+    O32 --> O324["Optativa 4"]
+    O32 --> O325["Optativa 5"]
 
     C41 --> A7["Asignatura"]
-    C41 --> O3["Optativas"]
-    O3 --> OA5["Optativa 5"]
-    O3 --> OA6["Optativa 6"]
+    C41 --> O41["Optativas"]
+    O41 --> O411["Optativa 1"]
+    O41 --> O412["Optativa 2"]
+    O41 --> O413["Optativa 3"]
+    O41 --> O414["Optativa 4"]
+    O41 --> O415["Optativa 5"]
 
     C42 --> A8["Asignatura"]
-    C42 --> O4["Optativas"]
-    O4 --> OA7["Optativa 7"]
-    O4 --> OA8["Optativa 8"]
+    C42 --> O42["Optativas"]
+    O42 --> O421["Optativa 1"]
+    O42 --> O422["Optativa 2"]
+    O42 --> O423["Optativa 3"]
+    O42 --> O424["Optativa 4"]
+    O42 --> O425["Optativa 5"]
 ```
 
-En este ejemplo:
-- Primero y segundo tienen una asignatura por cuatrimestre.
-- Tercero y cuarto tienen una asignatura y un nodo de optativas por cuatrimestre.
-- Cada nodo de optativas agrupa varias asignaturas optativas.
-- Todos los elementos utilizan la misma estructura de nodo.
+**Distribución del ejemplo:**
+- Primero: una asignatura por cuatrimestre.
+- Segundo: una asignatura por cuatrimestre.
+- Tercero: una asignatura y cinco optativas en cada cuatrimestre.
+- Cuarto: una asignatura y cinco optativas en cada cuatrimestre.
+
+Las cinco optativas de cada cuatrimestre se agrupan dentro de su propio nodo `Optativas`.
    
