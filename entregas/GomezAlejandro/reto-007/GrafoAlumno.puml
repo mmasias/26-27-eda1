@@ -1,0 +1,56 @@
+
+@startuml GrafoAlumno
+
+skinparam classAttributeIconSize 0
+
+class Alumno {
+  - dni: String
+  - nombre: String
+  - expediente: String
+}
+
+class Matricula {
+  - cursoAcademico: String
+  - fechaMatricula: String
+  - creditosTotales: int
+}
+
+class Asignatura {
+  - codigo: String
+  - nombre: String
+  - creditos: int
+  - tipo: String
+}
+
+class Curso {
+  - numeroCurso: int
+}
+
+class Semestre {
+  - numeroSemestre: int
+}
+
+class HistorialAcademico {
+  - asignaturasAprobadas: int
+  - asignaturasSuspensas: int
+  + consultarPendientes(): void
+}
+
+class DetalleMatricula {
+  - estado: String
+  - nota: double
+  - repetida: boolean
+}
+
+Alumno "1" -- "0..*" Matricula : realiza
+Alumno "1" -- "1" HistorialAcademico : tiene
+
+Matricula "1" *-- "1..*" DetalleMatricula
+DetalleMatricula "0..*" --> "1" Asignatura : selecciona
+
+Asignatura "0..*" --> "1" Semestre : pertenece a
+Semestre "1" -- "1" Curso : pertenece a
+
+HistorialAcademico "1" -- "0..*" DetalleMatricula : registra
+
+@enduml

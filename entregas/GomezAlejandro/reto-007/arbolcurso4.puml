@@ -1,0 +1,174 @@
+@startuml
+title GRADO EN INGENIERIA INFORMATICA - CUARTO CURSO
+
+left to right direction
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+
+class "Grado en Ingenieria Informatica" as Grado
+class "4º Curso" as Curso
+class "1º Cuatrimestre" as C1
+class "2º Cuatrimestre" as C2
+
+class "Proyectos" as A42 {
+    codigo: GII-CSJ146
+    profesor: Juan Manuel Castanedo Galan
+    creditos: 6 ECTS
+    tipo: Obligatoria
+}
+
+class "Programacion Web I" as A43 {
+    codigo: GII-IYA049
+    profesor: David Perez Alvarez
+    creditos: 6 ECTS
+    tipo: Obligatoria
+}
+
+class "Inteligencia Artificial" as A44 {
+    codigo: GII-IYA051
+    profesor: Jose Manuel Brenosa
+    creditos: 6 ECTS
+    tipo: Obligatoria
+}
+
+class "Practicum" as A47 {
+    codigo: GII-PRII01
+    profesor: Santos Gracia Villar
+    creditos: 6 ECTS
+    tipo: Obligatoria
+}
+
+class "Optativa" as O1
+
+class "Matematicas Financieras" as A39 {
+    codigo: GII-CSJ040
+    profesor: Juan Luis Vidal Mazon
+    creditos: 6 ECTS
+    tipo: Optativa
+}
+
+class "Animacion Digital" as A40 {
+    codigo: GII-CSJ125
+    profesor: Ian Amieva Gadsden
+    creditos: 6 ECTS
+    tipo: Optativa
+}
+
+class "Marketing Digital y Medios Interactivos" as A41 {
+    codigo: GII-CSJ137
+    profesor: Adriana del Val Ruiz
+    creditos: 6 ECTS
+    tipo: Optativa
+}
+
+class "Automatica y Control" as A45 {
+    codigo: GII-IYA053
+    profesor: Jose Brenosa
+    creditos: 6 ECTS
+    tipo: Optativa
+}
+
+class "Taller de Gestion de Proyectos de Software I" as A46 {
+    codigo: GII-IYA063
+    profesor: Diana Lizeth Espejo Gavilan
+    creditos: 6 ECTS
+    tipo: Optativa
+}
+
+class "Economia de la Empresa y Emprendedores" as A51 {
+    codigo: GII-CSJ118
+    profesor: Sofia Gomez Pino
+    creditos: 6 ECTS
+    tipo: Obligatoria
+}
+
+class "Programacion Web II" as A53 {
+    codigo: GII-IYA050
+    profesor: David Perez Alvarez
+    creditos: 6 ECTS
+    tipo: Obligatoria
+}
+
+class "Trabajo de Fin de Grado" as A55 {
+    codigo: GII-TFGII
+    profesor: Santos Gracia Villar
+    creditos: 6 ECTS
+    tipo: Obligatoria
+}
+
+class "Optativa" as O2
+
+class "Administracion de la Produccion y Logistica" as A48 {
+    codigo: GII-CSJ041
+    profesor: Juan Manuel Castanedo
+    creditos: 6 ECTS
+    tipo: Optativa
+}
+
+class "Analisis de Estados Financieros" as A49 {
+    codigo: GII-CSJ043
+    profesor: Ruben Calderon Iglesias
+    creditos: 6 ECTS
+    tipo: Optativa
+}
+
+class "Comunicacion Corporativa e Institucional" as A50 {
+    codigo: GII-CSJ063
+    profesor: Miguel Angel Poveda
+    creditos: 6 ECTS
+    tipo: Optativa
+}
+
+class "Creacion de Productos Multimedia" as A52 {
+    codigo: GII-CSJ161
+    profesor: Adriana del Val Ruiz
+    creditos: 6 ECTS
+    tipo: Optativa
+}
+
+class "Taller de Gestion de Proyectos de Software II" as A54 {
+    codigo: GII-IYA064
+    profesor: Lazaro Hernandez Rodriguez
+    creditos: 6 ECTS
+    tipo: Optativa
+}
+
+Grado *-- Curso
+Curso *-- C1
+Curso *-- C2
+
+C1 *-- A42
+C1 *-- A43
+C1 *-- A44
+C1 *-- A47
+C1 *-- O1
+
+O1 *-- A39
+O1 *-- A40
+O1 *-- A41
+O1 *-- A45
+O1 *-- A46
+
+C2 *-- A51
+C2 *-- A53
+C2 *-- A55
+C2 *-- O2
+
+O2 *-- A48
+O2 *-- A49
+O2 *-- A50
+O2 *-- A52
+O2 *-- A54
+
+note right of O1
+    El alumno debe elegir
+    UNA asignatura optativa
+    entre las disponibles.
+end note
+
+note right of O2
+    El alumno debe elegir
+    UNA asignatura optativa
+    entre las disponibles.
+end note
+@enduml
