@@ -1,0 +1,81 @@
+@startuml
+left to right direction
+title Instancia Representativa del Árbol del Grado (Casos Estructurales)
+
+object "Grado en Ingeniería Informática\n(240 créditos)" as G
+
+object "Curso 1 (60 cr.)" as C1
+object "Curso 2 (60 cr.)" as C2
+object "Curso 3 (60 cr.)" as C3
+object "Curso 4 (60 cr.)" as C4
+
+G --> C1
+G --> C2
+G --> C3
+G --> C4
+
+' Caso 1: Semestre estándar (5 obligatorias x 6 cr.)
+object "C1 - Semestre 1 (30 cr.)" as C1S1
+C1 --> C1S1
+
+object "GII-IYA001 | Tec. y Estructura de Ordenadores (6 cr.)" as IYA001
+object "GII-IYA003 | Programación I (6 cr.)" as IYA003
+object "GII-IYA009 | Matemática I (6 cr.)" as IYA009
+object "GII-IYA011 | Física (6 cr.)" as IYA011
+object "GII-IYA058 | Intro. Gestión Proyectos Software (6 cr.)" as IYA058
+
+C1S1 --> IYA001
+C1S1 --> IYA003
+C1S1 --> IYA009
+C1S1 --> IYA011
+C1S1 --> IYA058
+
+' Caso 2: Semestre con BloqueOptativa (4 obligatorias + 1 bloque de 5 opciones)
+object "C3 - Semestre 1 (30 cr.)" as C3S1
+C3 --> C3S1
+
+object "GII-IYA038 | Ingeniería de Software I (6 cr.)" as IYA038
+object "GII-IYA040 | Sist. Distribuidos y Prog. Paralela (6 cr.)" as IYA040
+object "GII-IYA041 | Ética y Legislación Informática (6 cr.)" as IYA041
+object "GII-IDI003 | Inglés III (6 cr.)" as IDI003
+object "Bloque Optativa I (6 cr.)" as OPT1
+
+C3S1 --> IYA038
+C3S1 --> IYA040
+C3S1 --> IYA041
+C3S1 --> IDI003
+C3S1 --> OPT1
+
+object "GII-IYA061 | Lab. Nuevas Tendencias en Tec. I (6 cr.)" as IYA061
+object "GII-CSJ102 | Investigación de Mercados (6 cr.)" as CSJ102
+object "Organización de Empresas (6 cr.)" as ORG_EMP
+object "Teoría y Práctica Comunicación Visual (6 cr.)" as COM_VIS
+object "Contabilidad I (6 cr.)" as CONT1
+
+OPT1 --> IYA061
+OPT1 --> CSJ102
+OPT1 --> ORG_EMP
+OPT1 --> COM_VIS
+OPT1 --> CONT1
+
+' Caso 3: Excepción TFG de 12 créditos (3 obligatorias + 1 bloque optativo)
+object "C4 - Semestre 2 (30 cr.)" as C4S2
+C4 --> C4S2
+
+object "GII-TFGII | Trabajo de Fin de Grado (12 cr.)" as TFGII
+object "GII-IYA050 | Programación Web II (6 cr.)" as IYA050
+object "Economía de la Empresa y Emprendedores (6 cr.)" as ECO_EMP
+object "Bloque Optativa IV (6 cr.)" as OPT4
+
+C4S2 --> TFGII
+C4S2 --> IYA050
+C4S2 --> ECO_EMP
+C4S2 --> OPT4
+
+note bottom of G
+  Se muestran los 3 patrones estructurales del plan
+  (semestre estándar, bloque optativo y excepción TFG 12 cr.).
+  El catálogo completo de los 8 semestres figura en docs/fase2-modelo-grado.md.
+end note
+
+@enduml
