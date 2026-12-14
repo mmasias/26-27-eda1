@@ -1,0 +1,68 @@
+@startuml
+skinparam classAttributeIconSize 0
+hide empty members
+title Modelo del alumno
+
+class Alumno {
+  - nombre: String
+  - expediente: Expediente
+}
+
+class Expediente {
+  - grado: Grado
+  - registros: Lista<RegistroAsignatura>
+  - matriculas: Lista<Matricula>
+  - pendientes: Cola<Asignatura>
+  + abrirMatricula(cursoAcademico): Matricula
+  + matricular(Matricula, Asignatura): boolean
+  + anular(Matricula, Asignatura): boolean
+  + reconocer(Asignatura, motivo)
+  + calificar(Asignatura, convocatoria, nota): boolean
+  + comprobarPermanenciaPrimerCurso(): boolean
+  + contarCreditosSuperados(): int
+  + calcularNotaMedia(): double
+  + estaTitulado(): boolean
+  + getMarca(Asignatura): String
+}
+
+class Matricula {
+  - cursoAcademico: String
+  - asignaturas: Lista<Asignatura>
+  + agregar(Asignatura)
+  + quitar(Asignatura): boolean
+  + contarCreditos(): int
+}
+
+class RegistroAsignatura {
+  - asignatura: Asignatura
+  - estado: String
+  - intentos: Lista<Intento>
+  + matricular(cursoAcademico)
+  + anularMatricula()
+  + reconocer(motivo)
+  + registrarIntento(Intento, maximo)
+  + contarConvocatoriasConsumidas(): int
+  + estaSuperada(): boolean
+}
+
+class Intento {
+  - cursoAcademico: String
+  - convocatoria: String
+  - nota: double
+  + esAprobado(): boolean
+  + esNoPresentado(): boolean
+  + consumeConvocatoria(): boolean
+}
+
+class "Asignatura" as Asignatura <<del modelo del grado>> #EEEEEE
+class "Grado" as Grado <<del modelo del grado>> #EEEEEE
+
+Alumno *-- "1" Expediente
+Expediente --> "1" Grado
+Expediente *-- "*" Matricula : Lista
+Expediente *-- "*" RegistroAsignatura : Lista
+Expediente o-- "*" Asignatura : pendientes (Cola)
+Matricula o-- "*" Asignatura
+RegistroAsignatura --> "1" Asignatura
+RegistroAsignatura *-- "*" Intento : Lista
+@enduml

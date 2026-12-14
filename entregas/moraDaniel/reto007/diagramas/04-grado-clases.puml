@@ -1,0 +1,70 @@
+@startuml
+skinparam classAttributeIconSize 0
+hide empty members
+title Modelo del grado
+
+class Grado {
+  - nombre: String
+  - cursos: Lista<Curso>
+  - asignaturas: Asignatura[]
+  - requisitos: Requisito[]
+  + agregarCurso(numero): Curso
+  + agregarAsignatura(Semestre, codigo, nombre, creditos, tipo): Asignatura
+  + agregarHuecoOptativo(Semestre, codigo, nombre, creditos): Asignatura
+  + agregarOpcion(hueco, codigo, nombre): Asignatura
+  + agregarRequisito(previa, posterior, esObligatorio)
+  + buscarAsignatura(codigo): Asignatura
+  + calcularCreditos(): int
+  + buscarAfectadas(Asignatura, soloObligatorios): Lista<Asignatura>
+  + buscarCadena(origen, destino): Lista<Requisito>
+  + pintar(Expediente): String
+}
+
+class Curso {
+  - numero: int
+  - semestres: Lista<Semestre>
+  + agregarSemestre(numero): Semestre
+  + calcularCreditos(): int
+}
+
+class Semestre {
+  - numero: int
+  - asignaturas: Lista<Asignatura>
+  + agregarAsignatura(Asignatura)
+  + calcularCreditos(): int
+}
+
+class Asignatura {
+  - codigo: String
+  - nombre: String
+  - creditos: int
+  - tipo: String
+  - huecoOptativo: Asignatura
+  - opciones: Lista<Asignatura>
+  - requisitos: Requisito[]
+  + esHuecoOptativo(): boolean
+  + esOpcionOptativa(): boolean
+}
+
+class Requisito {
+  - previa: Asignatura
+  - posterior: Asignatura
+  - esObligatorio: boolean
+  + saleDe(Asignatura): boolean
+  + llegaA(Asignatura): boolean
+}
+
+class PlanUneatlantico {
+  + {static} crear(): Grado
+}
+
+PlanUneatlantico ..> Grado : construye
+Grado *-- "4" Curso
+Curso *-- "2" Semestre
+Semestre o-- "4..5" Asignatura
+Asignatura o-- "0..5" Asignatura : opciones
+Grado o-- "*" Asignatura : índice
+Grado *-- "*" Requisito
+Requisito --> "2" Asignatura : previa / posterior
+Asignatura o-- "*" Requisito
+@enduml

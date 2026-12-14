@@ -1,0 +1,158 @@
+@startuml
+left to right direction
+skinparam nodesep 6
+skinparam ranksep 40
+title Modelo del grado: listas de listas
+
+node "Grado en Ingeniería Informática\n240 ECTS" as grado #F4D03F
+node "Curso 1\n60 ECTS" as curso1 #85C1E9
+node "Semestre 1\n30 ECTS" as curso1sem1 #AED6F1
+node "Tecnología y Estructura de Ordenadores\n6 ECTS" as IYA001 #FFFFFF
+node "Programación I\n6 ECTS" as IYA003 #FFFFFF
+node "Introducción a la Gestión de Proyectos de Software\n6 ECTS" as IYA058 #FFFFFF
+node "Matemática I\n6 ECTS" as IYA009 #FFFFFF
+node "Física\n6 ECTS" as IYA011 #FFFFFF
+node "Semestre 2\n30 ECTS" as curso1sem2 #AED6F1
+node "Matemática II\n6 ECTS" as IYA010 #FFFFFF
+node "Programación II\n6 ECTS" as IYA005 #FFFFFF
+node "Tecnologías de la Información y Comunicación\n6 ECTS" as CSJ145 #FFFFFF
+node "Matemática Discreta\n6 ECTS" as IYA007 #FFFFFF
+node "Lógica\n6 ECTS" as IYA008 #FFFFFF
+node "Curso 2\n60 ECTS" as curso2 #85C1E9
+node "Semestre 1\n30 ECTS" as curso2sem1 #AED6F1
+node "Redes de Ordenadores\n6 ECTS" as IYA022 #FFFFFF
+node "Estadística\n6 ECTS" as CSJ038 #FFFFFF
+node "Bases de Datos I\n6 ECTS" as IYA023 #FFFFFF
+node "Estructuras de Datos y Algoritmos I\n6 ECTS" as IYA025 #FFFFFF
+node "Matemática Numérica\n6 ECTS" as IYA028 #FFFFFF
+node "Semestre 2\n30 ECTS" as curso2sem2 #AED6F1
+node "Lenguajes de Programación\n6 ECTS" as IYA027 #FFFFFF
+node "Sistemas Operativos\n6 ECTS" as IYA004 #FFFFFF
+node "Bases de Datos II\n6 ECTS" as IYA024 #FFFFFF
+node "Estructuras de Datos y Algoritmos II\n6 ECTS" as IYA026 #FFFFFF
+node "Inglés II\n6 ECTS" as IDI002 #FFFFFF
+node "Curso 3\n60 ECTS" as curso3 #85C1E9
+node "Semestre 1\n30 ECTS" as curso3sem1 #AED6F1
+node "Ingeniería de Software I\n6 ECTS" as IYA038 #FFFFFF
+node "Sistemas Distribuidos y Programación en Paralelo\n6 ECTS" as IYA040 #FFFFFF
+node "Ética y Legislación Informática\n6 ECTS" as IYA041 #FFFFFF
+node "Inglés III\n6 ECTS" as IDI003 #FFFFFF
+node "Optativa I\n6 ECTS (elegir 1)" as OPT1 #F5CBA7
+node "Organización de Empresas" as CSJ076 #FDEBD0
+node "Investigación de Mercados" as CSJ102 #FDEBD0
+node "Teoría y Práctica de la Comunicación Visual" as CSJ011 #FDEBD0
+node "Contabilidad I" as CSJ003 #FDEBD0
+node "Laboratorio de Nuevas Tendencias en Tecnologías I" as IYA061 #FDEBD0
+node "Semestre 2\n30 ECTS" as curso3sem2 #AED6F1
+node "Ingeniería de Software II\n6 ECTS" as IYA039 #FFFFFF
+node "Dirección de Sistemas de Información\n6 ECTS" as IYA042 #FFFFFF
+node "Seguridad Informática y Criptografía\n6 ECTS" as IYA043 #FFFFFF
+node "Inglés IV\n6 ECTS" as IDI004 #FFFFFF
+node "Optativa II\n6 ECTS (elegir 1)" as OPT2 #F5CBA7
+node "Recursos Humanos" as CSJ079 #FDEBD0
+node "Marketing Estratégico y Operativo" as CSJ104 #FDEBD0
+node "Sociedad de la Información y el Conocimiento" as CSJ095 #FDEBD0
+node "Contabilidad II" as CSJ007 #FDEBD0
+node "Laboratorio de Nuevas Tendencias en Tecnologías II" as IYA062 #FDEBD0
+node "Curso 4\n60 ECTS" as curso4 #85C1E9
+node "Semestre 1\n30 ECTS" as curso4sem1 #AED6F1
+node "Practicum\n6 ECTS" as PRII01 #FFFFFF
+node "Programación Web I\n6 ECTS" as IYA049 #FFFFFF
+node "Inteligencia Artificial\n6 ECTS" as IYA051 #FFFFFF
+node "Proyectos\n6 ECTS" as CSJ146 #FFFFFF
+node "Optativa III\n6 ECTS (elegir 1)" as OPT3 #F5CBA7
+node "Automática y Control" as IYA053 #FDEBD0
+node "Marketing Digital y Medios Interactivos" as CSJ137 #FDEBD0
+node "Animación Digital" as CSJ125 #FDEBD0
+node "Matemáticas Financieras" as CSJ040 #FDEBD0
+node "Taller de Gestión de Proyectos de Software I" as IYA063 #FDEBD0
+node "Semestre 2\n30 ECTS" as curso4sem2 #AED6F1
+node "Trabajo de Fin de Grado\n12 ECTS" as TFGII #FFFFFF
+node "Programación Web II\n6 ECTS" as IYA050 #FFFFFF
+node "Economía de la Empresa y Emprendedores\n6 ECTS" as CSJ118 #FFFFFF
+node "Optativa IV\n6 ECTS (elegir 1)" as OPT4 #F5CBA7
+node "Administración de la Producción y Logística" as CSJ041 #FDEBD0
+node "Comunicación Corporativa e Institucional" as CSJ063 #FDEBD0
+node "Creación de Productos Multimedia" as CSJ161 #FDEBD0
+node "Análisis de Estados Financieros" as CSJ043 #FDEBD0
+node "Taller de Gestión de Proyectos de Software II" as IYA064 #FDEBD0
+
+grado --> curso1 : cursos
+curso1 --> curso1sem1 : semestres
+curso1sem1 --> IYA001 : asignaturas
+IYA001 --> IYA003 : siguiente
+IYA003 --> IYA058 : siguiente
+IYA058 --> IYA009 : siguiente
+IYA009 --> IYA011 : siguiente
+curso1sem1 --> curso1sem2 : siguiente
+curso1sem2 --> IYA010 : asignaturas
+IYA010 --> IYA005 : siguiente
+IYA005 --> CSJ145 : siguiente
+CSJ145 --> IYA007 : siguiente
+IYA007 --> IYA008 : siguiente
+curso1 --> curso2 : siguiente
+curso2 --> curso2sem1 : semestres
+curso2sem1 --> IYA022 : asignaturas
+IYA022 --> CSJ038 : siguiente
+CSJ038 --> IYA023 : siguiente
+IYA023 --> IYA025 : siguiente
+IYA025 --> IYA028 : siguiente
+curso2sem1 --> curso2sem2 : siguiente
+curso2sem2 --> IYA027 : asignaturas
+IYA027 --> IYA004 : siguiente
+IYA004 --> IYA024 : siguiente
+IYA024 --> IYA026 : siguiente
+IYA026 --> IDI002 : siguiente
+curso2 --> curso3 : siguiente
+curso3 --> curso3sem1 : semestres
+curso3sem1 --> IYA038 : asignaturas
+IYA038 --> IYA040 : siguiente
+IYA040 --> IYA041 : siguiente
+IYA041 --> IDI003 : siguiente
+IDI003 --> OPT1 : siguiente
+OPT1 --> CSJ076 : opciones
+CSJ076 --> CSJ102 : siguiente
+CSJ102 --> CSJ011 : siguiente
+CSJ011 --> CSJ003 : siguiente
+CSJ003 --> IYA061 : siguiente
+curso3sem1 --> curso3sem2 : siguiente
+curso3sem2 --> IYA039 : asignaturas
+IYA039 --> IYA042 : siguiente
+IYA042 --> IYA043 : siguiente
+IYA043 --> IDI004 : siguiente
+IDI004 --> OPT2 : siguiente
+OPT2 --> CSJ079 : opciones
+CSJ079 --> CSJ104 : siguiente
+CSJ104 --> CSJ095 : siguiente
+CSJ095 --> CSJ007 : siguiente
+CSJ007 --> IYA062 : siguiente
+curso3 --> curso4 : siguiente
+curso4 --> curso4sem1 : semestres
+curso4sem1 --> PRII01 : asignaturas
+PRII01 --> IYA049 : siguiente
+IYA049 --> IYA051 : siguiente
+IYA051 --> CSJ146 : siguiente
+CSJ146 --> OPT3 : siguiente
+OPT3 --> IYA053 : opciones
+IYA053 --> CSJ137 : siguiente
+CSJ137 --> CSJ125 : siguiente
+CSJ125 --> CSJ040 : siguiente
+CSJ040 --> IYA063 : siguiente
+curso4sem1 --> curso4sem2 : siguiente
+curso4sem2 --> TFGII : asignaturas
+TFGII --> IYA050 : siguiente
+IYA050 --> CSJ118 : siguiente
+CSJ118 --> OPT4 : siguiente
+OPT4 --> CSJ041 : opciones
+CSJ041 --> CSJ063 : siguiente
+CSJ063 --> CSJ161 : siguiente
+CSJ161 --> CSJ043 : siguiente
+CSJ043 --> IYA064 : siguiente
+
+legend right
+  Cada nivel es una Lista enlazada de nodos:
+  el padre apunta a la cabeza y cada nodo al siguiente.
+  Grado: lista de 4 cursos · Curso: lista de 2 semestres
+  Semestre: lista de 4-5 asignaturas · Hueco optativo: lista de 5 opciones
+endlegend
+@enduml

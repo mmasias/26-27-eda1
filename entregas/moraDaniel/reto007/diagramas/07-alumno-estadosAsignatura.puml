@@ -1,0 +1,29 @@
+@startuml
+hide empty description
+
+[*] --> SinCursar
+SinCursar : no hay registro
+SinCursar --> Matriculada : matricular\n[requisitos obligatorios OK,\nhueco libre, ≤ 78 ECTS]
+SinCursar --> Reconocida : reconocer\n(FP, Erasmus, otro grado)
+
+Matriculada --> Aprobada : ORD nota ≥ 5
+Matriculada --> Suspensa : ORD nota < 5
+Matriculada --> NoPresentada : ORD NP\n(no gasta convocatoria)
+Matriculada --> SinCursar : anular\n[sin examinarse aún]
+
+Suspensa --> Aprobada : EXT nota ≥ 5
+NoPresentada --> Aprobada : EXT nota ≥ 5
+Suspensa --> Pendiente : EXT suspensa o NP
+NoPresentada --> Pendiente : EXT suspensa o NP
+
+Pendiente : está en la Cola de pendientes
+Pendiente --> Matriculada : abrirMatricula\n(sale de la cola primero)
+
+Suspensa --> Agotada : convocatorias = 6
+Agotada : ⛔ permanencia
+Agotada --> [*]
+
+Aprobada --> [*]
+Reconocida --> [*]
+Reconocida : sin nota, no cuenta en la media
+@enduml

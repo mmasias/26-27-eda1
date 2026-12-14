@@ -1,0 +1,63 @@
+@startuml
+left to right direction
+skinparam nodesep 12
+skinparam ranksep 50
+title Modelo del alumno: Marcos al acabar 2027-28
+
+node "Marcos" as alumno #F4D03F
+node "Expediente\n96 / 240 ECTS · media 5.53" as expediente #F4D03F
+
+node "Matrícula 2026-27\n60 ECTS" as matricula1 #85C1E9
+node "Matrícula 2027-28\n54 ECTS" as matricula2 #85C1E9
+
+node "Registro\nProgramación II\nAPROBADA · 3/6" as registroProgramacion #FFFFFF
+node "Registro\nMatemática II\nNO PRESENTADA · 2/6" as registroMatematica #F5B7B1
+node "Registro\nFísica\nAPROBADA · 1/6" as registroFisica #FFFFFF
+
+node "26-27 ORD\n3.2 SS" as intentoP1 #FDEBD0
+node "26-27 EXT\n4.1 SS" as intentoP2 #FDEBD0
+node "27-28 ORD\n6.0 AP" as intentoP3 #D5F5E3
+
+node "26-27 ORD\n2.0 SS" as intentoM1 #FDEBD0
+node "26-27 EXT\n4.4 SS" as intentoM2 #FDEBD0
+node "27-28 ORD\nNP" as intentoM3 #FDEBD0
+node "27-28 EXT\nNP" as intentoM4 #FDEBD0
+
+node "26-27 ORD\nNP" as intentoF1 #FDEBD0
+node "26-27 EXT\n5.5 AP" as intentoF2 #D5F5E3
+
+node "Cola de pendientes" as pendientes #F5CBA7
+node "Matemática II" as pendiente1 #F5CBA7
+
+node "EDA I\n(rechazada: falta Programación II)" as rechazadaEda #F5B7B1
+node "Matemática Numérica\n(rechazada: falta Matemática II)" as rechazadaNumerica #F5B7B1
+node "Lenguajes de Programación\n(rechazada: falta Programación II)" as rechazadaLenguajes #F5B7B1
+
+alumno --> expediente
+expediente --> matricula1 : matrículas
+matricula1 --> matricula2 : siguiente
+expediente --> registroProgramacion : registros
+registroProgramacion --> registroMatematica : siguiente
+registroMatematica --> registroFisica : siguiente
+registroProgramacion --> intentoP1 : intentos
+intentoP1 --> intentoP2
+intentoP2 --> intentoP3
+registroMatematica --> intentoM1 : intentos
+intentoM1 --> intentoM2
+intentoM2 --> intentoM3
+intentoM3 --> intentoM4
+registroFisica --> intentoF1 : intentos
+intentoF1 --> intentoF2
+expediente --> pendientes
+pendientes --> pendiente1 : primero
+matricula2 ..> rechazadaEda
+matricula2 ..> rechazadaNumerica
+matricula2 ..> rechazadaLenguajes
+
+legend right
+  Amarillo: alumno y expediente · Azul: matrículas (Lista)
+  Blanco/rojo: registro por asignatura (Lista) · Crema/verde: convocatorias (Lista)
+  Naranja: cola de pendientes · Discontinua: intentos de matrícula rechazados
+  Cada registro apunta a un nodo Asignatura del modelo del grado
+endlegend
+@enduml

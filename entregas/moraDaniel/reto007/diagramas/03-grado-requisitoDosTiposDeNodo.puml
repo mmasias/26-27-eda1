@@ -1,0 +1,41 @@
+@startuml
+skinparam usecase {
+  BackgroundColor #FFFFFF
+  BorderColor #181818
+}
+
+node "Programación I" as prg1
+node "Programación II" as prg2
+node "EDA I" as eda1
+node "EDA II" as eda2
+node "Inteligencia Artificial" as ia
+node "Lenguajes de Programación" as lenguajes
+node "Lógica" as logica
+
+usecase "recomendado" as r1
+usecase "obligatorio" as r2
+usecase "recomendado" as r3
+usecase "obligatorio" as r4
+usecase "obligatorio" as r5
+usecase "recomendado" as r6
+
+prg1 -- r1
+r1 --> prg2
+prg2 -- r2
+r2 --> eda1
+eda1 -- r3
+r3 --> eda2
+eda2 -- r4
+r4 --> ia
+prg2 -- r5
+r5 --> lenguajes
+logica -- r6
+r6 --> ia
+
+note bottom of eda1
+  Si se suspende Programación II,
+  buscarAfectadas(prg2, true) devuelve
+  EDA I y Lenguajes (bloqueadas).
+  Con false, también EDA II e IA (en riesgo).
+end note
+@enduml

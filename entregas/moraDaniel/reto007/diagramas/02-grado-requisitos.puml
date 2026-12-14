@@ -1,0 +1,81 @@
+@startuml
+left to right direction
+skinparam nodesep 25
+skinparam ranksep 40
+
+rectangle "Curso 1" {
+  node "Tecnología y Estr.\nde Ordenadores" as IYA001
+  node "Programación I" as IYA003
+  node "Intro. Gestión de\nProyectos" as IYA058
+  node "Matemática I" as IYA009
+  node "Matemática II" as IYA010
+  node "Programación II" as IYA005
+  node "Matemática Discreta" as IYA007
+  node "Lógica" as IYA008
+}
+rectangle "Curso 2" {
+  node "Redes de Ordenadores" as IYA022
+  node "Estadística" as CSJ038
+  node "Bases de Datos I" as IYA023
+  node "EDA I" as IYA025
+  node "Matemática Numérica" as IYA028
+  node "Lenguajes de\nProgramación" as IYA027
+  node "Sistemas Operativos" as IYA004
+  node "Bases de Datos II" as IYA024
+  node "EDA II" as IYA026
+  node "Inglés II" as IDI002
+}
+rectangle "Curso 3" {
+  node "Ingeniería de Software I" as IYA038
+  node "Sistemas Distribuidos" as IYA040
+  node "Inglés III" as IDI003
+  node "Ingeniería de Software II" as IYA039
+  node "Seguridad y Criptografía" as IYA043
+  node "Inglés IV" as IDI004
+  node "Contabilidad I\n(Optativa I)" as CSJ003
+  node "Contabilidad II\n(Optativa II)" as CSJ007
+  node "Laboratorio I\n(Optativa I)" as IYA061
+  node "Laboratorio II\n(Optativa II)" as IYA062
+}
+rectangle "Curso 4" {
+  node "Programación Web I" as IYA049
+  node "Programación Web II" as IYA050
+  node "Inteligencia Artificial" as IYA051
+  node "Proyectos" as CSJ146
+  node "Taller I\n(Optativa III)" as IYA063
+  node "Taller II\n(Optativa IV)" as IYA064
+}
+
+IYA003 ..> IYA005
+IYA005 --> IYA025
+IYA005 --> IYA027
+IYA025 ..> IYA026
+IYA026 --> IYA051
+IYA008 ..> IYA051
+IYA009 ..> IYA010
+IYA009 --> IYA028
+IYA010 --> IYA028
+IYA009 ..> CSJ038
+IYA023 ..> IYA024
+IYA024 ..> IYA049
+IYA049 ..> IYA050
+IYA001 ..> IYA004
+IYA004 --> IYA040
+IYA022 --> IYA040
+IYA022 ..> IYA043
+IYA007 ..> IYA043
+IDI002 --> IDI003
+IDI003 --> IDI004
+IYA058 --> IYA038
+IYA038 ..> IYA039
+IYA038 --> CSJ146
+CSJ003 ..> CSJ007
+IYA061 ..> IYA062
+IYA063 ..> IYA064
+
+legend right
+  ——> obligatorio: sin aprobar la previa no se matricula
+  - - > recomendado: se matricula, pero avisa
+  Regla: los obligatorios unen cursos distintos
+endlegend
+@enduml

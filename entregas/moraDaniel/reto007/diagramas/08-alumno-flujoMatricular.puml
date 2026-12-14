@@ -1,0 +1,37 @@
+@startuml
+start
+if (¿ya superada?) then (sí)
+  :✘ "ya está superada";
+  stop
+endif
+if (¿convocatorias agotadas?) then (sí)
+  :✘ permanencia;
+  stop
+endif
+if (¿ya en esta matrícula?) then (sí)
+  :✘ duplicada;
+  stop
+endif
+if (¿optativa con el hueco ya cubierto?) then (sí)
+  :✘ "Optativa N ya está cubierta por ...";
+  stop
+endif
+if (¿falta alguna previa OBLIGATORIA?) then (sí)
+  :✘ requisito sin aprobar\n(se recorren las aristas que LLEGAN a la asignatura);
+  stop
+endif
+if (¿Practicum < 120 ECTS o TFG < 168 ECTS?) then (sí)
+  :✘ créditos insuficientes;
+  stop
+endif
+if (¿superaría 78 ECTS?) then (sí)
+  :✘ límite de matrícula;
+  stop
+endif
+if (¿falta alguna previa RECOMENDADA?) then (sí)
+  :⚠ aviso (pero sigue);
+endif
+:✔ se añade a la Matricula
+y el registro pasa a MATRICULADA;
+stop
+@enduml

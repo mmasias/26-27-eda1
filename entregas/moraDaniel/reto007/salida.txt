@@ -1,0 +1,457 @@
+
+==============================================================================
+1. EL GRADO: lista de cursos > lista de semestres > lista de asignaturas (> opciones)
+==============================================================================
+Grado en Ingeniería Informática (240 ECTS)
+    Curso 1 (60 ECTS)
+        Semestre 1 (30 ECTS)
+            Tecnología y Estructura de Ordenadores (6 ECTS)
+            Programación I (6 ECTS)
+            Introducción a la Gestión de Proyectos de Software (6 ECTS)
+            Matemática I (6 ECTS)
+            Física (6 ECTS)
+        Semestre 2 (30 ECTS)
+            Matemática II (6 ECTS)
+            Programación II (6 ECTS)
+            Tecnologías de la Información y Comunicación (6 ECTS)
+            Matemática Discreta (6 ECTS)
+            Lógica (6 ECTS)
+    Curso 2 (60 ECTS)
+        Semestre 1 (30 ECTS)
+            Redes de Ordenadores (6 ECTS)
+            Estadística (6 ECTS)
+            Bases de Datos I (6 ECTS)
+            Estructuras de Datos y Algoritmos I (6 ECTS)
+            Matemática Numérica (6 ECTS)
+        Semestre 2 (30 ECTS)
+            Lenguajes de Programación (6 ECTS)
+            Sistemas Operativos (6 ECTS)
+            Bases de Datos II (6 ECTS)
+            Estructuras de Datos y Algoritmos II (6 ECTS)
+            Inglés II (6 ECTS)
+    Curso 3 (60 ECTS)
+        Semestre 1 (30 ECTS)
+            Ingeniería de Software I (6 ECTS)
+            Sistemas Distribuidos y Programación en Paralelo (6 ECTS)
+            Ética y Legislación Informática (6 ECTS)
+            Inglés III (6 ECTS)
+            Optativa I (6 ECTS)
+                Organización de Empresas (6 ECTS)
+                Investigación de Mercados (6 ECTS)
+                Teoría y Práctica de la Comunicación Visual (6 ECTS)
+                Contabilidad I (6 ECTS)
+                Laboratorio de Nuevas Tendencias en Tecnologías I (6 ECTS)
+        Semestre 2 (30 ECTS)
+            Ingeniería de Software II (6 ECTS)
+            Dirección de Sistemas de Información (6 ECTS)
+            Seguridad Informática y Criptografía (6 ECTS)
+            Inglés IV (6 ECTS)
+            Optativa II (6 ECTS)
+                Recursos Humanos (6 ECTS)
+                Marketing Estratégico y Operativo (6 ECTS)
+                Sociedad de la Información y el Conocimiento (6 ECTS)
+                Contabilidad II (6 ECTS)
+                Laboratorio de Nuevas Tendencias en Tecnologías II (6 ECTS)
+    Curso 4 (60 ECTS)
+        Semestre 1 (30 ECTS)
+            Practicum (6 ECTS)
+            Programación Web I (6 ECTS)
+            Inteligencia Artificial (6 ECTS)
+            Proyectos (6 ECTS)
+            Optativa III (6 ECTS)
+                Automática y Control (6 ECTS)
+                Marketing Digital y Medios Interactivos (6 ECTS)
+                Animación Digital (6 ECTS)
+                Matemáticas Financieras (6 ECTS)
+                Taller de Gestión de Proyectos de Software I (6 ECTS)
+        Semestre 2 (30 ECTS)
+            Trabajo de Fin de Grado (12 ECTS)
+            Programación Web II (6 ECTS)
+            Economía de la Empresa y Emprendedores (6 ECTS)
+            Optativa IV (6 ECTS)
+                Administración de la Producción y Logística (6 ECTS)
+                Comunicación Corporativa e Institucional (6 ECTS)
+                Creación de Productos Multimedia (6 ECTS)
+                Análisis de Estados Financieros (6 ECTS)
+                Taller de Gestión de Proyectos de Software II (6 ECTS)
+Nodos Asignatura (4 huecos optativos y sus 20 opciones incluidos): 59
+Créditos del grado (cada hueco optativo cuenta una vez): 240
+  Curso 1: 60 ECTS = 30 30
+  Curso 2: 60 ECTS = 30 30
+  Curso 3: 60 ECTS = 30 30
+  Curso 4: 60 ECTS = 30 30
+
+==============================================================================
+2. LOS REQUISITOS (grafo dirigido, 26 aristas)
+==============================================================================
+¿Por qué Programación I tiene que ver con Inteligencia Artificial?
+  Programación I --recomendado--> Programación II
+  Programación II --obligatorio--> Estructuras de Datos y Algoritmos I
+  Estructuras de Datos y Algoritmos I --recomendado--> Estructuras de Datos y Algoritmos II
+  Estructuras de Datos y Algoritmos II --obligatorio--> Inteligencia Artificial
+¿Y Física con Inteligencia Artificial? Ninguna cadena.
+Si suspendes Programación II, quedan BLOQUEADAS (solo aristas obligatorias):
+  - Estructuras de Datos y Algoritmos I
+  - Lenguajes de Programación
+Y en riesgo (contando también las recomendadas):
+  - Estructuras de Datos y Algoritmos I
+  - Lenguajes de Programación
+  - Estructuras de Datos y Algoritmos II
+  - Inteligencia Artificial
+
+==============================================================================
+3. LUCÍA: reconocimientos de FP, límite de créditos, optativas y TFG
+==============================================================================
+  ≈ Tecnología y Estructura de Ordenadores reconocida (CFGS Administración de Sistemas)
+  ≈ Tecnologías de la Información y Comunicación reconocida (CFGS Administración de Sistemas)
+  ≈ Programación I reconocida (CFGS Administración de Sistemas)
+== Matrícula 2026-27 ==
+  ✘ Tecnología y Estructura de Ordenadores: ya está superada
+  ✘ Programación I: ya está superada
+  ✔ Introducción a la Gestión de Proyectos de Software (6 ECTS en la matrícula)
+  ✔ Matemática I (12 ECTS en la matrícula)
+  ✔ Física (18 ECTS en la matrícula)
+  ⚠ Matemática II: se recomienda haber aprobado Matemática I
+  ✔ Matemática II (24 ECTS en la matrícula)
+  ✔ Programación II (30 ECTS en la matrícula)
+  ✘ Tecnologías de la Información y Comunicación: ya está superada
+  ✔ Matemática Discreta (36 ECTS en la matrícula)
+  ✔ Lógica (42 ECTS en la matrícula)
+  ✘ Trabajo de Fin de Grado: el TFG pide 168 ECTS superados y tiene 18
+  Introducción a la Gestión de Proyectos de Software ORD: 7.5 NT -> APROBADA (1/6 convocatorias)
+  Matemática I ORD: 7.5 NT -> APROBADA (1/6 convocatorias)
+  Física ORD: 7.5 NT -> APROBADA (1/6 convocatorias)
+  Matemática II ORD: 7.5 NT -> APROBADA (1/6 convocatorias)
+  Programación II ORD: 7.5 NT -> APROBADA (1/6 convocatorias)
+  Matemática Discreta ORD: 7.5 NT -> APROBADA (1/6 convocatorias)
+  Lógica ORD: 7.5 NT -> APROBADA (1/6 convocatorias)
+  Permanencia de primer curso: cumple (42 ECTS superados)
+== Matrícula 2027-28 ==
+  ✔ Redes de Ordenadores (6 ECTS en la matrícula)
+  ✔ Estadística (12 ECTS en la matrícula)
+  ✔ Bases de Datos I (18 ECTS en la matrícula)
+  ✔ Estructuras de Datos y Algoritmos I (24 ECTS en la matrícula)
+  ✔ Matemática Numérica (30 ECTS en la matrícula)
+  ✔ Lenguajes de Programación (36 ECTS en la matrícula)
+  ✔ Sistemas Operativos (42 ECTS en la matrícula)
+  ⚠ Bases de Datos II: se recomienda haber aprobado Bases de Datos I
+  ✔ Bases de Datos II (48 ECTS en la matrícula)
+  ⚠ Estructuras de Datos y Algoritmos II: se recomienda haber aprobado Estructuras de Datos y Algoritmos I
+  ✔ Estructuras de Datos y Algoritmos II (54 ECTS en la matrícula)
+  ✔ Inglés II (60 ECTS en la matrícula)
+  ✔ Ingeniería de Software I (66 ECTS en la matrícula)
+  ✘ Inglés III: requisito obligatorio sin aprobar: Inglés II
+  ✘ Sistemas Distribuidos y Programación en Paralelo: requisito obligatorio sin aprobar: Sistemas Operativos, Redes de Ordenadores
+  ✔ Ética y Legislación Informática (72 ECTS en la matrícula)
+  ✔ Dirección de Sistemas de Información (78 ECTS en la matrícula)
+  ✘ Ingeniería de Software II: superaría el máximo de 78 ECTS por matrícula
+  Redes de Ordenadores ORD: 8.0 NT -> APROBADA (1/6 convocatorias)
+  Estadística ORD: 8.0 NT -> APROBADA (1/6 convocatorias)
+  Bases de Datos I ORD: 8.0 NT -> APROBADA (1/6 convocatorias)
+  Estructuras de Datos y Algoritmos I ORD: 8.0 NT -> APROBADA (1/6 convocatorias)
+  Matemática Numérica ORD: 8.0 NT -> APROBADA (1/6 convocatorias)
+  Lenguajes de Programación ORD: 8.0 NT -> APROBADA (1/6 convocatorias)
+  Sistemas Operativos ORD: 8.0 NT -> APROBADA (1/6 convocatorias)
+  Bases de Datos II ORD: 8.0 NT -> APROBADA (1/6 convocatorias)
+  Estructuras de Datos y Algoritmos II ORD: 8.0 NT -> APROBADA (1/6 convocatorias)
+  Inglés II ORD: 8.0 NT -> APROBADA (1/6 convocatorias)
+  Ingeniería de Software I ORD: 8.0 NT -> APROBADA (1/6 convocatorias)
+  Ética y Legislación Informática ORD: 8.0 NT -> APROBADA (1/6 convocatorias)
+  Dirección de Sistemas de Información ORD: 8.0 NT -> APROBADA (1/6 convocatorias)
+== Matrícula 2028-29 ==
+  ✘ Ética y Legislación Informática: ya está superada
+  ✔ Inglés III (6 ECTS en la matrícula)
+  ✘ Optativa I: es un hueco: hay que elegir una de sus 5 opciones
+  ✔ Contabilidad I (12 ECTS en la matrícula)
+  ✘ Organización de Empresas: Optativa I ya está cubierta por Contabilidad I
+  ✔ Ingeniería de Software II (18 ECTS en la matrícula)
+  ✘ Dirección de Sistemas de Información: ya está superada
+  ✔ Seguridad Informática y Criptografía (24 ECTS en la matrícula)
+  ⚠ Contabilidad II: se recomienda haber aprobado Contabilidad I
+  ✔ Contabilidad II (30 ECTS en la matrícula)
+  ✔ Sistemas Distribuidos y Programación en Paralelo (36 ECTS en la matrícula)
+  ✘ Inglés IV: requisito obligatorio sin aprobar: Inglés III
+  Inglés III ORD: 8.5 NT -> APROBADA (1/6 convocatorias)
+  Contabilidad I ORD: 8.5 NT -> APROBADA (1/6 convocatorias)
+  Ingeniería de Software II ORD: 8.5 NT -> APROBADA (1/6 convocatorias)
+  Seguridad Informática y Criptografía ORD: 8.5 NT -> APROBADA (1/6 convocatorias)
+  Contabilidad II ORD: 8.5 NT -> APROBADA (1/6 convocatorias)
+  Sistemas Distribuidos y Programación en Paralelo ORD: 8.5 NT -> APROBADA (1/6 convocatorias)
+== Matrícula 2029-30 ==
+  ✔ Inglés IV (6 ECTS en la matrícula)
+  ✔ Practicum (12 ECTS en la matrícula)
+  ✔ Programación Web I (18 ECTS en la matrícula)
+  ✔ Inteligencia Artificial (24 ECTS en la matrícula)
+  ✔ Proyectos (30 ECTS en la matrícula)
+  ✔ Taller de Gestión de Proyectos de Software I (36 ECTS en la matrícula)
+  ✔ Trabajo de Fin de Grado (48 ECTS en la matrícula)
+  ⚠ Programación Web II: se recomienda haber aprobado Programación Web I
+  ✔ Programación Web II (54 ECTS en la matrícula)
+  ✔ Economía de la Empresa y Emprendedores (60 ECTS en la matrícula)
+  ⚠ Taller de Gestión de Proyectos de Software II: se recomienda haber aprobado Taller de Gestión de Proyectos de Software I
+  ✔ Taller de Gestión de Proyectos de Software II (66 ECTS en la matrícula)
+  ✘ defensa del TFG bloqueada: faltan 54 ECTS del resto del grado (no gasta convocatoria)
+  Inglés IV ORD: 9.0 SB -> APROBADA (1/6 convocatorias)
+  Practicum ORD: 9.0 SB -> APROBADA (1/6 convocatorias)
+  Programación Web I ORD: 9.0 SB -> APROBADA (1/6 convocatorias)
+  Inteligencia Artificial ORD: 9.0 SB -> APROBADA (1/6 convocatorias)
+  Proyectos ORD: 9.0 SB -> APROBADA (1/6 convocatorias)
+  Taller de Gestión de Proyectos de Software I ORD: 9.0 SB -> APROBADA (1/6 convocatorias)
+  ✘ defensa del TFG bloqueada: faltan 18 ECTS del resto del grado (no gasta convocatoria)
+  Programación Web II ORD: 9.0 SB -> APROBADA (1/6 convocatorias)
+  Economía de la Empresa y Emprendedores ORD: 9.0 SB -> APROBADA (1/6 convocatorias)
+  Taller de Gestión de Proyectos de Software II ORD: 9.0 SB -> APROBADA (1/6 convocatorias)
+  Trabajo de Fin de Grado ORD: 9.5 SB -> APROBADA (1/6 convocatorias)
+
+Expediente de Lucía:
+  Tecnología y Estructura de Ordenadores               RECONOCIDA    (CFGS Administración de Sistemas)
+  Tecnologías de la Información y Comunicación         RECONOCIDA    (CFGS Administración de Sistemas)
+  Programación I                                       RECONOCIDA    (CFGS Administración de Sistemas)
+  Introducción a la Gestión de Proyectos de Software   APROBADA      | 2026-27 ORD 7.5 NT
+  Matemática I                                         APROBADA      | 2026-27 ORD 7.5 NT
+  Física                                               APROBADA      | 2026-27 ORD 7.5 NT
+  Matemática II                                        APROBADA      | 2026-27 ORD 7.5 NT
+  Programación II                                      APROBADA      | 2026-27 ORD 7.5 NT
+  Matemática Discreta                                  APROBADA      | 2026-27 ORD 7.5 NT
+  Lógica                                               APROBADA      | 2026-27 ORD 7.5 NT
+  Redes de Ordenadores                                 APROBADA      | 2027-28 ORD 8.0 NT
+  Estadística                                          APROBADA      | 2027-28 ORD 8.0 NT
+  Bases de Datos I                                     APROBADA      | 2027-28 ORD 8.0 NT
+  Estructuras de Datos y Algoritmos I                  APROBADA      | 2027-28 ORD 8.0 NT
+  Matemática Numérica                                  APROBADA      | 2027-28 ORD 8.0 NT
+  Lenguajes de Programación                            APROBADA      | 2027-28 ORD 8.0 NT
+  Sistemas Operativos                                  APROBADA      | 2027-28 ORD 8.0 NT
+  Bases de Datos II                                    APROBADA      | 2027-28 ORD 8.0 NT
+  Estructuras de Datos y Algoritmos II                 APROBADA      | 2027-28 ORD 8.0 NT
+  Inglés II                                            APROBADA      | 2027-28 ORD 8.0 NT
+  Ingeniería de Software I                             APROBADA      | 2027-28 ORD 8.0 NT
+  Ética y Legislación Informática                      APROBADA      | 2027-28 ORD 8.0 NT
+  Dirección de Sistemas de Información                 APROBADA      | 2027-28 ORD 8.0 NT
+  Inglés III                                           APROBADA      | 2028-29 ORD 8.5 NT
+  Contabilidad I                                       APROBADA      | 2028-29 ORD 8.5 NT
+  Ingeniería de Software II                            APROBADA      | 2028-29 ORD 8.5 NT
+  Seguridad Informática y Criptografía                 APROBADA      | 2028-29 ORD 8.5 NT
+  Contabilidad II                                      APROBADA      | 2028-29 ORD 8.5 NT
+  Sistemas Distribuidos y Programación en Paralelo     APROBADA      | 2028-29 ORD 8.5 NT
+  Inglés IV                                            APROBADA      | 2029-30 ORD 9.0 SB
+  Practicum                                            APROBADA      | 2029-30 ORD 9.0 SB
+  Programación Web I                                   APROBADA      | 2029-30 ORD 9.0 SB
+  Inteligencia Artificial                              APROBADA      | 2029-30 ORD 9.0 SB
+  Proyectos                                            APROBADA      | 2029-30 ORD 9.0 SB
+  Taller de Gestión de Proyectos de Software I         APROBADA      | 2029-30 ORD 9.0 SB
+  Trabajo de Fin de Grado                              APROBADA      | 2029-30 ORD 9.5 SB
+  Programación Web II                                  APROBADA      | 2029-30 ORD 9.0 SB
+  Economía de la Empresa y Emprendedores               APROBADA      | 2029-30 ORD 9.0 SB
+  Taller de Gestión de Proyectos de Software II        APROBADA      | 2029-30 ORD 9.0 SB
+  Créditos superados: 240 / 240 · Nota media: 8.31 · Matrículas: 4
+  Pendientes: []  (sale primero la de la izquierda)
+¿Titulada? Sí
+
+==============================================================================
+4. MARCOS: suspensos, extraordinaria, cola de pendientes y bloqueo en cascada
+==============================================================================
+== Matrícula 2026-27 ==
+  ✔ Tecnología y Estructura de Ordenadores (6 ECTS en la matrícula)
+  ✔ Programación I (12 ECTS en la matrícula)
+  ✔ Introducción a la Gestión de Proyectos de Software (18 ECTS en la matrícula)
+  ✔ Matemática I (24 ECTS en la matrícula)
+  ✔ Física (30 ECTS en la matrícula)
+  ⚠ Matemática II: se recomienda haber aprobado Matemática I
+  ✔ Matemática II (36 ECTS en la matrícula)
+  ⚠ Programación II: se recomienda haber aprobado Programación I
+  ✔ Programación II (42 ECTS en la matrícula)
+  ✔ Tecnologías de la Información y Comunicación (48 ECTS en la matrícula)
+  ✔ Matemática Discreta (54 ECTS en la matrícula)
+  ✔ Lógica (60 ECTS en la matrícula)
+  Física ORD: NP -> NO PRESENTADA (0/6 convocatorias)
+  Física EXT: 5.5 AP -> APROBADA (1/6 convocatorias)
+  Programación II ORD: 3.2 SS -> SUSPENSA (1/6 convocatorias)
+  Programación II EXT: 4.1 SS -> SUSPENSA (2/6 convocatorias)
+  → Programación II pasa a la cola de pendientes
+  Matemática II ORD: 2.0 SS -> SUSPENSA (1/6 convocatorias)
+  Matemática II EXT: 4.4 SS -> SUSPENSA (2/6 convocatorias)
+  → Matemática II pasa a la cola de pendientes
+  ✘ Programación I EXT: no puede presentarse a esa convocatoria
+  Tecnología y Estructura de Ordenadores ORD: 6.0 AP -> APROBADA (1/6 convocatorias)
+  Programación I ORD: 6.0 AP -> APROBADA (1/6 convocatorias)
+  Introducción a la Gestión de Proyectos de Software ORD: 6.0 AP -> APROBADA (1/6 convocatorias)
+  Matemática I ORD: 6.0 AP -> APROBADA (1/6 convocatorias)
+  Tecnologías de la Información y Comunicación ORD: 6.0 AP -> APROBADA (1/6 convocatorias)
+  Matemática Discreta ORD: 6.0 AP -> APROBADA (1/6 convocatorias)
+  Lógica ORD: 6.0 AP -> APROBADA (1/6 convocatorias)
+  Permanencia de primer curso: cumple (48 ECTS superados)
+Pendientes al acabar 2026-27: [Programación II <- Matemática II]  (sale primero la de la izquierda)
+== Matrícula 2027-28 ==
+  (pendiente) Programación II entra primero
+  ✔ Programación II (6 ECTS en la matrícula)
+  (pendiente) Matemática II entra primero
+  ✔ Matemática II (12 ECTS en la matrícula)
+  ✔ Redes de Ordenadores (18 ECTS en la matrícula)
+  ✔ Estadística (24 ECTS en la matrícula)
+  ✔ Bases de Datos I (30 ECTS en la matrícula)
+  ✘ Estructuras de Datos y Algoritmos I: requisito obligatorio sin aprobar: Programación II
+  ✘ Matemática Numérica: requisito obligatorio sin aprobar: Matemática II
+  ✘ Lenguajes de Programación: requisito obligatorio sin aprobar: Programación II
+  ✔ Sistemas Operativos (36 ECTS en la matrícula)
+  ⚠ Bases de Datos II: se recomienda haber aprobado Bases de Datos I
+  ✔ Bases de Datos II (42 ECTS en la matrícula)
+  ⚠ Estructuras de Datos y Algoritmos II: se recomienda haber aprobado Estructuras de Datos y Algoritmos I
+  ✔ Estructuras de Datos y Algoritmos II (48 ECTS en la matrícula)
+  ✔ Inglés II (54 ECTS en la matrícula)
+  Programación II ORD: 6.0 AP -> APROBADA (3/6 convocatorias)
+  Matemática II ORD: NP -> NO PRESENTADA (2/6 convocatorias)
+  Matemática II EXT: NP -> NO PRESENTADA (2/6 convocatorias)
+  → Matemática II pasa a la cola de pendientes
+  Redes de Ordenadores ORD: 5.0 AP -> APROBADA (1/6 convocatorias)
+  Estadística ORD: 5.0 AP -> APROBADA (1/6 convocatorias)
+  Bases de Datos I ORD: 5.0 AP -> APROBADA (1/6 convocatorias)
+  Sistemas Operativos ORD: 5.0 AP -> APROBADA (1/6 convocatorias)
+  Bases de Datos II ORD: 5.0 AP -> APROBADA (1/6 convocatorias)
+  Estructuras de Datos y Algoritmos II ORD: 5.0 AP -> APROBADA (1/6 convocatorias)
+  Inglés II ORD: 5.0 AP -> APROBADA (1/6 convocatorias)
+
+El grado de Marcos (✔ aprobada · ✘ suspensa/NP · ◐ matriculada · ≈ reconocida · ⛔ agotada · · sin cursar):
+Grado en Ingeniería Informática (240 ECTS)
+    Curso 1 (60 ECTS)
+        Semestre 1 (30 ECTS)
+            ✔ Tecnología y Estructura de Ordenadores (6 ECTS)
+            ✔ Programación I (6 ECTS)
+            ✔ Introducción a la Gestión de Proyectos de Software (6 ECTS)
+            ✔ Matemática I (6 ECTS)
+            ✔ Física (6 ECTS)
+        Semestre 2 (30 ECTS)
+            ✘ Matemática II (6 ECTS)
+            ✔ Programación II (6 ECTS)
+            ✔ Tecnologías de la Información y Comunicación (6 ECTS)
+            ✔ Matemática Discreta (6 ECTS)
+            ✔ Lógica (6 ECTS)
+    Curso 2 (60 ECTS)
+        Semestre 1 (30 ECTS)
+            ✔ Redes de Ordenadores (6 ECTS)
+            ✔ Estadística (6 ECTS)
+            ✔ Bases de Datos I (6 ECTS)
+            · Estructuras de Datos y Algoritmos I (6 ECTS)
+            · Matemática Numérica (6 ECTS)
+        Semestre 2 (30 ECTS)
+            · Lenguajes de Programación (6 ECTS)
+            ✔ Sistemas Operativos (6 ECTS)
+            ✔ Bases de Datos II (6 ECTS)
+            ✔ Estructuras de Datos y Algoritmos II (6 ECTS)
+            ✔ Inglés II (6 ECTS)
+Expediente:
+  Tecnología y Estructura de Ordenadores               APROBADA      | 2026-27 ORD 6.0 AP
+  Programación I                                       APROBADA      | 2026-27 ORD 6.0 AP
+  Introducción a la Gestión de Proyectos de Software   APROBADA      | 2026-27 ORD 6.0 AP
+  Matemática I                                         APROBADA      | 2026-27 ORD 6.0 AP
+  Física                                               APROBADA      | 2026-27 ORD NP | 2026-27 EXT 5.5 AP
+  Matemática II                                        NO PRESENTADA | 2026-27 ORD 2.0 SS | 2026-27 EXT 4.4 SS | 2027-28 ORD NP | 2027-28 EXT NP
+  Programación II                                      APROBADA      | 2026-27 ORD 3.2 SS | 2026-27 EXT 4.1 SS | 2027-28 ORD 6.0 AP
+  Tecnologías de la Información y Comunicación         APROBADA      | 2026-27 ORD 6.0 AP
+  Matemática Discreta                                  APROBADA      | 2026-27 ORD 6.0 AP
+  Lógica                                               APROBADA      | 2026-27 ORD 6.0 AP
+  Redes de Ordenadores                                 APROBADA      | 2027-28 ORD 5.0 AP
+  Estadística                                          APROBADA      | 2027-28 ORD 5.0 AP
+  Bases de Datos I                                     APROBADA      | 2027-28 ORD 5.0 AP
+  Sistemas Operativos                                  APROBADA      | 2027-28 ORD 5.0 AP
+  Bases de Datos II                                    APROBADA      | 2027-28 ORD 5.0 AP
+  Estructuras de Datos y Algoritmos II                 APROBADA      | 2027-28 ORD 5.0 AP
+  Inglés II                                            APROBADA      | 2027-28 ORD 5.0 AP
+  Créditos superados: 96 / 240 · Nota media: 5.53 · Matrículas: 2
+  Pendientes: [Matemática II]  (sale primero la de la izquierda)
+
+==============================================================================
+5. CARLA: suspende una optativa y se cambia a otra del mismo hueco
+==============================================================================
+== Matrícula 2028-29 ==
+  ✔ Contabilidad I (6 ECTS en la matrícula)
+  Contabilidad I ORD: 3.0 SS -> SUSPENSA (1/6 convocatorias)
+  Contabilidad I EXT: 3.5 SS -> SUSPENSA (2/6 convocatorias)
+  → Contabilidad I pasa a la cola de pendientes
+== Matrícula 2029-30 ==
+  (pendiente) Contabilidad I entra primero
+  ✔ Contabilidad I (6 ECTS en la matrícula)
+  ✘ Laboratorio de Nuevas Tendencias en Tecnologías I: Optativa I ya está cubierta por Contabilidad I
+  ↩ Contabilidad I anulada, vuelve a SUSPENSA
+  ✔ Laboratorio de Nuevas Tendencias en Tecnologías I (6 ECTS en la matrícula)
+  Laboratorio de Nuevas Tendencias en Tecnologías I ORD: 7.0 NT -> APROBADA (1/6 convocatorias)
+  ✘ anular Laboratorio de Nuevas Tendencias en Tecnologías I: ya se ha examinado en 2029-30
+  Contabilidad I                                       SUSPENSA      | 2028-29 ORD 3.0 SS | 2028-29 EXT 3.5 SS
+  Laboratorio de Nuevas Tendencias en Tecnologías I    APROBADA      | 2029-30 ORD 7.0 NT
+  Créditos superados: 6 / 240 · Nota media: 7.00 · Matrículas: 2
+  Pendientes: []  (sale primero la de la izquierda)
+
+==============================================================================
+6. SERGIO: seis suspensos de Estadística y fuera por permanencia
+==============================================================================
+== Matrícula 2026-27 ==
+  ⚠ Estadística: se recomienda haber aprobado Matemática I
+  ✔ Estadística (6 ECTS en la matrícula)
+  Estadística ORD: 3.0 SS -> SUSPENSA (1/6 convocatorias)
+  Estadística EXT: 3.5 SS -> SUSPENSA (2/6 convocatorias)
+  → Estadística pasa a la cola de pendientes
+== Matrícula 2027-28 ==
+  (pendiente) Estadística entra primero
+  ⚠ Estadística: se recomienda haber aprobado Matemática I
+  ✔ Estadística (6 ECTS en la matrícula)
+  Estadística ORD: 3.5 SS -> SUSPENSA (3/6 convocatorias)
+  Estadística EXT: 4.0 SS -> SUSPENSA (4/6 convocatorias)
+  → Estadística pasa a la cola de pendientes
+== Matrícula 2028-29 ==
+  (pendiente) Estadística entra primero
+  ⚠ Estadística: se recomienda haber aprobado Matemática I
+  ✔ Estadística (6 ECTS en la matrícula)
+  Estadística ORD: 4.0 SS -> SUSPENSA (5/6 convocatorias)
+  Estadística EXT: 4.5 SS -> AGOTADA (6/6 convocatorias)
+  ⛔ PERMANENCIA: Estadística ha agotado las convocatorias. No puede continuar el grado sin una convocatoria de gracia.
+== Matrícula 2029-30 ==
+  ✘ Estadística: convocatorias agotadas (6), no se puede volver a matricular
+  Estadística                                          AGOTADA       | 2026-27 ORD 3.0 SS | 2026-27 EXT 3.5 SS | 2027-28 ORD 3.5 SS | 2027-28 EXT 4.0 SS | 2028-29 ORD 4.0 SS | 2028-29 EXT 4.5 SS
+  Créditos superados: 0 / 240 · Nota media: 0.00 · Matrículas: 4
+  Pendientes: []  (sale primero la de la izquierda)
+
+==============================================================================
+7. PABLO: primer año flojo, incumple la permanencia
+==============================================================================
+== Matrícula 2026-27 ==
+  ✔ Tecnología y Estructura de Ordenadores (6 ECTS en la matrícula)
+  ✔ Programación I (12 ECTS en la matrícula)
+  ✔ Introducción a la Gestión de Proyectos de Software (18 ECTS en la matrícula)
+  ✔ Matemática I (24 ECTS en la matrícula)
+  ✔ Física (30 ECTS en la matrícula)
+  ⚠ Matemática II: se recomienda haber aprobado Matemática I
+  ✔ Matemática II (36 ECTS en la matrícula)
+  ⚠ Programación II: se recomienda haber aprobado Programación I
+  ✔ Programación II (42 ECTS en la matrícula)
+  ✔ Tecnologías de la Información y Comunicación (48 ECTS en la matrícula)
+  ✔ Matemática Discreta (54 ECTS en la matrícula)
+  ✔ Lógica (60 ECTS en la matrícula)
+  Física ORD: 5.0 AP -> APROBADA (1/6 convocatorias)
+  Tecnología y Estructura de Ordenadores ORD: NP -> NO PRESENTADA (0/6 convocatorias)
+  Tecnología y Estructura de Ordenadores EXT: 2.5 SS -> SUSPENSA (1/6 convocatorias)
+  → Tecnología y Estructura de Ordenadores pasa a la cola de pendientes
+  Programación I ORD: NP -> NO PRESENTADA (0/6 convocatorias)
+  Programación I EXT: 2.5 SS -> SUSPENSA (1/6 convocatorias)
+  → Programación I pasa a la cola de pendientes
+  Introducción a la Gestión de Proyectos de Software ORD: NP -> NO PRESENTADA (0/6 convocatorias)
+  Introducción a la Gestión de Proyectos de Software EXT: 2.5 SS -> SUSPENSA (1/6 convocatorias)
+  → Introducción a la Gestión de Proyectos de Software pasa a la cola de pendientes
+  Matemática I ORD: NP -> NO PRESENTADA (0/6 convocatorias)
+  Matemática I EXT: 2.5 SS -> SUSPENSA (1/6 convocatorias)
+  → Matemática I pasa a la cola de pendientes
+  Matemática II ORD: NP -> NO PRESENTADA (0/6 convocatorias)
+  Matemática II EXT: 2.5 SS -> SUSPENSA (1/6 convocatorias)
+  → Matemática II pasa a la cola de pendientes
+  Programación II ORD: NP -> NO PRESENTADA (0/6 convocatorias)
+  Programación II EXT: 2.5 SS -> SUSPENSA (1/6 convocatorias)
+  → Programación II pasa a la cola de pendientes
+  Tecnologías de la Información y Comunicación ORD: NP -> NO PRESENTADA (0/6 convocatorias)
+  Tecnologías de la Información y Comunicación EXT: 2.5 SS -> SUSPENSA (1/6 convocatorias)
+  → Tecnologías de la Información y Comunicación pasa a la cola de pendientes
+  Matemática Discreta ORD: NP -> NO PRESENTADA (0/6 convocatorias)
+  Matemática Discreta EXT: 2.5 SS -> SUSPENSA (1/6 convocatorias)
+  → Matemática Discreta pasa a la cola de pendientes
+  Lógica ORD: NP -> NO PRESENTADA (0/6 convocatorias)
+  Lógica EXT: 2.5 SS -> SUSPENSA (1/6 convocatorias)
+  → Lógica pasa a la cola de pendientes
+  ⛔ PERMANENCIA: en su primer año solo superó 6 ECTS (mínimo 12). No puede seguir en el grado.
+Créditos superados: 6
