@@ -98,8 +98,8 @@ flowchart TB
     C4 --> C42["2.º Cuatrimestre"]
 
     C11 --> A1["Asignatura 1"]
-    C11 --> A2["Asignatura 2"]
-    C12 --> A3["Asignatura 3"]
+   
+    C12 --> A3["Asignatura 3]
 
     C21 --> A4["Asignatura 4"]
     C21 --> A5["Asignatura 5"]
