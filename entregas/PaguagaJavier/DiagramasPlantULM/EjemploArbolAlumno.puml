@@ -1,0 +1,248 @@
+@startuml
+left to right direction
+scale 0.75
+skinparam nodesep 4
+skinparam ranksep 25
+skinparam padding 2
+
+object "Alumno: Carlos Pérez\nGrado en Ingeniería Informática" as raiz_alumno
+
+' ==================== CURSO 1 ====================
+object "Curso 1" as curso1
+raiz_alumno --> curso1
+
+object "Semestre 1" as curso1_semestre1
+curso1 --> curso1_semestre1
+
+object "Asignatura: Física" as curso1_semestre1_fisica #FFCDD2
+curso1_semestre1 --> curso1_semestre1_fisica
+object "Créditos: 6 ECTS" as curso1_semestre1_fisica_creditos
+object "Profesor: Dr. Carlos Mendoza" as curso1_semestre1_fisica_profesor
+object "Temario: Mecánica, ondas y electromagnetismo" as curso1_semestre1_fisica_temario
+object "Estado: Suspensa (Repetir en 2º)" as curso1_semestre1_fisica_estado #FFCDD2
+curso1_semestre1_fisica --> curso1_semestre1_fisica_creditos
+curso1_semestre1_fisica --> curso1_semestre1_fisica_profesor
+curso1_semestre1_fisica --> curso1_semestre1_fisica_temario
+curso1_semestre1_fisica --> curso1_semestre1_fisica_estado
+
+object "Asignatura: Matemáticas" as curso1_semestre1_matematicas #FFCDD2
+curso1_semestre1 --> curso1_semestre1_matematicas
+object "Créditos: 6 ECTS" as curso1_semestre1_matematicas_creditos
+object "Profesor: Dra. Laura Gómez" as curso1_semestre1_matematicas_profesor
+object "Temario: Cálculo diferencial, integral y álgebra lineal" as curso1_semestre1_matematicas_temario
+object "Estado: Suspensa (Repetir en 2º)" as curso1_semestre1_matematicas_estado #FFCDD2
+curso1_semestre1_matematicas --> curso1_semestre1_matematicas_creditos
+curso1_semestre1_matematicas --> curso1_semestre1_matematicas_profesor
+curso1_semestre1_matematicas --> curso1_semestre1_matematicas_temario
+curso1_semestre1_matematicas --> curso1_semestre1_matematicas_estado
+
+object "Asignatura: Programación" as curso1_semestre1_programacion #C8E6C9
+curso1_semestre1 --> curso1_semestre1_programacion
+object "Créditos: 6 ECTS" as curso1_semestre1_programacion_creditos
+object "Profesor: Prof. Javier Ruiz" as curso1_semestre1_programacion_profesor
+object "Temario: Variables, control de flujo, funciones y arrays" as curso1_semestre1_programacion_temario
+object "Estado: Aprobada" as curso1_semestre1_programacion_estado #C8E6C9
+curso1_semestre1_programacion --> curso1_semestre1_programacion_creditos
+curso1_semestre1_programacion --> curso1_semestre1_programacion_profesor
+curso1_semestre1_programacion --> curso1_semestre1_programacion_temario
+curso1_semestre1_programacion --> curso1_semestre1_programacion_estado
+
+object "Asignatura: Introducción a Proyectos de Software" as curso1_semestre1_introduccion_proyectos_software #C8E6C9
+curso1_semestre1 --> curso1_semestre1_introduccion_proyectos_software
+object "Créditos: 6 ECTS" as curso1_semestre1_introduccion_proyectos_software_creditos
+object "Profesor: Dra. Marta Serrano" as curso1_semestre1_introduccion_proyectos_software_profesor
+object "Temario: Ciclo de vida del software y trabajo en equipo" as curso1_semestre1_introduccion_proyectos_software_temario
+object "Estado: Aprobada" as curso1_semestre1_introduccion_proyectos_software_estado #C8E6C9
+curso1_semestre1_introduccion_proyectos_software --> curso1_semestre1_introduccion_proyectos_software_creditos
+curso1_semestre1_introduccion_proyectos_software --> curso1_semestre1_introduccion_proyectos_software_profesor
+curso1_semestre1_introduccion_proyectos_software --> curso1_semestre1_introduccion_proyectos_software_temario
+curso1_semestre1_introduccion_proyectos_software --> curso1_semestre1_introduccion_proyectos_software_estado
+
+object "Asignatura: Infraestructura de Ordenadores" as curso1_semestre1_infraestructura_ordenadores #C8E6C9
+curso1_semestre1 --> curso1_semestre1_infraestructura_ordenadores
+object "Créditos: 6 ECTS" as curso1_semestre1_infraestructura_ordenadores_creditos
+object "Profesor: Prof. David Torres" as curso1_semestre1_infraestructura_ordenadores_profesor
+object "Temario: Hardware, lógica digital y arquitectura básica" as curso1_semestre1_infraestructura_ordenadores_temario
+object "Estado: Aprobada" as curso1_semestre1_infraestructura_ordenadores_estado #C8E6C9
+curso1_semestre1_infraestructura_ordenadores --> curso1_semestre1_infraestructura_ordenadores_creditos
+curso1_semestre1_infraestructura_ordenadores --> curso1_semestre1_infraestructura_ordenadores_profesor
+curso1_semestre1_infraestructura_ordenadores --> curso1_semestre1_infraestructura_ordenadores_temario
+curso1_semestre1_infraestructura_ordenadores --> curso1_semestre1_infraestructura_ordenadores_estado
+
+object "Semestre 2" as curso1_semestre2
+curso1 --> curso1_semestre2
+
+object "Asignatura: Programación Orientada a Objetos" as curso1_semestre2_programacion_orientada_objetos #C8E6C9
+curso1_semestre2 --> curso1_semestre2_programacion_orientada_objetos
+object "Créditos: 6 ECTS" as curso1_semestre2_programacion_orientada_objetos_creditos
+object "Profesor: Prof. Javier Ruiz" as curso1_semestre2_programacion_orientada_objetos_profesor
+object "Temario: Clases, herencia, polimorfismo y colecciones" as curso1_semestre2_programacion_orientada_objetos_temario
+object "Estado: Aprobada" as curso1_semestre2_programacion_orientada_objetos_estado #C8E6C9
+curso1_semestre2_programacion_orientada_objetos --> curso1_semestre2_programacion_orientada_objetos_creditos
+curso1_semestre2_programacion_orientada_objetos --> curso1_semestre2_programacion_orientada_objetos_profesor
+curso1_semestre2_programacion_orientada_objetos --> curso1_semestre2_programacion_orientada_objetos_temario
+curso1_semestre2_programacion_orientada_objetos --> curso1_semestre2_programacion_orientada_objetos_estado
+
+object "Asignatura: Estadística" as curso1_semestre2_estadistica #C8E6C9
+curso1_semestre2 --> curso1_semestre2_estadistica
+object "Créditos: 6 ECTS" as curso1_semestre2_estadistica_creditos
+object "Profesor: Dra. Sofía Navarro" as curso1_semestre2_estadistica_profesor
+object "Temario: Probabilidad, variables aleatorias e inferencia" as curso1_semestre2_estadistica_temario
+object "Estado: Aprobada" as curso1_semestre2_estadistica_estado #C8E6C9
+curso1_semestre2_estadistica --> curso1_semestre2_estadistica_creditos
+curso1_semestre2_estadistica --> curso1_semestre2_estadistica_profesor
+curso1_semestre2_estadistica --> curso1_semestre2_estadistica_temario
+curso1_semestre2_estadistica --> curso1_semestre2_estadistica_estado
+
+object "Asignatura: Estructura de Computadores" as curso1_semestre2_estructura_computadores #FFCDD2
+curso1_semestre2 --> curso1_semestre2_estructura_computadores
+object "Créditos: 6 ECTS" as curso1_semestre2_estructura_computadores_creditos
+object "Profesor: Prof. David Torres" as curso1_semestre2_estructura_computadores_profesor
+object "Temario: Ensamblador, CPU, memoria caché y buses" as curso1_semestre2_estructura_computadores_temario
+object "Estado: Suspensa (Repetir en 2º)" as curso1_semestre2_estructura_computadores_estado #FFCDD2
+curso1_semestre2_estructura_computadores --> curso1_semestre2_estructura_computadores_creditos
+curso1_semestre2_estructura_computadores --> curso1_semestre2_estructura_computadores_profesor
+curso1_semestre2_estructura_computadores --> curso1_semestre2_estructura_computadores_temario
+curso1_semestre2_estructura_computadores --> curso1_semestre2_estructura_computadores_estado
+
+object "Asignatura: Sistemas Digitales" as curso1_semestre2_sistemas_digitales #C8E6C9
+curso1_semestre2 --> curso1_semestre2_sistemas_digitales
+object "Créditos: 6 ECTS" as curso1_semestre2_sistemas_digitales_creditos
+object "Profesor: Dr. Alberto Vega" as curso1_semestre2_sistemas_digitales_profesor
+object "Temario: Puertas lógicas, circuitos combinacionales y secuenciales" as curso1_semestre2_sistemas_digitales_temario
+object "Estado: Aprobada" as curso1_semestre2_sistemas_digitales_estado #C8E6C9
+curso1_semestre2_sistemas_digitales --> curso1_semestre2_sistemas_digitales_creditos
+curso1_semestre2_sistemas_digitales --> curso1_semestre2_sistemas_digitales_profesor
+curso1_semestre2_sistemas_digitales --> curso1_semestre2_sistemas_digitales_temario
+curso1_semestre2_sistemas_digitales --> curso1_semestre2_sistemas_digitales_estado
+
+object "Asignatura: Empresa y Gestión" as curso1_semestre2_empresa_gestion #C8E6C9
+curso1_semestre2 --> curso1_semestre2_empresa_gestion
+object "Créditos: 6 ECTS" as curso1_semestre2_empresa_gestion_creditos
+object "Profesor: Dra. Patricia Gil" as curso1_semestre2_empresa_gestion_profesor
+object "Temario: Organización empresarial, finanzas y gestión TI" as curso1_semestre2_empresa_gestion_temario
+object "Estado: Aprobada" as curso1_semestre2_empresa_gestion_estado #C8E6C9
+curso1_semestre2_empresa_gestion --> curso1_semestre2_empresa_gestion_creditos
+curso1_semestre2_empresa_gestion --> curso1_semestre2_empresa_gestion_profesor
+curso1_semestre2_empresa_gestion --> curso1_semestre2_empresa_gestion_temario
+curso1_semestre2_empresa_gestion --> curso1_semestre2_empresa_gestion_estado
+
+' ==================== CURSO 2 ====================
+object "Curso 2" as curso2
+raiz_alumno --> curso2
+
+' --- Semestre 1 de Curso 2 (Completo) ---
+object "Semestre 1" as curso2_semestre1
+curso2 --> curso2_semestre1
+
+object "Asignatura: Estructuras de Datos" as curso2_semestre1_estructuras_datos
+curso2_semestre1 --> curso2_semestre1_estructuras_datos
+object "Créditos: 6 ECTS" as curso2_semestre1_estructuras_datos_creditos
+object "Profesor: Dr. Miguel Castro" as curso2_semestre1_estructuras_datos_profesor
+object "Temario: Listas, pilas, colas, árboles y grafos" as curso2_semestre1_estructuras_datos_temario
+object "Estado: Cursando" as curso2_semestre1_estructuras_datos_estado
+curso2_semestre1_estructuras_datos --> curso2_semestre1_estructuras_datos_creditos
+curso2_semestre1_estructuras_datos --> curso2_semestre1_estructuras_datos_profesor
+curso2_semestre1_estructuras_datos --> curso2_semestre1_estructuras_datos_temario
+curso2_semestre1_estructuras_datos --> curso2_semestre1_estructuras_datos_estado
+
+object "Asignatura: Arquitectura de Computadores" as curso2_semestre1_arquitectura_computadores
+curso2_semestre1 --> curso2_semestre1_arquitectura_computadores
+object "Créditos: 6 ECTS" as curso2_semestre1_arquitectura_computadores_creditos
+object "Profesor: Dr. Alberto Vega" as curso2_semestre1_arquitectura_computadores_profesor
+object "Temario: Segmentación, paralelismo y procesadores avanzados" as curso2_semestre1_arquitectura_computadores_temario
+object "Estado: Cursando" as curso2_semestre1_arquitectura_computadores_estado
+curso2_semestre1_arquitectura_computadores --> curso2_semestre1_arquitectura_computadores_creditos
+curso2_semestre1_arquitectura_computadores --> curso2_semestre1_arquitectura_computadores_profesor
+curso2_semestre1_arquitectura_computadores --> curso2_semestre1_arquitectura_computadores_temario
+curso2_semestre1_arquitectura_computadores --> curso2_semestre1_arquitectura_computadores_estado
+
+object "Asignatura: Sistemas Operativos I" as curso2_semestre1_sistemas_operativos_1
+curso2_semestre1 --> curso2_semestre1_sistemas_operativos_1
+object "Créditos: 6 ECTS" as curso2_semestre1_sistemas_operativos_1_creditos
+object "Profesor: Dra. Elena Morales" as curso2_semestre1_sistemas_operativos_1_profesor
+object "Temario: Procesos, hilos, planificación y concurrencia" as curso2_semestre1_sistemas_operativos_1_temario
+object "Estado: Cursando" as curso2_semestre1_sistemas_operativos_1_estado
+curso2_semestre1_sistemas_operativos_1 --> curso2_semestre1_sistemas_operativos_1_creditos
+curso2_semestre1_sistemas_operativos_1 --> curso2_semestre1_sistemas_operativos_1_profesor
+curso2_semestre1_sistemas_operativos_1 --> curso2_semestre1_sistemas_operativos_1_temario
+curso2_semestre1_sistemas_operativos_1 --> curso2_semestre1_sistemas_operativos_1_estado
+
+object "Asignatura: Bases de Datos I" as curso2_semestre1_bases_datos_1
+curso2_semestre1 --> curso2_semestre1_bases_datos_1
+object "Créditos: 6 ECTS" as curso2_semestre1_bases_datos_1_creditos
+object "Profesor: Prof. Andrés Romero" as curso2_semestre1_bases_datos_1_profesor
+object "Temario: Modelo relacional, diseño ER y lenguaje SQL" as curso2_semestre1_bases_datos_1_temario
+object "Estado: Cursando" as curso2_semestre1_bases_datos_1_estado
+curso2_semestre1_bases_datos_1 --> curso2_semestre1_bases_datos_1_creditos
+curso2_semestre1_bases_datos_1 --> curso2_semestre1_bases_datos_1_profesor
+curso2_semestre1_bases_datos_1 --> curso2_semestre1_bases_datos_1_temario
+curso2_semestre1_bases_datos_1 --> curso2_semestre1_bases_datos_1_estado
+
+object "Asignatura: Metodología de la Programación" as curso2_semestre1_metodologia_programacion
+curso2_semestre1 --> curso2_semestre1_metodologia_programacion
+object "Créditos: 6 ECTS" as curso2_semestre1_metodologia_programacion_creditos
+object "Profesor: Dra. Marta Serrano" as curso2_semestre1_metodologia_programacion_profesor
+object "Temario: Recursividad, abstracción y pruebas unitarias" as curso2_semestre1_metodologia_programacion_temario
+object "Estado: Cursando" as curso2_semestre1_metodologia_programacion_estado
+curso2_semestre1_metodologia_programacion --> curso2_semestre1_metodologia_programacion_creditos
+curso2_semestre1_metodologia_programacion --> curso2_semestre1_metodologia_programacion_profesor
+curso2_semestre1_metodologia_programacion --> curso2_semestre1_metodologia_programacion_temario
+curso2_semestre1_metodologia_programacion --> curso2_semestre1_metodologia_programacion_estado
+
+object "Asignatura: Física (Repetida)" as curso2_semestre1_fisica_repetida #FFF9C4
+curso2_semestre1 --> curso2_semestre1_fisica_repetida
+object "Créditos: 6 ECTS" as curso2_semestre1_fisica_repetida_creditos
+object "Profesor: Dr. Carlos Mendoza" as curso2_semestre1_fisica_repetida_profesor
+object "Temario: Mecánica, ondas y electromagnetismo" as curso2_semestre1_fisica_repetida_temario
+object "Estado: Repitiendo de Curso 1" as curso2_semestre1_fisica_repetida_estado #FFF9C4
+curso2_semestre1_fisica_repetida --> curso2_semestre1_fisica_repetida_creditos
+curso2_semestre1_fisica_repetida --> curso2_semestre1_fisica_repetida_profesor
+curso2_semestre1_fisica_repetida --> curso2_semestre1_fisica_repetida_temario
+curso2_semestre1_fisica_repetida --> curso2_semestre1_fisica_repetida_estado
+
+object "Asignatura: Matemáticas (Repetida)" as curso2_semestre1_matematicas_repetida #FFF9C4
+curso2_semestre1 --> curso2_semestre1_matematicas_repetida
+object "Créditos: 6 ECTS" as curso2_semestre1_matematicas_repetida_creditos
+object "Profesor: Dra. Laura Gómez" as curso2_semestre1_matematicas_repetida_profesor
+object "Temario: Cálculo diferencial, integral y álgebra lineal" as curso2_semestre1_matematicas_repetida_temario
+object "Estado: Repitiendo de Curso 1" as curso2_semestre1_matematicas_repetida_estado #FFF9C4
+curso2_semestre1_matematicas_repetida --> curso2_semestre1_matematicas_repetida_creditos
+curso2_semestre1_matematicas_repetida --> curso2_semestre1_matematicas_repetida_profesor
+curso2_semestre1_matematicas_repetida --> curso2_semestre1_matematicas_repetida_temario
+curso2_semestre1_matematicas_repetida --> curso2_semestre1_matematicas_repetida_estado
+
+' --- Semestre 2 de Curso 2 (Resumido) ---
+object "Semestre 2" as curso2_semestre2
+curso2 --> curso2_semestre2
+object "5 Asignaturas de Curso 2 (Cursando)" as curso2_semestre2_asignaturas_base
+object "Repetida de Curso 1: Estructura de Computadores" as curso2_semestre2_estructura_computadores_repetida #FFF9C4
+object "Optativa: Desarrollo de Videojuegos" as curso2_semestre2_optativa_desarrollo_videojuegos #BBDEFB
+curso2_semestre2 --> curso2_semestre2_asignaturas_base
+curso2_semestre2 --> curso2_semestre2_estructura_computadores_repetida
+curso2_semestre2 --> curso2_semestre2_optativa_desarrollo_videojuegos
+
+' ==================== CURSO 3 Y CURSO 4 (Resumidos) ====================
+object "Curso 3" as curso3
+raiz_alumno --> curso3
+object "Semestre 1" as curso3_semestre1
+object "Semestre 2" as curso3_semestre2
+curso3 --> curso3_semestre1
+curso3 --> curso3_semestre2
+object "5 Asignaturas (Pendientes)" as curso3_semestre1_asignaturas
+object "5 Asignaturas (Pendientes)" as curso3_semestre2_asignaturas
+curso3_semestre1 --> curso3_semestre1_asignaturas
+curso3_semestre2 --> curso3_semestre2_asignaturas
+
+object "Curso 4" as curso4
+raiz_alumno --> curso4
+object "Semestre 1" as curso4_semestre1
+object "Semestre 2" as curso4_semestre2
+curso4 --> curso4_semestre1
+curso4 --> curso4_semestre2
+object "5 Asignaturas (Pendientes)" as curso4_semestre1_asignaturas
+object "5 Asignaturas (Pendientes)" as curso4_semestre2_asignaturas
+curso4_semestre1 --> curso4_semestre1_asignaturas
+curso4_semestre2 --> curso4_semestre2_asignaturas
+
+@enduml
