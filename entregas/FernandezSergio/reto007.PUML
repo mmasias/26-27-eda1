@@ -1,0 +1,66 @@
+@startuml
+skinparam classAttributeIconSize 0
+skinparam backgroundColor #FEFEFE
+
+class GradoIngenieria {
+    + nombre: String
+    + duracionAnios: int = 4
+}
+
+class AnioAcademico {
+    + numero: int (1 a 4)
+}
+
+class Semestre {
+    + numero: int (1 o 2)
+}
+
+class Asignatura {
+    + codigo: String
+    + nombre: String
+    + estado: EstadoAsignatura
+}
+
+enum EstadoAsignatura {
+    NO_CURSADA
+    APROBADA
+    SUSPENSA
+    REPETIDA
+}
+
+class Evaluacion {
+    + notaParcial: float
+    + notaTareas: float
+    + notaFinal: float
+    + estaAprobada(): boolean
+}
+
+class Alumno {
+    + nombre: String
+    + idMatricula: String
+    + asignaturasPendientes: List<Asignatura>
+    + gestionarMatriculaAnual()
+}
+
+' Relaciones estructurales
+GradoIngenieria "1" *-- "4" AnioAcademico : contiene >
+AnioAcademico "1" *-- "2" Semestre : contiene >
+Semestre "1" *-- "5" Asignatura : contiene >
+
+' Relación de evaluación
+Asignatura "1" *-- "1" Evaluacion : posee >
+Asignatura --> EstadoAsignatura : tiene >
+
+' Relación del alumno con las asignaturas y la regla de arrastre
+Alumno "1" o-- "*" Asignatura : cursa >
+
+note right of Alumno
+  **Regla de Repetición:**
+  Si un alumno suspende una asignatura,
+  el estado cambia a SUSPENSA y se 
+  añade a la lista de "asignaturasPendientes",
+  incrementando la carga lectiva del 
+  año siguiente.
+end note
+
+@enduml
