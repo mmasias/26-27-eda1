@@ -1,0 +1,105 @@
+@startuml
+
+title ARBOL DE TRAYECTORIA ACADEMICA - KATERINE LISBETH RAFAEL BOURDIERD
+
+left to right direction
+
+object KaterineLisbethRafaelBourdierd
+object CursoAcademico2024_2025
+object CursoAcademico2025_2026
+object CursoAcademico2026_2027
+
+KaterineLisbethRafaelBourdierd -d-> CursoAcademico2024_2025
+KaterineLisbethRafaelBourdierd -d-> CursoAcademico2025_2026
+KaterineLisbethRafaelBourdierd -d-> CursoAcademico2026_2027
+
+
+' CURSO ACADEMICO 2024-2025
+
+object Semestre2CursoAcademico2024_2025
+
+CursoAcademico2024_2025 -d-> Semestre2CursoAcademico2024_2025
+
+object ProgramacionI
+object MatematicaI
+object Fisica
+object TecnologiaDeLaInformacionYLaComunicacion
+object Logica
+
+Semestre2CursoAcademico2024_2025 -d-> ProgramacionI
+Semestre2CursoAcademico2024_2025 -d-> MatematicaI
+Semestre2CursoAcademico2024_2025 -d-> Fisica
+Semestre2CursoAcademico2024_2025 -d-> TecnologiaDeLaInformacionYLaComunicacion
+Semestre2CursoAcademico2024_2025 -d-> Logica
+
+
+' CURSO ACADEMICO 2025-2026
+
+object Semestre1CursoAcademico2025_2026
+object Semestre2CursoAcademico2025_2026
+
+CursoAcademico2025_2026 -d-> Semestre1CursoAcademico2025_2026
+CursoAcademico2025_2026 -d-> Semestre2CursoAcademico2025_2026
+
+object TecnologiaYEstructuraDeOrdenadores
+object IntroduccionALaGestionDeProyectosDeSoftware
+object BasesDeDatosI
+object Estadistica
+object MatematicaNumerica
+
+Semestre1CursoAcademico2025_2026 -d-> TecnologiaYEstructuraDeOrdenadores
+Semestre1CursoAcademico2025_2026 -d-> IntroduccionALaGestionDeProyectosDeSoftware
+Semestre1CursoAcademico2025_2026 -d-> BasesDeDatosI
+Semestre1CursoAcademico2025_2026 -d-> Estadistica
+Semestre1CursoAcademico2025_2026 -d-> MatematicaNumerica
+
+object MatematicaII
+object ProgramacionII
+object MatematicaDiscreta
+object LenguajesDeProgramacion
+object BasesDeDatosII
+object InglesII
+
+Semestre2CursoAcademico2025_2026 -d-> MatematicaII
+Semestre2CursoAcademico2025_2026 -d-> ProgramacionII
+Semestre2CursoAcademico2025_2026 -d-> MatematicaDiscreta
+Semestre2CursoAcademico2025_2026 -d-> LenguajesDeProgramacion
+Semestre2CursoAcademico2025_2026 -d-> BasesDeDatosII
+Semestre2CursoAcademico2025_2026 -d-> InglesII
+
+
+' CURSO ACADEMICO 2026-2027
+
+object Semestre1CursoAcademico2026_2027
+object Semestre2CursoAcademico2026_2027
+
+CursoAcademico2026_2027 -d-> Semestre1CursoAcademico2026_2027
+CursoAcademico2026_2027 -d-> Semestre2CursoAcademico2026_2027
+
+object SistemasDistribuidosYProgramacionEnParalelo
+object InteligenciaArtificial
+object InglesIII
+object LaboratorioDeNuevasTendenciasEnTecnologiasI
+object RedesDeOrdenadores
+object EstructurasDeDatosYAlgoritmosI
+
+Semestre1CursoAcademico2026_2027 -d-> SistemasDistribuidosYProgramacionEnParalelo
+Semestre1CursoAcademico2026_2027 -d-> InteligenciaArtificial
+Semestre1CursoAcademico2026_2027 -d-> InglesIII
+Semestre1CursoAcademico2026_2027 -d-> LaboratorioDeNuevasTendenciasEnTecnologiasI
+Semestre1CursoAcademico2026_2027 -d-> RedesDeOrdenadores
+Semestre1CursoAcademico2026_2027 -d-> EstructurasDeDatosYAlgoritmosI
+
+object DireccionDeSistemasDeInformacion
+object SeguridadInformaticaYCriptografia
+object InglesIV
+object ComunicacionCorporativaEInstitucional
+object EstructurasDeDatosYAlgoritmosII
+
+Semestre2CursoAcademico2026_2027 -d-> DireccionDeSistemasDeInformacion
+Semestre2CursoAcademico2026_2027 -d-> SeguridadInformaticaYCriptografia
+Semestre2CursoAcademico2026_2027 -d-> InglesIV
+Semestre2CursoAcademico2026_2027 -d-> ComunicacionCorporativaEInstitucional
+Semestre2CursoAcademico2026_2027 -d-> EstructurasDeDatosYAlgoritmosII
+
+@enduml

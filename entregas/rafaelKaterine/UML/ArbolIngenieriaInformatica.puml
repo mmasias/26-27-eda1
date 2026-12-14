@@ -1,0 +1,137 @@
+@startuml
+
+title ARBOL DE TRAYECTORIA ACADEMICA - KATERINE LISBETH RAFAEL BOURDIERD
+
+top to bottom direction
+
+skinparam linetype ortho
+skinparam nodesep 35
+skinparam ranksep 45
+skinparam shadowing false
+skinparam defaultTextAlignment center
+
+skinparam rectangle {
+    RoundCorner 12
+}
+
+rectangle "KATERINE LISBETH RAFAEL BOURDIERD" as Katerine #245A91
+
+rectangle "CURSO ACADEMICO 2024-2025" as CursoAcademico2024_2025 #3979AE
+rectangle "CURSO ACADEMICO 2025-2026" as CursoAcademico2025_2026 #3979AE
+rectangle "CURSO ACADEMICO 2026-2027" as CursoAcademico2026_2027 #3979AE
+
+Katerine -down-> CursoAcademico2024_2025
+Katerine -down-> CursoAcademico2025_2026
+Katerine -down-> CursoAcademico2026_2027
+
+' CURSO ACADEMICO 2024-2025
+
+rectangle "SEMESTRE 2" as Semestre2_2024 #D9EAF7
+
+CursoAcademico2024_2025 -down-> Semestre2_2024
+
+rectangle "PROGRAMACION I\nCreditos: 6\nCurso del grado: 1\nSemestre del plan: 1\nTipo: OBLIGATORIA\nEstado: APROBADA_SEGUNDA_CONVOCATORIA\nReconocida: NO" as ProgramacionI #B9E4C9
+
+rectangle "MATEMATICA I\nCreditos: 6\nCurso del grado: 1\nSemestre del plan: 1\nTipo: OBLIGATORIA\nEstado: APROBADA_PRIMERA_CONVOCATORIA\nReconocida: NO" as MatematicaI #B9E4C9
+
+rectangle "FISICA\nCreditos: 6\nCurso del grado: 1\nSemestre del plan: 1\nTipo: OBLIGATORIA\nEstado: APROBADA_PRIMERA_CONVOCATORIA\nReconocida: NO" as Fisica #B9E4C9
+
+rectangle "TECNOLOGIA DE LA INFORMACION Y LA COMUNICACION\nCreditos: 6\nCurso del grado: 1\nSemestre del plan: 2\nTipo: OBLIGATORIA\nEstado: APROBADA_PRIMERA_CONVOCATORIA\nReconocida: NO" as TecnologiaDeLaInformacionYLaComunicacion #B9E4C9
+
+rectangle "LOGICA\nCreditos: 6\nCurso del grado: 1\nSemestre del plan: 2\nTipo: OBLIGATORIA\nEstado: APROBADA_SEGUNDA_CONVOCATORIA\nReconocida: NO" as Logica #B9E4C9
+
+Semestre2_2024 -down-> ProgramacionI
+Semestre2_2024 -down-> MatematicaI
+Semestre2_2024 -down-> Fisica
+Semestre2_2024 -down-> TecnologiaDeLaInformacionYLaComunicacion
+Semestre2_2024 -down-> Logica
+
+
+' CURSO ACADEMICO 2025-2026
+
+rectangle "SEMESTRE 1" as Semestre1_2025 #D9EAF7
+rectangle "SEMESTRE 2" as Semestre2_2025 #D9EAF7
+
+CursoAcademico2025_2026 -down-> Semestre1_2025
+CursoAcademico2025_2026 -down-> Semestre2_2025
+
+rectangle "TECNOLOGIA Y ESTRUCTURA DE ORDENADORES\nCreditos: 6\nCurso del grado: 1\nSemestre del plan: 1\nTipo: OBLIGATORIA\nEstado: APROBADA_PRIMERA_CONVOCATORIA\nReconocida: NO" as TecnologiaYEstructuraDeOrdenadores #B9E4C9
+
+rectangle "INTRODUCCION A LA GESTION DE PROYECTOS DE SOFTWARE\nCreditos: 6\nCurso del grado: 1\nSemestre del plan: 1\nTipo: OBLIGATORIA\nEstado: APROBADA_PRIMERA_CONVOCATORIA\nReconocida: NO" as IntroduccionALaGestionDeProyectosDeSoftware #B9E4C9
+
+rectangle "BASES DE DATOS I\nCreditos: 6\nCurso del grado: 2\nSemestre del plan: 1\nTipo: OBLIGATORIA\nEstado: NO_APLICA\nReconocida: SI" as BasesDeDatosI #B9E4C9
+
+rectangle "ESTADISTICA\nCreditos: 6\nCurso del grado: 2\nSemestre del plan: 1\nTipo: OBLIGATORIA\nEstado: APROBADA_PRIMERA_CONVOCATORIA\nReconocida: NO" as Estadistica #B9E4C9
+
+rectangle "MATEMATICA NUMERICA\nCreditos: 6\nCurso del grado: 2\nSemestre del plan: 1\nTipo: OBLIGATORIA\nEstado: APROBADA_PRIMERA_CONVOCATORIA\nReconocida: NO" as MatematicaNumerica #B9E4C9
+
+Semestre1_2025 -down-> TecnologiaYEstructuraDeOrdenadores
+Semestre1_2025 -down-> IntroduccionALaGestionDeProyectosDeSoftware
+Semestre1_2025 -down-> BasesDeDatosI
+Semestre1_2025 -down-> Estadistica
+Semestre1_2025 -down-> MatematicaNumerica
+
+rectangle "MATEMATICA II\nCreditos: 6\nCurso del grado: 1\nSemestre del plan: 2\nTipo: OBLIGATORIA\nEstado: APROBADA_PRIMERA_CONVOCATORIA\nReconocida: NO" as MatematicaII #B9E4C9
+
+rectangle "PROGRAMACION II\nCreditos: 6\nCurso del grado: 1\nSemestre del plan: 2\nTipo: OBLIGATORIA\nEstado: APROBADA_PRIMERA_CONVOCATORIA\nReconocida: NO" as ProgramacionII #B9E4C9
+
+rectangle "MATEMATICA DISCRETA\nCreditos: 6\nCurso del grado: 1\nSemestre del plan: 2\nTipo: OBLIGATORIA\nEstado: NO_APLICA\nReconocida: SI" as MatematicaDiscreta #B9E4C9
+
+rectangle "LENGUAJES DE PROGRAMACION\nCreditos: 6\nCurso del grado: 2\nSemestre del plan: 2\nTipo: OBLIGATORIA\nEstado: APROBADA_PRIMERA_CONVOCATORIA\nReconocida: NO" as LenguajesDeProgramacion #B9E4C9
+
+rectangle "BASES DE DATOS II\nCreditos: 6\nCurso del grado: 2\nSemestre del plan: 2\nTipo: OBLIGATORIA\nEstado: APROBADA_PRIMERA_CONVOCATORIA\nReconocida: NO" as BasesDeDatosII #B9E4C9
+
+rectangle "INGLES II\nCreditos: 6\nCurso del grado: 2\nSemestre del plan: 2\nTipo: OBLIGATORIA\nEstado: APROBADA_PRIMERA_CONVOCATORIA\nReconocida: NO" as InglesII #B9E4C9
+
+Semestre2_2025 -down-> MatematicaII
+Semestre2_2025 -down-> ProgramacionII
+Semestre2_2025 -down-> MatematicaDiscreta
+Semestre2_2025 -down-> LenguajesDeProgramacion
+Semestre2_2025 -down-> BasesDeDatosII
+Semestre2_2025 -down-> InglesII
+
+
+' CURSO ACADEMICO 2026-2027
+
+rectangle "SEMESTRE 1" as Semestre1_2026 #D9EAF7
+rectangle "SEMESTRE 2" as Semestre2_2026 #D9EAF7
+
+CursoAcademico2026_2027 -down-> Semestre1_2026
+CursoAcademico2026_2027 -down-> Semestre2_2026
+
+rectangle "SISTEMAS DISTRIBUIDOS Y PROGRAMACION EN PARALELO\nCreditos: 6\nCurso del grado: 3\nSemestre del plan: 1\nTipo: OBLIGATORIA\nEstado: PENDIENTE\nReconocida: NO" as SistemasDistribuidosYProgramacionEnParalelo #FCE5B5
+
+rectangle "INTELIGENCIA ARTIFICIAL\nCreditos: 6\nCurso del grado: 4\nSemestre del plan: 1\nTipo: OBLIGATORIA\nEstado: NO_APLICA\nReconocida: SI" as InteligenciaArtificial #B9E4C9
+
+rectangle "INGLES III\nCreditos: 6\nCurso del grado: 3\nSemestre del plan: 1\nTipo: OBLIGATORIA\nEstado: PENDIENTE\nReconocida: NO" as InglesIII #FCE5B5
+
+rectangle "LABORATORIO DE NUEVAS TENDENCIAS EN TECNOLOGIAS I\nCreditos: POR VERIFICAR\nCurso del grado: POR VERIFICAR\nSemestre del plan: POR VERIFICAR\nTipo: POR VERIFICAR\nEstado: PENDIENTE\nReconocida: NO" as LaboratorioDeNuevasTendenciasEnTecnologiasI #FCE5B5
+
+rectangle "REDES DE ORDENADORES\nCreditos: 6\nCurso del grado: 2\nSemestre del plan: 1\nTipo: OBLIGATORIA\nEstado: PENDIENTE\nReconocida: NO" as RedesDeOrdenadores #FCE5B5
+
+rectangle "ESTRUCTURAS DE DATOS Y ALGORITMOS I\nCreditos: 6\nCurso del grado: 2\nSemestre del plan: 1\nTipo: OBLIGATORIA\nEstado: PENDIENTE\nReconocida: NO" as EstructurasDeDatosYAlgoritmosI #FCE5B5
+
+Semestre1_2026 -down-> SistemasDistribuidosYProgramacionEnParalelo
+Semestre1_2026 -down-> InteligenciaArtificial
+Semestre1_2026 -down-> InglesIII
+Semestre1_2026 -down-> LaboratorioDeNuevasTendenciasEnTecnologiasI
+Semestre1_2026 -down-> RedesDeOrdenadores
+Semestre1_2026 -down-> EstructurasDeDatosYAlgoritmosI
+
+rectangle "DIRECCION DE SISTEMAS DE INFORMACION\nCreditos: 6\nCurso del grado: 3\nSemestre del plan: 2\nTipo: OBLIGATORIA\nEstado: PENDIENTE\nReconocida: NO" as DireccionDeSistemasDeInformacion #FCE5B5
+
+rectangle "SEGURIDAD INFORMATICA Y CRIPTOGRAFIA\nCreditos: 6\nCurso del grado: 3\nSemestre del plan: 2\nTipo: OBLIGATORIA\nEstado: PENDIENTE\nReconocida: NO" as SeguridadInformaticaYCriptografia #FCE5B5
+
+rectangle "INGLES IV\nCreditos: 6\nCurso del grado: 3\nSemestre del plan: 2\nTipo: OBLIGATORIA\nEstado: PENDIENTE\nReconocida: NO" as InglesIV #FCE5B5
+
+rectangle "COMUNICACION CORPORATIVA E INSTITUCIONAL\nOptativa IV\nCreditos: 6\nCurso del grado: 4\nSemestre del plan: 2\nTipo: OPTATIVA\nEstado: PENDIENTE\nReconocida: NO" as ComunicacionCorporativaEInstitucional #FCE5B5
+
+rectangle "ESTRUCTURAS DE DATOS Y ALGORITMOS II\nCreditos: 6\nCurso del grado: 2\nSemestre del plan: 2\nTipo: OBLIGATORIA\nEstado: PENDIENTE\nReconocida: NO" as EstructurasDeDatosYAlgoritmosII #FCE5B5
+
+Semestre2_2026 -down-> DireccionDeSistemasDeInformacion
+Semestre2_2026 -down-> SeguridadInformaticaYCriptografia
+Semestre2_2026 -down-> InglesIV
+Semestre2_2026 -down-> ComunicacionCorporativaEInstitucional
+Semestre2_2026 -down-> EstructurasDeDatosYAlgoritmosII
+
+@enduml
