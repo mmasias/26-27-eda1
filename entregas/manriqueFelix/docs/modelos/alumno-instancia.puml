@@ -1,0 +1,125 @@
+@startuml
+left to right direction
+title Instancia Real: ESTUDIANTE M (Árbol Dinámico + Pila + Grafo sobre Nodos Comunes)
+
+skinparam ranksep 60
+skinparam nodesep 14
+
+package "Modelo 2: Árbol del Alumno (Dinámico)" {
+    object "Alumno" as AL {
+        id = "EST-M"
+        nombre = "ESTUDIANTE M"
+    }
+
+    object "AnioAcademico\n2024-2025" as Y24
+    object "AnioAcademico\n2025-2026" as Y25
+    object "AnioAcademico\n2026-2027" as Y26
+
+    AL --> Y24
+    AL --> Y25
+    AL --> Y26
+
+    ' --- 2024-2025 (Ingreso en febrero: solo S2) ---
+    object "24/25 - Semestre 2\n(Ingreso febrero: 5 asig.)" as Y24S2
+    Y24 --> Y24S2
+
+    object "Matrícula #1 (Progra I)" as M_PRG1 {
+        pila = [Ord: 6.7 APROBADA]
+    }
+    object "Matrícula #1 (Lógica)" as M_LOG_1 {
+        pila = [Ord: 1.2 -> cima Ext: 1.4 SUSPENSA]
+    }
+    object "Matrícula #1 (Mate I)" as M_MAT1_1 {
+        pila = [Ord: 0.0 -> cima Ext: 0.0 SUSPENSA]
+    }
+
+    Y24S2 --> M_PRG1
+    Y24S2 --> M_LOG_1
+    Y24S2 --> M_MAT1_1
+
+    ' --- 2025-2026 (S1 y S2: 6 asig. c/u) ---
+    object "25/26 - Semestre 1\n(6 asignaturas)" as Y25S1
+    object "25/26 - Semestre 2\n(6 asignaturas)" as Y25S2
+    Y25 --> Y25S1
+    Y25 --> Y25S2
+
+    object "Matrícula #1 (BD I)" as M_BD1 {
+        pila = [Ord: 8.8 APROBADA]
+    }
+    object "Matrícula #2 (Mate I)" as M_MAT1_2 {
+        pila = [Ord: 0.0 -> cima Ext: 3.0 SUSPENSA]
+    }
+
+    Y25S1 --> M_BD1
+    Y25S1 --> M_MAT1_2
+
+    object "Matrícula #2 (Lógica)" as M_LOG_2 {
+        pila = [Ord: 5.5 APROBADA]
+    }
+    object "Matrícula #1 (Discreta)" as M_DISC {
+        pila = [Ord: 3.0 -> cima Ext: 5.0 APROBADA]
+    }
+    object "Matrícula #1 (Mate II)" as M_MAT2 {
+        pila = [Ord: 7.4 APROBADA]
+    }
+
+    Y25S2 --> M_LOG_2
+    Y25S2 --> M_DISC
+    Y25S2 --> M_MAT2
+
+    ' --- 2026-2027 (S1 y S2 en curso: 4 asig. c/u) ---
+    object "26/27 - Semestre 1\n(4 asignaturas - En curso)" as Y26S1
+    object "26/27 - Semestre 2\n(4 asignaturas - En curso)" as Y26S2
+    Y26 --> Y26S1
+    Y26 --> Y26S2
+
+    object "Matrícula #3 (Mate I)" as M_MAT1_3 {
+        pila = [] (en curso)
+    }
+    object "Matrícula #1 (EDA I)" as M_EDA1 {
+        pila = [] (en curso)
+    }
+    object "Matrícula #1 (Inglés IV)" as M_ING4 {
+        pila = [] (en curso)
+    }
+
+    Y26S1 --> M_MAT1_3
+    Y26S1 --> M_EDA1
+    Y26S2 --> M_ING4
+}
+
+package "Modelo 1: Nodos Comunes del Grado (Estático)" {
+    object "GII-IYA003 | Programación I\n(Plan: 1º S1 | 6 cr.)" as A_PRG1
+    object "GII-IYA008 | Lógica\n(Plan: 1º S2 | 6 cr.)" as A_LOG #EBF5FB
+    object "GII-IYA023 | Bases de Datos I\n(Plan: 2º S1 | 6 cr.)" as A_BD1
+    object "GII-IYA007 | Matemática Discreta\n(Plan: 1º S2 | 6 cr.)" as A_DISC
+    object "GII-IYA010 | Matemática II\n(Plan: 1º S2 | 6 cr.)" as A_MAT2
+    object "GII-IYA009 | Matemática I\n(Plan: 1º S1 | 6 cr.)" as A_MAT1 #FDEDEC
+    object "GII-IYA025 | EDA I\n(Plan: 2º S1 | 6 cr.)" as A_EDA1
+    object "GII-IDI004 | Inglés IV\n(Plan: 3º S2 | 6 cr.)" as A_ING4
+}
+
+M_PRG1 -[#7F8C8D,dashed]-> A_PRG1 : 1ª mat. (S1 en S2)
+M_BD1 -[#7F8C8D,dashed]-> A_BD1
+M_DISC -[#7F8C8D,dashed]-> A_DISC
+M_MAT2 -[#7F8C8D,dashed]-> A_MAT2
+M_EDA1 -[#7F8C8D,dashed]-> A_EDA1
+M_ING4 -[#7F8C8D,dashed]-> A_ING4
+
+M_LOG_1 -[#2471A3,dashed,thickness=2]-> A_LOG : 1ª mat.
+M_LOG_2 -[#2471A3,dashed,thickness=2]-> A_LOG : 2ª mat. (repite)
+
+
+M_MAT1_1 -[#C0392B,dashed,thickness=2]-> A_MAT1 : 1ª mat.
+M_MAT1_2 -[#C0392B,dashed,thickness=2]-> A_MAT1 : 2ª mat. (repite)
+M_MAT1_3 -[#C0392B,dashed,thickness=2]-> A_MAT1 : 3ª mat. (repite)
+
+legend bottom
+  |= Color |= Significado en el Grafo (nodos comunes con el Grado) |
+  |<#C0392B>| 3ª matrícula apuntando al mismo nodo (Matemática I — 3 años distintos) |
+  |<#2471A3>| 2ª matrícula apuntando al mismo nodo (Lógica — repetida y aprobada) |
+  |<#7F8C8D>| 1ª matrícula (referencia simple sin repetición) |
+  //El expediente íntegro de ESTUDIANTE M (25 matrículas) figura en docs/fase4-modelo-alumno.md.//
+endlegend
+
+@enduml

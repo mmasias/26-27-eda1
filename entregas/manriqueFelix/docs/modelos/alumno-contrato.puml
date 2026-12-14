@@ -1,0 +1,77 @@
+@startuml
+title Contrato del Modelo 2: Alumno (Dinámico) y Conexión con el Grado
+
+skinparam ranksep 45
+skinparam nodesep 45
+
+package "Modelo 2: Alumno (Dinámico - Se construye al cursar)" {
+    enum TipoConvocatoria {
+        ORDINARIA
+        EXTRAORDINARIA
+    }
+
+    enum EstadoConvocatoria {
+        APROBADA
+        SUSPENSA
+        NO_PRESENTADO
+    }
+
+    class Alumno {
+        - id : String
+        - nombre : String
+    }
+
+    class AnioAcademico {
+        - periodo : String
+    }
+
+    class SemestreCursado {
+        - numero : int
+    }
+
+    class Matricula {
+        - numMatricula : int
+    }
+
+    class Convocatoria {
+        - tipo : TipoConvocatoria
+        - nota : double
+        - estado : EstadoConvocatoria
+    }
+
+    Alumno "1" *-down- "*" AnioAcademico : historial (Lista)
+    AnioAcademico "1" *-down- "1..2" SemestreCursado : cursa (Lista)
+    SemestreCursado "1" *-down- "*" Matricula : matriculadas (Lista)
+    Matricula "1" *-down- "0..2" Convocatoria : intentos (Pila LIFO)
+    Convocatoria -down-> TipoConvocatoria
+    Convocatoria -down-> EstadoConvocatoria
+
+    note left of Matricula
+      Al repetir una asignatura en otro año,
+      se crea un nuevo nodo Matricula que apunta
+      al MISMO nodo Asignatura del Grado.
+      La Pila (0..2) guarda primero ORDINARIA
+      y encima EXTRAORDINARIA si aplica;
+      permanece vacía mientras está en curso.
+    end note
+}
+
+package "Modelo 1: Grado (Estático - Referenciado)" {
+    class Grado {
+        - nombre : String
+        - creditosTotales : int
+    }
+
+    class Asignatura {
+        - codigo : String
+        - nombre : String
+        - creditos : int
+    }
+
+    Grado .-down.> Asignatura : árbol interno\n(ver grado-contrato.puml)
+}
+
+Alumno "*" -right-> "1" Grado : cursa
+Matricula "*" -right-> "1" Asignatura : referencia\n(nodo común)
+
+@enduml
