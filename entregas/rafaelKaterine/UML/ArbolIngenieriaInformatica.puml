@@ -1,137 +1,575 @@
 @startuml
+left to right direction
 
-title ARBOL DE TRAYECTORIA ACADEMICA - KATERINE LISBETH RAFAEL BOURDIERD
-
-top to bottom direction
-
-skinparam linetype ortho
-skinparam nodesep 35
-skinparam ranksep 45
-skinparam shadowing false
-skinparam defaultTextAlignment center
-
-skinparam rectangle {
-    RoundCorner 12
+object IngenieriaInformatica {
+    nombre = Ingeniería Informática
+    tipo = GRADO
 }
 
-rectangle "KATERINE LISBETH RAFAEL BOURDIERD" as Katerine #245A91
+object PlanDeEstudios {
+    nombre = Plan de Estudios
+    tipo = PLAN_ESTUDIOS
+}
 
-rectangle "CURSO ACADEMICO 2024-2025" as CursoAcademico2024_2025 #3979AE
-rectangle "CURSO ACADEMICO 2025-2026" as CursoAcademico2025_2026 #3979AE
-rectangle "CURSO ACADEMICO 2026-2027" as CursoAcademico2026_2027 #3979AE
+object CursoPrimero {
+    nombre = Curso Primero
+    tipo = CURSO
+}
 
-Katerine -down-> CursoAcademico2024_2025
-Katerine -down-> CursoAcademico2025_2026
-Katerine -down-> CursoAcademico2026_2027
+object CursoSegundo {
+    nombre = Curso Segundo
+    tipo = CURSO
+}
 
-' CURSO ACADEMICO 2024-2025
+object CursoTercero {
+    nombre = Curso Tercero
+    tipo = CURSO
+}
 
-rectangle "SEMESTRE 2" as Semestre2_2024 #D9EAF7
+object CursoCuarto {
+    nombre = Curso Cuarto
+    tipo = CURSO
+}
 
-CursoAcademico2024_2025 -down-> Semestre2_2024
+object PrimeroSemestreUno {
+    nombre = Semestre 1
+    tipo = SEMESTRE
+}
 
-rectangle "PROGRAMACION I\nCreditos: 6\nCurso del grado: 1\nSemestre del plan: 1\nTipo: OBLIGATORIA\nEstado: APROBADA_SEGUNDA_CONVOCATORIA\nReconocida: NO" as ProgramacionI #B9E4C9
+object PrimeroSemestreDos {
+    nombre = Semestre 2
+    tipo = SEMESTRE
+}
 
-rectangle "MATEMATICA I\nCreditos: 6\nCurso del grado: 1\nSemestre del plan: 1\nTipo: OBLIGATORIA\nEstado: APROBADA_PRIMERA_CONVOCATORIA\nReconocida: NO" as MatematicaI #B9E4C9
+object SegundoSemestreUno {
+    nombre = Semestre 1
+    tipo = SEMESTRE
+}
 
-rectangle "FISICA\nCreditos: 6\nCurso del grado: 1\nSemestre del plan: 1\nTipo: OBLIGATORIA\nEstado: APROBADA_PRIMERA_CONVOCATORIA\nReconocida: NO" as Fisica #B9E4C9
+object SegundoSemestreDos {
+    nombre = Semestre 2
+    tipo = SEMESTRE
+}
 
-rectangle "TECNOLOGIA DE LA INFORMACION Y LA COMUNICACION\nCreditos: 6\nCurso del grado: 1\nSemestre del plan: 2\nTipo: OBLIGATORIA\nEstado: APROBADA_PRIMERA_CONVOCATORIA\nReconocida: NO" as TecnologiaDeLaInformacionYLaComunicacion #B9E4C9
+object TerceroSemestreUno {
+    nombre = Semestre 1
+    tipo = SEMESTRE
+}
 
-rectangle "LOGICA\nCreditos: 6\nCurso del grado: 1\nSemestre del plan: 2\nTipo: OBLIGATORIA\nEstado: APROBADA_SEGUNDA_CONVOCATORIA\nReconocida: NO" as Logica #B9E4C9
+object TerceroSemestreDos {
+    nombre = Semestre 2
+    tipo = SEMESTRE
+}
 
-Semestre2_2024 -down-> ProgramacionI
-Semestre2_2024 -down-> MatematicaI
-Semestre2_2024 -down-> Fisica
-Semestre2_2024 -down-> TecnologiaDeLaInformacionYLaComunicacion
-Semestre2_2024 -down-> Logica
+object CuartoSemestreUno {
+    nombre = Semestre 1
+    tipo = SEMESTRE
+}
 
-
-' CURSO ACADEMICO 2025-2026
-
-rectangle "SEMESTRE 1" as Semestre1_2025 #D9EAF7
-rectangle "SEMESTRE 2" as Semestre2_2025 #D9EAF7
-
-CursoAcademico2025_2026 -down-> Semestre1_2025
-CursoAcademico2025_2026 -down-> Semestre2_2025
-
-rectangle "TECNOLOGIA Y ESTRUCTURA DE ORDENADORES\nCreditos: 6\nCurso del grado: 1\nSemestre del plan: 1\nTipo: OBLIGATORIA\nEstado: APROBADA_PRIMERA_CONVOCATORIA\nReconocida: NO" as TecnologiaYEstructuraDeOrdenadores #B9E4C9
-
-rectangle "INTRODUCCION A LA GESTION DE PROYECTOS DE SOFTWARE\nCreditos: 6\nCurso del grado: 1\nSemestre del plan: 1\nTipo: OBLIGATORIA\nEstado: APROBADA_PRIMERA_CONVOCATORIA\nReconocida: NO" as IntroduccionALaGestionDeProyectosDeSoftware #B9E4C9
-
-rectangle "BASES DE DATOS I\nCreditos: 6\nCurso del grado: 2\nSemestre del plan: 1\nTipo: OBLIGATORIA\nEstado: NO_APLICA\nReconocida: SI" as BasesDeDatosI #B9E4C9
-
-rectangle "ESTADISTICA\nCreditos: 6\nCurso del grado: 2\nSemestre del plan: 1\nTipo: OBLIGATORIA\nEstado: APROBADA_PRIMERA_CONVOCATORIA\nReconocida: NO" as Estadistica #B9E4C9
-
-rectangle "MATEMATICA NUMERICA\nCreditos: 6\nCurso del grado: 2\nSemestre del plan: 1\nTipo: OBLIGATORIA\nEstado: APROBADA_PRIMERA_CONVOCATORIA\nReconocida: NO" as MatematicaNumerica #B9E4C9
-
-Semestre1_2025 -down-> TecnologiaYEstructuraDeOrdenadores
-Semestre1_2025 -down-> IntroduccionALaGestionDeProyectosDeSoftware
-Semestre1_2025 -down-> BasesDeDatosI
-Semestre1_2025 -down-> Estadistica
-Semestre1_2025 -down-> MatematicaNumerica
-
-rectangle "MATEMATICA II\nCreditos: 6\nCurso del grado: 1\nSemestre del plan: 2\nTipo: OBLIGATORIA\nEstado: APROBADA_PRIMERA_CONVOCATORIA\nReconocida: NO" as MatematicaII #B9E4C9
-
-rectangle "PROGRAMACION II\nCreditos: 6\nCurso del grado: 1\nSemestre del plan: 2\nTipo: OBLIGATORIA\nEstado: APROBADA_PRIMERA_CONVOCATORIA\nReconocida: NO" as ProgramacionII #B9E4C9
-
-rectangle "MATEMATICA DISCRETA\nCreditos: 6\nCurso del grado: 1\nSemestre del plan: 2\nTipo: OBLIGATORIA\nEstado: NO_APLICA\nReconocida: SI" as MatematicaDiscreta #B9E4C9
-
-rectangle "LENGUAJES DE PROGRAMACION\nCreditos: 6\nCurso del grado: 2\nSemestre del plan: 2\nTipo: OBLIGATORIA\nEstado: APROBADA_PRIMERA_CONVOCATORIA\nReconocida: NO" as LenguajesDeProgramacion #B9E4C9
-
-rectangle "BASES DE DATOS II\nCreditos: 6\nCurso del grado: 2\nSemestre del plan: 2\nTipo: OBLIGATORIA\nEstado: APROBADA_PRIMERA_CONVOCATORIA\nReconocida: NO" as BasesDeDatosII #B9E4C9
-
-rectangle "INGLES II\nCreditos: 6\nCurso del grado: 2\nSemestre del plan: 2\nTipo: OBLIGATORIA\nEstado: APROBADA_PRIMERA_CONVOCATORIA\nReconocida: NO" as InglesII #B9E4C9
-
-Semestre2_2025 -down-> MatematicaII
-Semestre2_2025 -down-> ProgramacionII
-Semestre2_2025 -down-> MatematicaDiscreta
-Semestre2_2025 -down-> LenguajesDeProgramacion
-Semestre2_2025 -down-> BasesDeDatosII
-Semestre2_2025 -down-> InglesII
+object CuartoSemestreDos {
+    nombre = Semestre 2
+    tipo = SEMESTRE
+}
 
 
-' CURSO ACADEMICO 2026-2027
+object TecnologiaOrdenadores {
+    nombre = Tecnología y Estructura de Ordenadores
+    creditos = 6
+    tipo = ASIGNATURA
+    caracter = OBLIGATORIA
+}
 
-rectangle "SEMESTRE 1" as Semestre1_2026 #D9EAF7
-rectangle "SEMESTRE 2" as Semestre2_2026 #D9EAF7
+object ProgramacionI {
+    nombre = Programación I
+    creditos = 6
+    tipo = ASIGNATURA
+    caracter = OBLIGATORIA
+}
 
-CursoAcademico2026_2027 -down-> Semestre1_2026
-CursoAcademico2026_2027 -down-> Semestre2_2026
+object GestionProyectosSoftware {
+    nombre = Introducción a la Gestión de Proyectos de Software
+    creditos = 6
+    tipo = ASIGNATURA
+    caracter = OBLIGATORIA
+}
 
-rectangle "SISTEMAS DISTRIBUIDOS Y PROGRAMACION EN PARALELO\nCreditos: 6\nCurso del grado: 3\nSemestre del plan: 1\nTipo: OBLIGATORIA\nEstado: PENDIENTE\nReconocida: NO" as SistemasDistribuidosYProgramacionEnParalelo #FCE5B5
+object MatematicaI {
+    nombre = Matemática I
+    creditos = 6
+    tipo = ASIGNATURA
+    caracter = OBLIGATORIA
+}
 
-rectangle "INTELIGENCIA ARTIFICIAL\nCreditos: 6\nCurso del grado: 4\nSemestre del plan: 1\nTipo: OBLIGATORIA\nEstado: NO_APLICA\nReconocida: SI" as InteligenciaArtificial #B9E4C9
+object Fisica {
+    nombre = Física
+    creditos = 6
+    tipo = ASIGNATURA
+    caracter = OBLIGATORIA
+}
 
-rectangle "INGLES III\nCreditos: 6\nCurso del grado: 3\nSemestre del plan: 1\nTipo: OBLIGATORIA\nEstado: PENDIENTE\nReconocida: NO" as InglesIII #FCE5B5
 
-rectangle "LABORATORIO DE NUEVAS TENDENCIAS EN TECNOLOGIAS I\nCreditos: POR VERIFICAR\nCurso del grado: POR VERIFICAR\nSemestre del plan: POR VERIFICAR\nTipo: POR VERIFICAR\nEstado: PENDIENTE\nReconocida: NO" as LaboratorioDeNuevasTendenciasEnTecnologiasI #FCE5B5
+object MatematicaII {
+    nombre = Matemática II
+    creditos = 6
+    tipo = ASIGNATURA
+    caracter = OBLIGATORIA
+}
 
-rectangle "REDES DE ORDENADORES\nCreditos: 6\nCurso del grado: 2\nSemestre del plan: 1\nTipo: OBLIGATORIA\nEstado: PENDIENTE\nReconocida: NO" as RedesDeOrdenadores #FCE5B5
+object ProgramacionII {
+    nombre = Programación II
+    creditos = 6
+    tipo = ASIGNATURA
+    caracter = OBLIGATORIA
+}
 
-rectangle "ESTRUCTURAS DE DATOS Y ALGORITMOS I\nCreditos: 6\nCurso del grado: 2\nSemestre del plan: 1\nTipo: OBLIGATORIA\nEstado: PENDIENTE\nReconocida: NO" as EstructurasDeDatosYAlgoritmosI #FCE5B5
+object TecnologiasInformacionComunicacion {
+    nombre = Tecnologías de la Información y Comunicación
+    creditos = 6
+    tipo = ASIGNATURA
+    caracter = OBLIGATORIA
+}
 
-Semestre1_2026 -down-> SistemasDistribuidosYProgramacionEnParalelo
-Semestre1_2026 -down-> InteligenciaArtificial
-Semestre1_2026 -down-> InglesIII
-Semestre1_2026 -down-> LaboratorioDeNuevasTendenciasEnTecnologiasI
-Semestre1_2026 -down-> RedesDeOrdenadores
-Semestre1_2026 -down-> EstructurasDeDatosYAlgoritmosI
+object MatematicaDiscreta {
+    nombre = Matemática Discreta
+    creditos = 6
+    tipo = ASIGNATURA
+    caracter = OBLIGATORIA
+}
 
-rectangle "DIRECCION DE SISTEMAS DE INFORMACION\nCreditos: 6\nCurso del grado: 3\nSemestre del plan: 2\nTipo: OBLIGATORIA\nEstado: PENDIENTE\nReconocida: NO" as DireccionDeSistemasDeInformacion #FCE5B5
+object Logica {
+    nombre = Lógica
+    creditos = 6
+    tipo = ASIGNATURA
+    caracter = OBLIGATORIA
+}
 
-rectangle "SEGURIDAD INFORMATICA Y CRIPTOGRAFIA\nCreditos: 6\nCurso del grado: 3\nSemestre del plan: 2\nTipo: OBLIGATORIA\nEstado: PENDIENTE\nReconocida: NO" as SeguridadInformaticaYCriptografia #FCE5B5
+object RedesOrdenadores {
+    nombre = Redes de Ordenadores
+    creditos = 6
+    tipo = ASIGNATURA
+    caracter = OBLIGATORIA
+}
 
-rectangle "INGLES IV\nCreditos: 6\nCurso del grado: 3\nSemestre del plan: 2\nTipo: OBLIGATORIA\nEstado: PENDIENTE\nReconocida: NO" as InglesIV #FCE5B5
+object Estadistica {
+    nombre = Estadística
+    creditos = 6
+    tipo = ASIGNATURA
+    caracter = OBLIGATORIA
+}
 
-rectangle "COMUNICACION CORPORATIVA E INSTITUCIONAL\nOptativa IV\nCreditos: 6\nCurso del grado: 4\nSemestre del plan: 2\nTipo: OPTATIVA\nEstado: PENDIENTE\nReconocida: NO" as ComunicacionCorporativaEInstitucional #FCE5B5
+object BasesDatosI {
+    nombre = Bases de Datos I
+    creditos = 6
+    tipo = ASIGNATURA
+    caracter = OBLIGATORIA
+}
 
-rectangle "ESTRUCTURAS DE DATOS Y ALGORITMOS II\nCreditos: 6\nCurso del grado: 2\nSemestre del plan: 2\nTipo: OBLIGATORIA\nEstado: PENDIENTE\nReconocida: NO" as EstructurasDeDatosYAlgoritmosII #FCE5B5
+object EstructurasDatosAlgoritmosI {
+    nombre = Estructuras de Datos y Algoritmos I
+    creditos = 6
+    tipo = ASIGNATURA
+    caracter = OBLIGATORIA
+}
 
-Semestre2_2026 -down-> DireccionDeSistemasDeInformacion
-Semestre2_2026 -down-> SeguridadInformaticaYCriptografia
-Semestre2_2026 -down-> InglesIV
-Semestre2_2026 -down-> ComunicacionCorporativaEInstitucional
-Semestre2_2026 -down-> EstructurasDeDatosYAlgoritmosII
+object MatematicaNumerica {
+    nombre = Matemática Numérica
+    creditos = 6
+    tipo = ASIGNATURA
+    caracter = OBLIGATORIA
+}
+
+object LenguajesProgramacion {
+    nombre = Lenguajes de Programación
+    creditos = 6
+    tipo = ASIGNATURA
+    caracter = OBLIGATORIA
+}
+
+object SistemasOperativos {
+    nombre = Sistemas Operativos
+    creditos = 6
+    tipo = ASIGNATURA
+    caracter = OBLIGATORIA
+}
+
+object BasesDatosII {
+    nombre = Bases de Datos II
+    creditos = 6
+    tipo = ASIGNATURA
+    caracter = OBLIGATORIA
+}
+
+object EstructurasDatosAlgoritmosII {
+    nombre = Estructuras de Datos y Algoritmos II
+    creditos = 6
+    tipo = ASIGNATURA
+    caracter = OBLIGATORIA
+}
+
+object InglesII {
+    nombre = Inglés II
+    creditos = 6
+    tipo = ASIGNATURA
+    caracter = OBLIGATORIA
+}
+
+object IngenieriaSoftwareI {
+    nombre = Ingeniería de Software I
+    creditos = 6
+    tipo = ASIGNATURA
+    caracter = OBLIGATORIA
+}
+
+object SistemasDistribuidos {
+    nombre = Sistemas Distribuidos y Programación en Paralelo
+    creditos = 6
+    tipo = ASIGNATURA
+    caracter = OBLIGATORIA
+}
+
+object EticaLegislacionInformatica {
+    nombre = Ética y Legislación Informática
+    creditos = 6
+    tipo = ASIGNATURA
+    caracter = OBLIGATORIA
+}
+
+object InglesIII {
+    nombre = Inglés III
+    creditos = 6
+    tipo = ASIGNATURA
+    caracter = OBLIGATORIA
+}
+
+object OptativaI {
+    nombre = Optativa I
+    creditos = 6
+    tipo = BLOQUE_OPTATIVO
+}
+
+object OrganizacionEmpresas {
+    nombre = Organización de Empresas
+    creditos = 6
+    tipo = ASIGNATURA
+    caracter = OPTATIVA
+}
+
+object InvestigacionMercados {
+    nombre = Investigación de Mercados
+    creditos = 6
+    tipo = ASIGNATURA
+    caracter = OPTATIVA
+}
+
+object ComunicacionVisual {
+    nombre = Teoría y Práctica de la Comunicación Visual
+    creditos = 6
+    tipo = ASIGNATURA
+    caracter = OPTATIVA
+}
+
+object ContabilidadI {
+    nombre = Contabilidad I
+    creditos = 6
+    tipo = ASIGNATURA
+    caracter = OPTATIVA
+}
+
+object LaboratorioTendenciasI {
+    nombre = Laboratorio de Nuevas Tendencias en Tecnologías I
+    creditos = 6
+    tipo = ASIGNATURA
+    caracter = OPTATIVA
+}
+
+object IngenieriaSoftwareII {
+    nombre = Ingeniería de Software II
+    creditos = 6
+    tipo = ASIGNATURA
+    caracter = OBLIGATORIA
+}
+
+object DireccionSistemasInformacion {
+    nombre = Dirección de Sistemas de Información
+    creditos = 6
+    tipo = ASIGNATURA
+    caracter = OBLIGATORIA
+}
+
+object SeguridadInformatica {
+    nombre = Seguridad Informática y Criptografía
+    creditos = 6
+    tipo = ASIGNATURA
+    caracter = OBLIGATORIA
+}
+
+object InglesIV {
+    nombre = Inglés IV
+    creditos = 6
+    tipo = ASIGNATURA
+    caracter = OBLIGATORIA
+}
+
+object OptativaII {
+    nombre = Optativa II
+    creditos = 6
+    tipo = BLOQUE_OPTATIVO
+}
+
+object RecursosHumanos {
+    nombre = Recursos Humanos
+    creditos = 6
+    tipo = ASIGNATURA
+    caracter = OPTATIVA
+}
+
+object MarketingEstrategico {
+    nombre = Marketing Estratégico y Operativo
+    creditos = 6
+    tipo = ASIGNATURA
+    caracter = OPTATIVA
+}
+
+object SociedadInformacion {
+    nombre = Sociedad de la Información y el Conocimiento
+    creditos = 6
+    tipo = ASIGNATURA
+    caracter = OPTATIVA
+}
+
+object ContabilidadII {
+    nombre = Contabilidad II
+    creditos = 6
+    tipo = ASIGNATURA
+    caracter = OPTATIVA
+}
+
+object LaboratorioTendenciasII {
+    nombre = Laboratorio de Nuevas Tendencias en Tecnologías II
+    creditos = 6
+    tipo = ASIGNATURA
+    caracter = OPTATIVA
+}
+
+object Practicum {
+    nombre = Practicum
+    creditos = 6
+    tipo = ASIGNATURA
+    caracter = OBLIGATORIA
+}
+
+object ProgramacionWebI {
+    nombre = Programación Web I
+    creditos = 6
+    tipo = ASIGNATURA
+    caracter = OBLIGATORIA
+}
+
+object InteligenciaArtificial {
+    nombre = Inteligencia Artificial
+    creditos = 6
+    tipo = ASIGNATURA
+    caracter = OBLIGATORIA
+}
+
+object Proyectos {
+    nombre = Proyectos
+    creditos = 6
+    tipo = ASIGNATURA
+    caracter = OBLIGATORIA
+}
+
+object OptativaIII {
+    nombre = Optativa III
+    creditos = 6
+    tipo = BLOQUE_OPTATIVO
+}
+
+object AutomaticaControl {
+    nombre = Automática y Control
+    creditos = 6
+    tipo = ASIGNATURA
+    caracter = OPTATIVA
+}
+
+object MarketingDigital {
+    nombre = Marketing Digital y Medios Interactivos
+    creditos = 6
+    tipo = ASIGNATURA
+    caracter = OPTATIVA
+}
+
+object AnimacionDigital {
+    nombre = Animación Digital
+    creditos = 6
+    tipo = ASIGNATURA
+    caracter = OPTATIVA
+}
+
+object MatematicasFinancieras {
+    nombre = Matemáticas Financieras
+    creditos = 6
+    tipo = ASIGNATURA
+    caracter = OPTATIVA
+}
+
+object TallerProyectosSoftwareI {
+    nombre = Taller de gestión de proyectos de software I
+    creditos = 6
+    tipo = ASIGNATURA
+    caracter = OPTATIVA
+}
+
+object TrabajoFinGrado {
+    nombre = Trabajo de Fin de Grado
+    creditos = 12
+    tipo = ASIGNATURA
+    caracter = OBLIGATORIA
+}
+
+object ProgramacionWebII {
+    nombre = Programación Web II
+    creditos = 6
+    tipo = ASIGNATURA
+    caracter = OBLIGATORIA
+}
+
+object EconomiaEmpresa {
+    nombre = Economía de la Empresa y Emprendedores
+    creditos = 6
+    tipo = ASIGNATURA
+    caracter = OBLIGATORIA
+}
+
+object OptativaIV {
+    nombre = Optativa IV
+    creditos = 6
+    tipo = BLOQUE_OPTATIVO
+}
+
+object AdministracionProduccion {
+    nombre = Administración de la Producción y Logística
+    creditos = 6
+    tipo = ASIGNATURA
+    caracter = OPTATIVA
+}
+
+object ComunicacionCorporativa {
+    nombre = Comunicación Corporativa e Institucional
+    creditos = 6
+    tipo = ASIGNATURA
+    caracter = OPTATIVA
+}
+
+object CreacionProductosMultimedia {
+    nombre = Creación de Productos Multimedia
+    creditos = 6
+    tipo = ASIGNATURA
+    caracter = OPTATIVA
+}
+
+object AnalisisEstadosFinancieros {
+    nombre = Análisis de Estados Financieros
+    creditos = 6
+    tipo = ASIGNATURA
+    caracter = OPTATIVA
+}
+
+object TallerProyectosSoftwareII {
+    nombre = Taller de gestión de proyectos de software II
+    creditos = 6
+    tipo = ASIGNATURA
+    caracter = OPTATIVA
+}
+
+IngenieriaInformatica --> PlanDeEstudios
+
+PlanDeEstudios --> CursoPrimero
+PlanDeEstudios --> CursoSegundo
+PlanDeEstudios --> CursoTercero
+PlanDeEstudios --> CursoCuarto
+
+CursoPrimero --> PrimeroSemestreUno
+CursoPrimero --> PrimeroSemestreDos
+
+CursoSegundo --> SegundoSemestreUno
+CursoSegundo --> SegundoSemestreDos
+
+CursoTercero --> TerceroSemestreUno
+CursoTercero --> TerceroSemestreDos
+
+CursoCuarto --> CuartoSemestreUno
+CursoCuarto --> CuartoSemestreDos
+
+PrimeroSemestreUno --> TecnologiaOrdenadores
+PrimeroSemestreUno --> ProgramacionI
+PrimeroSemestreUno --> GestionProyectosSoftware
+PrimeroSemestreUno --> MatematicaI
+PrimeroSemestreUno --> Fisica
+
+PrimeroSemestreDos --> MatematicaII
+PrimeroSemestreDos --> ProgramacionII
+PrimeroSemestreDos --> TecnologiasInformacionComunicacion
+PrimeroSemestreDos --> MatematicaDiscreta
+PrimeroSemestreDos --> Logica
+
+SegundoSemestreUno --> RedesOrdenadores
+SegundoSemestreUno --> Estadistica
+SegundoSemestreUno --> BasesDatosI
+SegundoSemestreUno --> EstructurasDatosAlgoritmosI
+SegundoSemestreUno --> MatematicaNumerica
+
+SegundoSemestreDos --> LenguajesProgramacion
+SegundoSemestreDos --> SistemasOperativos
+SegundoSemestreDos --> BasesDatosII
+SegundoSemestreDos --> EstructurasDatosAlgoritmosII
+SegundoSemestreDos --> InglesII
+
+TerceroSemestreUno --> IngenieriaSoftwareI
+TerceroSemestreUno --> SistemasDistribuidos
+TerceroSemestreUno --> EticaLegislacionInformatica
+TerceroSemestreUno --> InglesIII
+TerceroSemestreUno --> OptativaI
+
+OptativaI --> OrganizacionEmpresas
+OptativaI --> InvestigacionMercados
+OptativaI --> ComunicacionVisual
+OptativaI --> ContabilidadI
+OptativaI --> LaboratorioTendenciasI
+
+TerceroSemestreDos --> IngenieriaSoftwareII
+TerceroSemestreDos --> DireccionSistemasInformacion
+TerceroSemestreDos --> SeguridadInformatica
+TerceroSemestreDos --> InglesIV
+TerceroSemestreDos --> OptativaII
+
+OptativaII --> RecursosHumanos
+OptativaII --> MarketingEstrategico
+OptativaII --> SociedadInformacion
+OptativaII --> ContabilidadII
+OptativaII --> LaboratorioTendenciasII
+
+CuartoSemestreUno --> Practicum
+CuartoSemestreUno --> ProgramacionWebI
+CuartoSemestreUno --> InteligenciaArtificial
+CuartoSemestreUno --> Proyectos
+CuartoSemestreUno --> OptativaIII
+
+OptativaIII --> AutomaticaControl
+OptativaIII --> MarketingDigital
+OptativaIII --> AnimacionDigital
+OptativaIII --> MatematicasFinancieras
+OptativaIII --> TallerProyectosSoftwareI
+
+CuartoSemestreDos --> TrabajoFinGrado
+CuartoSemestreDos --> ProgramacionWebII
+CuartoSemestreDos --> EconomiaEmpresa
+CuartoSemestreDos --> OptativaIV
+
+OptativaIV --> AdministracionProduccion
+OptativaIV --> ComunicacionCorporativa
+OptativaIV --> CreacionProductosMultimedia
+OptativaIV --> AnalisisEstadosFinancieros
+OptativaIV --> TallerProyectosSoftwareII
 
 @enduml
