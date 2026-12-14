@@ -1,0 +1,575 @@
+@startuml
+left to right direction
+
+object IngenieriaInformatica {
+    nombre = Ingeniería Informática
+    tipo = GRADO
+}
+
+object PlanDeEstudios {
+    nombre = Plan de Estudios
+    tipo = PLAN_ESTUDIOS
+}
+
+object CursoPrimero {
+    nombre = Curso Primero
+    tipo = CURSO
+}
+
+object CursoSegundo {
+    nombre = Curso Segundo
+    tipo = CURSO
+}
+
+object CursoTercero {
+    nombre = Curso Tercero
+    tipo = CURSO
+}
+
+object CursoCuarto {
+    nombre = Curso Cuarto
+    tipo = CURSO
+}
+
+object PrimeroSemestreUno {
+    nombre = Semestre 1
+    tipo = SEMESTRE
+}
+
+object PrimeroSemestreDos {
+    nombre = Semestre 2
+    tipo = SEMESTRE
+}
+
+object SegundoSemestreUno {
+    nombre = Semestre 1
+    tipo = SEMESTRE
+}
+
+object SegundoSemestreDos {
+    nombre = Semestre 2
+    tipo = SEMESTRE
+}
+
+object TerceroSemestreUno {
+    nombre = Semestre 1
+    tipo = SEMESTRE
+}
+
+object TerceroSemestreDos {
+    nombre = Semestre 2
+    tipo = SEMESTRE
+}
+
+object CuartoSemestreUno {
+    nombre = Semestre 1
+    tipo = SEMESTRE
+}
+
+object CuartoSemestreDos {
+    nombre = Semestre 2
+    tipo = SEMESTRE
+}
+
+
+object TecnologiaOrdenadores {
+    nombre = Tecnología y Estructura de Ordenadores
+    creditos = 6
+    tipo = ASIGNATURA
+    caracter = OBLIGATORIA
+}
+
+object ProgramacionI {
+    nombre = Programación I
+    creditos = 6
+    tipo = ASIGNATURA
+    caracter = OBLIGATORIA
+}
+
+object GestionProyectosSoftware {
+    nombre = Introducción a la Gestión de Proyectos de Software
+    creditos = 6
+    tipo = ASIGNATURA
+    caracter = OBLIGATORIA
+}
+
+object MatematicaI {
+    nombre = Matemática I
+    creditos = 6
+    tipo = ASIGNATURA
+    caracter = OBLIGATORIA
+}
+
+object Fisica {
+    nombre = Física
+    creditos = 6
+    tipo = ASIGNATURA
+    caracter = OBLIGATORIA
+}
+
+
+object MatematicaII {
+    nombre = Matemática II
+    creditos = 6
+    tipo = ASIGNATURA
+    caracter = OBLIGATORIA
+}
+
+object ProgramacionII {
+    nombre = Programación II
+    creditos = 6
+    tipo = ASIGNATURA
+    caracter = OBLIGATORIA
+}
+
+object TecnologiasInformacionComunicacion {
+    nombre = Tecnologías de la Información y Comunicación
+    creditos = 6
+    tipo = ASIGNATURA
+    caracter = OBLIGATORIA
+}
+
+object MatematicaDiscreta {
+    nombre = Matemática Discreta
+    creditos = 6
+    tipo = ASIGNATURA
+    caracter = OBLIGATORIA
+}
+
+object Logica {
+    nombre = Lógica
+    creditos = 6
+    tipo = ASIGNATURA
+    caracter = OBLIGATORIA
+}
+
+object RedesOrdenadores {
+    nombre = Redes de Ordenadores
+    creditos = 6
+    tipo = ASIGNATURA
+    caracter = OBLIGATORIA
+}
+
+object Estadistica {
+    nombre = Estadística
+    creditos = 6
+    tipo = ASIGNATURA
+    caracter = OBLIGATORIA
+}
+
+object BasesDatosI {
+    nombre = Bases de Datos I
+    creditos = 6
+    tipo = ASIGNATURA
+    caracter = OBLIGATORIA
+}
+
+object EstructurasDatosAlgoritmosI {
+    nombre = Estructuras de Datos y Algoritmos I
+    creditos = 6
+    tipo = ASIGNATURA
+    caracter = OBLIGATORIA
+}
+
+object MatematicaNumerica {
+    nombre = Matemática Numérica
+    creditos = 6
+    tipo = ASIGNATURA
+    caracter = OBLIGATORIA
+}
+
+object LenguajesProgramacion {
+    nombre = Lenguajes de Programación
+    creditos = 6
+    tipo = ASIGNATURA
+    caracter = OBLIGATORIA
+}
+
+object SistemasOperativos {
+    nombre = Sistemas Operativos
+    creditos = 6
+    tipo = ASIGNATURA
+    caracter = OBLIGATORIA
+}
+
+object BasesDatosII {
+    nombre = Bases de Datos II
+    creditos = 6
+    tipo = ASIGNATURA
+    caracter = OBLIGATORIA
+}
+
+object EstructurasDatosAlgoritmosII {
+    nombre = Estructuras de Datos y Algoritmos II
+    creditos = 6
+    tipo = ASIGNATURA
+    caracter = OBLIGATORIA
+}
+
+object InglesII {
+    nombre = Inglés II
+    creditos = 6
+    tipo = ASIGNATURA
+    caracter = OBLIGATORIA
+}
+
+object IngenieriaSoftwareI {
+    nombre = Ingeniería de Software I
+    creditos = 6
+    tipo = ASIGNATURA
+    caracter = OBLIGATORIA
+}
+
+object SistemasDistribuidos {
+    nombre = Sistemas Distribuidos y Programación en Paralelo
+    creditos = 6
+    tipo = ASIGNATURA
+    caracter = OBLIGATORIA
+}
+
+object EticaLegislacionInformatica {
+    nombre = Ética y Legislación Informática
+    creditos = 6
+    tipo = ASIGNATURA
+    caracter = OBLIGATORIA
+}
+
+object InglesIII {
+    nombre = Inglés III
+    creditos = 6
+    tipo = ASIGNATURA
+    caracter = OBLIGATORIA
+}
+
+object OptativaI {
+    nombre = Optativa I
+    creditos = 6
+    tipo = BLOQUE_OPTATIVO
+}
+
+object OrganizacionEmpresas {
+    nombre = Organización de Empresas
+    creditos = 6
+    tipo = ASIGNATURA
+    caracter = OPTATIVA
+}
+
+object InvestigacionMercados {
+    nombre = Investigación de Mercados
+    creditos = 6
+    tipo = ASIGNATURA
+    caracter = OPTATIVA
+}
+
+object ComunicacionVisual {
+    nombre = Teoría y Práctica de la Comunicación Visual
+    creditos = 6
+    tipo = ASIGNATURA
+    caracter = OPTATIVA
+}
+
+object ContabilidadI {
+    nombre = Contabilidad I
+    creditos = 6
+    tipo = ASIGNATURA
+    caracter = OPTATIVA
+}
+
+object LaboratorioTendenciasI {
+    nombre = Laboratorio de Nuevas Tendencias en Tecnologías I
+    creditos = 6
+    tipo = ASIGNATURA
+    caracter = OPTATIVA
+}
+
+object IngenieriaSoftwareII {
+    nombre = Ingeniería de Software II
+    creditos = 6
+    tipo = ASIGNATURA
+    caracter = OBLIGATORIA
+}
+
+object DireccionSistemasInformacion {
+    nombre = Dirección de Sistemas de Información
+    creditos = 6
+    tipo = ASIGNATURA
+    caracter = OBLIGATORIA
+}
+
+object SeguridadInformatica {
+    nombre = Seguridad Informática y Criptografía
+    creditos = 6
+    tipo = ASIGNATURA
+    caracter = OBLIGATORIA
+}
+
+object InglesIV {
+    nombre = Inglés IV
+    creditos = 6
+    tipo = ASIGNATURA
+    caracter = OBLIGATORIA
+}
+
+object OptativaII {
+    nombre = Optativa II
+    creditos = 6
+    tipo = BLOQUE_OPTATIVO
+}
+
+object RecursosHumanos {
+    nombre = Recursos Humanos
+    creditos = 6
+    tipo = ASIGNATURA
+    caracter = OPTATIVA
+}
+
+object MarketingEstrategico {
+    nombre = Marketing Estratégico y Operativo
+    creditos = 6
+    tipo = ASIGNATURA
+    caracter = OPTATIVA
+}
+
+object SociedadInformacion {
+    nombre = Sociedad de la Información y el Conocimiento
+    creditos = 6
+    tipo = ASIGNATURA
+    caracter = OPTATIVA
+}
+
+object ContabilidadII {
+    nombre = Contabilidad II
+    creditos = 6
+    tipo = ASIGNATURA
+    caracter = OPTATIVA
+}
+
+object LaboratorioTendenciasII {
+    nombre = Laboratorio de Nuevas Tendencias en Tecnologías II
+    creditos = 6
+    tipo = ASIGNATURA
+    caracter = OPTATIVA
+}
+
+object Practicum {
+    nombre = Practicum
+    creditos = 6
+    tipo = ASIGNATURA
+    caracter = OBLIGATORIA
+}
+
+object ProgramacionWebI {
+    nombre = Programación Web I
+    creditos = 6
+    tipo = ASIGNATURA
+    caracter = OBLIGATORIA
+}
+
+object InteligenciaArtificial {
+    nombre = Inteligencia Artificial
+    creditos = 6
+    tipo = ASIGNATURA
+    caracter = OBLIGATORIA
+}
+
+object Proyectos {
+    nombre = Proyectos
+    creditos = 6
+    tipo = ASIGNATURA
+    caracter = OBLIGATORIA
+}
+
+object OptativaIII {
+    nombre = Optativa III
+    creditos = 6
+    tipo = BLOQUE_OPTATIVO
+}
+
+object AutomaticaControl {
+    nombre = Automática y Control
+    creditos = 6
+    tipo = ASIGNATURA
+    caracter = OPTATIVA
+}
+
+object MarketingDigital {
+    nombre = Marketing Digital y Medios Interactivos
+    creditos = 6
+    tipo = ASIGNATURA
+    caracter = OPTATIVA
+}
+
+object AnimacionDigital {
+    nombre = Animación Digital
+    creditos = 6
+    tipo = ASIGNATURA
+    caracter = OPTATIVA
+}
+
+object MatematicasFinancieras {
+    nombre = Matemáticas Financieras
+    creditos = 6
+    tipo = ASIGNATURA
+    caracter = OPTATIVA
+}
+
+object TallerProyectosSoftwareI {
+    nombre = Taller de gestión de proyectos de software I
+    creditos = 6
+    tipo = ASIGNATURA
+    caracter = OPTATIVA
+}
+
+object TrabajoFinGrado {
+    nombre = Trabajo de Fin de Grado
+    creditos = 12
+    tipo = ASIGNATURA
+    caracter = OBLIGATORIA
+}
+
+object ProgramacionWebII {
+    nombre = Programación Web II
+    creditos = 6
+    tipo = ASIGNATURA
+    caracter = OBLIGATORIA
+}
+
+object EconomiaEmpresa {
+    nombre = Economía de la Empresa y Emprendedores
+    creditos = 6
+    tipo = ASIGNATURA
+    caracter = OBLIGATORIA
+}
+
+object OptativaIV {
+    nombre = Optativa IV
+    creditos = 6
+    tipo = BLOQUE_OPTATIVO
+}
+
+object AdministracionProduccion {
+    nombre = Administración de la Producción y Logística
+    creditos = 6
+    tipo = ASIGNATURA
+    caracter = OPTATIVA
+}
+
+object ComunicacionCorporativa {
+    nombre = Comunicación Corporativa e Institucional
+    creditos = 6
+    tipo = ASIGNATURA
+    caracter = OPTATIVA
+}
+
+object CreacionProductosMultimedia {
+    nombre = Creación de Productos Multimedia
+    creditos = 6
+    tipo = ASIGNATURA
+    caracter = OPTATIVA
+}
+
+object AnalisisEstadosFinancieros {
+    nombre = Análisis de Estados Financieros
+    creditos = 6
+    tipo = ASIGNATURA
+    caracter = OPTATIVA
+}
+
+object TallerProyectosSoftwareII {
+    nombre = Taller de gestión de proyectos de software II
+    creditos = 6
+    tipo = ASIGNATURA
+    caracter = OPTATIVA
+}
+
+IngenieriaInformatica --> PlanDeEstudios
+
+PlanDeEstudios --> CursoPrimero
+PlanDeEstudios --> CursoSegundo
+PlanDeEstudios --> CursoTercero
+PlanDeEstudios --> CursoCuarto
+
+CursoPrimero --> PrimeroSemestreUno
+CursoPrimero --> PrimeroSemestreDos
+
+CursoSegundo --> SegundoSemestreUno
+CursoSegundo --> SegundoSemestreDos
+
+CursoTercero --> TerceroSemestreUno
+CursoTercero --> TerceroSemestreDos
+
+CursoCuarto --> CuartoSemestreUno
+CursoCuarto --> CuartoSemestreDos
+
+PrimeroSemestreUno --> TecnologiaOrdenadores
+PrimeroSemestreUno --> ProgramacionI
+PrimeroSemestreUno --> GestionProyectosSoftware
+PrimeroSemestreUno --> MatematicaI
+PrimeroSemestreUno --> Fisica
+
+PrimeroSemestreDos --> MatematicaII
+PrimeroSemestreDos --> ProgramacionII
+PrimeroSemestreDos --> TecnologiasInformacionComunicacion
+PrimeroSemestreDos --> MatematicaDiscreta
+PrimeroSemestreDos --> Logica
+
+SegundoSemestreUno --> RedesOrdenadores
+SegundoSemestreUno --> Estadistica
+SegundoSemestreUno --> BasesDatosI
+SegundoSemestreUno --> EstructurasDatosAlgoritmosI
+SegundoSemestreUno --> MatematicaNumerica
+
+SegundoSemestreDos --> LenguajesProgramacion
+SegundoSemestreDos --> SistemasOperativos
+SegundoSemestreDos --> BasesDatosII
+SegundoSemestreDos --> EstructurasDatosAlgoritmosII
+SegundoSemestreDos --> InglesII
+
+TerceroSemestreUno --> IngenieriaSoftwareI
+TerceroSemestreUno --> SistemasDistribuidos
+TerceroSemestreUno --> EticaLegislacionInformatica
+TerceroSemestreUno --> InglesIII
+TerceroSemestreUno --> OptativaI
+
+OptativaI --> OrganizacionEmpresas
+OptativaI --> InvestigacionMercados
+OptativaI --> ComunicacionVisual
+OptativaI --> ContabilidadI
+OptativaI --> LaboratorioTendenciasI
+
+TerceroSemestreDos --> IngenieriaSoftwareII
+TerceroSemestreDos --> DireccionSistemasInformacion
+TerceroSemestreDos --> SeguridadInformatica
+TerceroSemestreDos --> InglesIV
+TerceroSemestreDos --> OptativaII
+
+OptativaII --> RecursosHumanos
+OptativaII --> MarketingEstrategico
+OptativaII --> SociedadInformacion
+OptativaII --> ContabilidadII
+OptativaII --> LaboratorioTendenciasII
+
+CuartoSemestreUno --> Practicum
+CuartoSemestreUno --> ProgramacionWebI
+CuartoSemestreUno --> InteligenciaArtificial
+CuartoSemestreUno --> Proyectos
+CuartoSemestreUno --> OptativaIII
+
+OptativaIII --> AutomaticaControl
+OptativaIII --> MarketingDigital
+OptativaIII --> AnimacionDigital
+OptativaIII --> MatematicasFinancieras
+OptativaIII --> TallerProyectosSoftwareI
+
+CuartoSemestreDos --> TrabajoFinGrado
+CuartoSemestreDos --> ProgramacionWebII
+CuartoSemestreDos --> EconomiaEmpresa
+CuartoSemestreDos --> OptativaIV
+
+OptativaIV --> AdministracionProduccion
+OptativaIV --> ComunicacionCorporativa
+OptativaIV --> CreacionProductosMultimedia
+OptativaIV --> AnalisisEstadosFinancieros
+OptativaIV --> TallerProyectosSoftwareII
+
+@enduml
