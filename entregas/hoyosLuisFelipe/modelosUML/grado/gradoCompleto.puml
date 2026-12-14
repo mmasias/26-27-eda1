@@ -1,0 +1,400 @@
+@startuml
+
+title Árbol del grado: completo
+
+hide empty members
+left to right direction
+
+object "Grado en Ingeniería Informática" as grado {
+  universidad = Universidad Europea del Atlántico
+  cursos = 4
+}
+object "Curso Primero" as c1
+object "Semestre I" as c1s1
+object "Tecnología y Estructura de Ordenadores" as c1s1a1 {
+  código = GII-IYA001
+  créditos = 6
+  profesorado = [Dr. Jon Arambarri, Lic. Loyda Leticia Alas Castaneda]
+}
+object "Programación I" as c1s1a2 {
+  código = GII-IYA003
+  créditos = 6
+  profesorado = Dr. Manuel Masías Vergara
+}
+object "Introducción a la Gestión de Proyectos de Software" as c1s1a3 {
+  código = GII-IYA058
+  créditos = 6
+  profesorado = Miguel Ángel Cabezón
+}
+object "Matemática I" as c1s1a4 {
+  código = GII-IYA009
+  créditos = 6
+  profesorado = Dr. Jorge Crespo Álvarez
+}
+object "Física" as c1s1a5 {
+  código = GII-IYA011
+  créditos = 6
+  profesorado = Dr. Vicente Bayarri Cayón
+}
+object "Semestre II" as c1s2
+object "Matemática II" as c1s2a1 {
+  código = GII-IYA010
+  créditos = 6
+  profesorado = Dr. Jorge Crespo Álvarez
+}
+object "Programación II" as c1s2a2 {
+  código = GII-IYA005
+  créditos = 6
+  profesorado = Dr. Manuel Masías Vergara
+}
+object "Tecnologías de la Información y Comunicación" as c1s2a3 {
+  código = GII-CSJ145
+  créditos = 6
+  profesorado = [Ángela Ruiz Terán, Lázaro Javier Hernández]
+}
+object "Matemática Discreta" as c1s2a4 {
+  código = GII-IYA007
+  créditos = 6
+  profesorado = Dr. Jorge Crespo Álvarez
+}
+object "Lógica" as c1s2a5 {
+  código = GII-IYA008
+  créditos = 6
+  profesorado = Dr. José Manuel Breñosa
+}
+object "Curso Segundo" as c2
+object "Semestre I" as c2s1
+object "Redes de Ordenadores" as c2s1a1 {
+  código = GII-IYA022
+  créditos = 6
+  profesorado = Dr. Mariano Benito Hoz
+}
+object "Estadística" as c2s1a2 {
+  código = GII-CSJ038
+  créditos = 6
+  profesorado = Dr. José Manuel Breñosa
+}
+object "Bases de Datos I" as c2s1a3 {
+  código = GII-IYA023
+  créditos = 6
+  profesorado = Lorenzo Enrique Pérez Brito
+}
+object "Estructuras de Datos y Algoritmos I" as c2s1a4 {
+  código = GII-IYA025
+  créditos = 6
+  profesorado = Dr. Manuel Masías Vergara
+}
+object "Matemática Numérica" as c2s1a5 {
+  código = GII-IYA028
+  créditos = 6
+  profesorado = Dr. Jorge Crespo Álvarez
+}
+object "Semestre II" as c2s2
+object "Lenguajes de Programación" as c2s2a1 {
+  código = GII-IYA027
+  créditos = 6
+  profesorado = Dr. José Manuel Breñosa
+}
+object "Sistemas Operativos" as c2s2a2 {
+  código = GII-IYA004
+  créditos = 6
+  profesorado = Juan Luis Vidal Mazón
+}
+object "Bases de Datos II" as c2s2a3 {
+  código = GII-IYA024
+  créditos = 6
+  profesorado = Lorenzo Enrique Pérez Brito
+}
+object "Estructuras de Datos y Algoritmos II" as c2s2a4 {
+  código = GII-IYA026
+  créditos = 6
+  profesorado = Dr. Manuel Masías Vergara
+}
+object "Inglés II" as c2s2a5 {
+  código = GII-IDI002
+  créditos = 6
+  profesorado = Dra. Silvia Pueyo
+}
+object "Curso Tercero" as c3
+object "Semestre I" as c3s1
+object "Ingeniería de Software I" as c3s1a1 {
+  código = GII-IYA038
+  créditos = 6
+  profesorado = Dr. Manuel Masías Vergara
+}
+object "Sistemas Distribuidos y Programación en Paralelo" as c3s1a2 {
+  código = GII-IYA040
+  créditos = 6
+  profesorado = Daniel Iglesias Santamaría
+}
+object "Ética y Legislación Informática" as c3s1a3 {
+  código = GII-IYA041
+  créditos = 6
+  profesorado = [Manuel Baelo Álvarez, Francisco Javier Bel Blesa]
+}
+object "Inglés III" as c3s1a4 {
+  código = GII-IDI003
+  créditos = 6
+  profesorado = Dra. Silvia Pueyo
+}
+object "Optativa I" as c3s1a5 {
+  créditos = 6
+  elegir = 1 de 5
+}
+object "Organización de Empresas" as c3s1a5o1 {
+  código = GII-CSJ076
+  créditos = 6
+  profesorado = Juan Luis Vidal Mazón
+}
+object "Investigación de Mercados" as c3s1a5o2 {
+  código = GII-CSJ102
+  créditos = 6
+  profesorado = Sofía Gómez Pino
+}
+object "Teoría y Práctica de la Comunicación Visual" as c3s1a5o3 {
+  código = GII-CSJ011
+  créditos = 6
+  profesorado = Dr. Federico Fernández Díez
+}
+object "Contabilidad I" as c3s1a5o4 {
+  código = GII-CSJ003
+  créditos = 6
+  profesorado = Dra. Cristina Mazas Pérez-Oleaga
+}
+object "Laboratorio de Nuevas Tendencias en Tecnologías I" as c3s1a5o5 {
+  código = GII-IYA061
+  créditos = 6
+  profesorado = [Daniel Gavilanes, Loyda Leticia Alas Castaneda]
+}
+object "Semestre II" as c3s2
+object "Ingeniería de Software II" as c3s2a1 {
+  código = GII-IYA039
+  créditos = 6
+  profesorado = Dr. Manuel Masías Vergara
+}
+object "Dirección de Sistemas de Información" as c3s2a2 {
+  código = GII-IYA042
+  créditos = 6
+  profesorado = David Diego Dobarganes
+}
+object "Seguridad Informática y Criptografía" as c3s2a3 {
+  código = GII-IYA043
+  créditos = 6
+  profesorado = Javier Bel Blesa
+}
+object "Inglés IV" as c3s2a4 {
+  código = GII-IDI004
+  créditos = 6
+  profesorado = Dra. Vanessa Anaya Moixí
+}
+object "Optativa II" as c3s2a5 {
+  créditos = 6
+  elegir = 1 de 5
+}
+object "Recursos Humanos" as c3s2a5o1 {
+  código = GII-CSJ079
+  créditos = 6
+  profesorado = José Antonio Martínez Sordo
+}
+object "Marketing Estratégico y Operativo" as c3s2a5o2 {
+  código = GII-CSJ104
+  créditos = 6
+  profesorado = Juan Luis Vidal Mazón
+}
+object "Sociedad de la Información y el Conocimiento" as c3s2a5o3 {
+  código = GII-CSJ095
+  créditos = 6
+  profesorado = Juan de la Lama
+}
+object "Contabilidad II" as c3s2a5o4 {
+  código = GII-CSJ007
+  créditos = 6
+  profesorado = Cristina Mazas Pérez-Oleaga
+}
+object "Laboratorio de Nuevas Tendencias en Tecnologías II" as c3s2a5o5 {
+  código = GII-IYA062
+  créditos = 6
+  profesorado = Lázaro Hernández Rodríguez
+}
+object "Curso Cuarto" as c4
+object "Semestre I" as c4s1
+object "Practicum" as c4s1a1 {
+  código = GII-PRII01
+  créditos = 6
+  profesorado = Dr. Santos Gracia Villar
+}
+object "Programación Web I" as c4s1a2 {
+  código = GII-IYA049
+  créditos = 6
+  profesorado = David Pérez Álvarez
+}
+object "Inteligencia Artificial" as c4s1a3 {
+  código = GII-IYA051
+  créditos = 6
+  profesorado = Dr. José Manuel Breñosa
+}
+object "Proyectos" as c4s1a4 {
+  código = GII-CSJ146
+  créditos = 6
+  profesorado = Juan Manuel Castanedo Galán
+}
+object "Ciberinteligencia" as c4s1a5 {
+  código = <por asignar>
+  créditos = 6
+  profesorado = <por asignar>
+}
+object "Optativa III" as c4s1a6 {
+  créditos = 6
+  elegir = 1 de 5
+}
+object "Automática y Control" as c4s1a6o1 {
+  código = GII-IYA053
+  créditos = 6
+  profesorado = Dr. José Manuel Breñosa
+}
+object "Marketing Digital y Medios Interactivos" as c4s1a6o2 {
+  código = GII-CSJ137
+  créditos = 6
+  profesorado = Adriana del Val Ruiz
+}
+object "Animación Digital" as c4s1a6o3 {
+  código = GII-CSJ125
+  créditos = 6
+  profesorado = Ian Amieva Gadsden
+}
+object "Matemáticas Financieras" as c4s1a6o4 {
+  código = GII-CSJ040
+  créditos = 6
+  profesorado = Juan Luis Vidal Mazón
+}
+object "Taller de Gestión de Proyectos de Software I" as c4s1a6o5 {
+  código = GII-IYA063
+  créditos = 6
+  profesorado = Diana Lizeth Espejo Gavilán
+}
+object "Semestre II" as c4s2
+object "Trabajo de Fin de Grado" as c4s2a1 {
+  código = GII-TFGII
+  créditos = 12
+  profesorado = Dr. Santos Gracia Villar
+}
+object "Programación Web II" as c4s2a2 {
+  código = GII-IYA050
+  créditos = 6
+  profesorado = David Pérez Álvarez
+}
+object "Economía de la Empresa y Emprendedores" as c4s2a3 {
+  código = GII-CSJ118
+  créditos = 6
+  profesorado = [José Villaverde Castro, Sofía Gómez Pino]
+}
+object "Desarrollo y Seguridad del Software" as c4s2a4 {
+  código = <por asignar>
+  créditos = 6
+  profesorado = <por asignar>
+}
+object "Optativa IV" as c4s2a5 {
+  créditos = 6
+  elegir = 1 de 5
+}
+object "Administración de la Producción y Logística" as c4s2a5o1 {
+  código = GII-CSJ041
+  créditos = 6
+  profesorado = Juan Manuel Castanedo
+}
+object "Comunicación Corporativa e Institucional" as c4s2a5o2 {
+  código = GII-CSJ063
+  créditos = 6
+  profesorado = Miguel Ángel Poveda
+}
+object "Creación de Productos Multimedia" as c4s2a5o3 {
+  código = GII-CSJ161
+  créditos = 6
+  profesorado = Adriana del Val Ruiz
+}
+object "Análisis de Estados Financieros" as c4s2a5o4 {
+  código = GII-CSJ043
+  créditos = 6
+  profesorado = Dr. Rubén Calderón Iglesias
+}
+object "Taller de Gestión de Proyectos de Software II" as c4s2a5o5 {
+  código = GII-IYA064
+  créditos = 6
+  profesorado = Lázaro Hernández Rodríguez
+}
+
+grado --> c1
+c1 --> c1s1
+c1s1 --> c1s1a1
+c1s1 --> c1s1a2
+c1s1 --> c1s1a3
+c1s1 --> c1s1a4
+c1s1 --> c1s1a5
+c1 --> c1s2
+c1s2 --> c1s2a1
+c1s2 --> c1s2a2
+c1s2 --> c1s2a3
+c1s2 --> c1s2a4
+c1s2 --> c1s2a5
+grado --> c2
+c2 --> c2s1
+c2s1 --> c2s1a1
+c2s1 --> c2s1a2
+c2s1 --> c2s1a3
+c2s1 --> c2s1a4
+c2s1 --> c2s1a5
+c2 --> c2s2
+c2s2 --> c2s2a1
+c2s2 --> c2s2a2
+c2s2 --> c2s2a3
+c2s2 --> c2s2a4
+c2s2 --> c2s2a5
+grado --> c3
+c3 --> c3s1
+c3s1 --> c3s1a1
+c3s1 --> c3s1a2
+c3s1 --> c3s1a3
+c3s1 --> c3s1a4
+c3s1 --> c3s1a5
+c3s1a5 --> c3s1a5o1
+c3s1a5 --> c3s1a5o2
+c3s1a5 --> c3s1a5o3
+c3s1a5 --> c3s1a5o4
+c3s1a5 --> c3s1a5o5
+c3 --> c3s2
+c3s2 --> c3s2a1
+c3s2 --> c3s2a2
+c3s2 --> c3s2a3
+c3s2 --> c3s2a4
+c3s2 --> c3s2a5
+c3s2a5 --> c3s2a5o1
+c3s2a5 --> c3s2a5o2
+c3s2a5 --> c3s2a5o3
+c3s2a5 --> c3s2a5o4
+c3s2a5 --> c3s2a5o5
+grado --> c4
+c4 --> c4s1
+c4s1 --> c4s1a1
+c4s1 --> c4s1a2
+c4s1 --> c4s1a3
+c4s1 --> c4s1a4
+c4s1 --> c4s1a5
+c4s1 --> c4s1a6
+c4s1a6 --> c4s1a6o1
+c4s1a6 --> c4s1a6o2
+c4s1a6 --> c4s1a6o3
+c4s1a6 --> c4s1a6o4
+c4s1a6 --> c4s1a6o5
+c4 --> c4s2
+c4s2 --> c4s2a1
+c4s2 --> c4s2a2
+c4s2 --> c4s2a3
+c4s2 --> c4s2a4
+c4s2 --> c4s2a5
+c4s2a5 --> c4s2a5o1
+c4s2a5 --> c4s2a5o2
+c4s2a5 --> c4s2a5o3
+c4s2a5 --> c4s2a5o4
+c4s2a5 --> c4s2a5o5
+
+@enduml

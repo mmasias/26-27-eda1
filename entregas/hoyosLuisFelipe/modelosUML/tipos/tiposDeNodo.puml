@@ -1,0 +1,72 @@
+@startuml
+
+title Tipos de nodo de los dos árboles
+
+hide empty members
+hide circle
+skinparam classAttributeIconSize 0
+
+package "Árbol del grado (el plan: no cambia con el alumno)" {
+  class Grado {
+    nombre
+    universidad
+  }
+  class Curso {
+    número : 1..4
+  }
+  class Semestre {
+    número : 1..2
+  }
+  abstract class "Elemento del plan" as Elemento {
+    nombre
+    créditos
+  }
+  class Asignatura {
+    código
+    profesorado : lista
+  }
+  class Optativa {
+    elegir = 1
+  }
+}
+
+package "Árbol del alumno (la historia: crece cada periodo)" {
+  class Alumno {
+    nombre
+    ingreso
+  }
+  class "Año académico" as Anio {
+    nombre : 2024-2025...
+  }
+  class Periodo {
+    nombre : Semestre 1 | Semestre 2 | Extraordinaria
+    tipo : ordinaria | extraordinaria
+  }
+  class Convocatoria {
+    grupo
+    nota
+    estado
+  }
+}
+
+Grado *-d- "4" Curso
+Curso *-d- "2" Semestre
+Semestre *-d- "5..6" Elemento
+Elemento <|-d- Asignatura
+Elemento <|-d- Optativa
+Optativa *-d- "5" Asignatura : opciones
+
+Alumno *-d- "1..*" Anio
+Anio *-d- "1..3" Periodo
+Periodo *-d- "1..*" Convocatoria
+
+Alumno -r-> "1" Grado : cursa
+Convocatoria -r-> "1" Asignatura : referencia\n(no copia)
+
+note bottom of Convocatoria
+  Una misma Asignatura puede ser
+  referenciada por muchas Convocatorias:
+  así se representa repetir.
+end note
+
+@enduml

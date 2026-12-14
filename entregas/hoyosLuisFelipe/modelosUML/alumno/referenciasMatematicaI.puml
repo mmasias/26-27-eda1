@@ -1,0 +1,79 @@
+@startuml
+
+title Matemática I: 5 convocatorias en el árbol del alumno, 1 solo nodo en el árbol del grado
+
+hide empty members
+
+package "Árbol del grado" {
+object "Grado en Ingeniería Informática" as grado
+object "Curso Primero" as gc
+object "Semestre I" as gs
+object "Matemática I" as gA #D6EAF8 {
+  código = GII-IYA009
+  créditos = 6
+}
+}
+
+package "Árbol del alumno" {
+object "Luis Felipe Hoyos Vega" as alumno
+object "2024-2025" as a1
+object "Semestre 2" as a1p1
+object "Matemática I" as a1p1c2 #F8D7DA {
+  nota = 0.5
+  estado = suspensa
+}
+object "Extraordinaria" as a1p2
+object "Matemática I" as a1p2c2 #F8D7DA {
+  nota = 2.0
+  estado = suspensa
+}
+object "2025-2026" as a2
+object "Semestre 1" as a2p1
+object "Matemática I" as a2p1c3 #F8D7DA {
+  nota = 3.7
+  estado = suspensa
+}
+object "Extraordinaria" as a2p3
+object "Matemática I" as a2p3c3 #F8D7DA {
+  nota = 3.0
+  estado = suspensa
+}
+object "2026-2027" as a3
+object "Semestre 1" as a3p1
+object "Matemática I" as a3p1c2 #FFF3CD {
+  estado = en curso
+}
+}
+
+grado -d-> gc
+gc -d-> gs
+gs -d-> gA
+alumno -u-> a1
+a1 -u-> a1p1
+a1p1 -u-> a1p1c2
+a1p1c2 .u.> gA : referencia
+a1 -u-> a1p2
+a1p2 -u-> a1p2c2
+a1p2c2 .u.> gA : referencia
+alumno -u-> a2
+a2 -u-> a2p1
+a2p1 -u-> a2p1c3
+a2p1c3 .u.> gA : referencia
+a2 -u-> a2p3
+a2p3 -u-> a2p3c3
+a2p3c3 .u.> gA : referencia
+alumno -u-> a3
+a3 -u-> a3p1
+a3p1 -u-> a3p1c2
+a3p1c2 .u.> gA : referencia
+
+' orden cronológico de años y periodos: enlaces invisibles, solo afectan al dibujo
+a1 -[hidden]r- a2
+a2 -[hidden]r- a3
+a1p1 -[hidden]r- a1p2
+a1p2 -[hidden]r- a2p1
+a2p1 -[hidden]r- a2p3
+a2p3 -[hidden]r- a3p1
+
+
+@enduml

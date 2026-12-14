@@ -1,0 +1,77 @@
+@startuml
+
+title Árbol del grado: esqueleto (niveles 0 a 2)
+
+hide empty members
+
+object "Grado en Ingeniería Informática" as grado {
+  universidad = Universidad Europea del Atlántico
+  cursos = 4
+}
+object "Curso Primero" as c1 {
+  número = 1
+}
+object "Semestre I" as c1s1 {
+  número = 1
+  asignaturas = 5
+  créditos = 30
+}
+object "Semestre II" as c1s2 {
+  número = 2
+  asignaturas = 5
+  créditos = 30
+}
+object "Curso Segundo" as c2 {
+  número = 2
+}
+object "Semestre I" as c2s1 {
+  número = 1
+  asignaturas = 5
+  créditos = 30
+}
+object "Semestre II" as c2s2 {
+  número = 2
+  asignaturas = 5
+  créditos = 30
+}
+object "Curso Tercero" as c3 {
+  número = 3
+}
+object "Semestre I" as c3s1 {
+  número = 1
+  asignaturas = 5
+  créditos = 30
+}
+object "Semestre II" as c3s2 {
+  número = 2
+  asignaturas = 5
+  créditos = 30
+}
+object "Curso Cuarto" as c4 {
+  número = 4
+}
+object "Semestre I" as c4s1 {
+  número = 1
+  asignaturas = 6
+  créditos = 36
+}
+object "Semestre II" as c4s2 {
+  número = 2
+  asignaturas = 5
+  créditos = 36
+}
+
+grado -d-> c1
+c1 -d-> c1s1
+c1 -d-> c1s2
+grado -d-> c2
+c2 -d-> c2s1
+c2 -d-> c2s2
+grado -d-> c3
+c3 -d-> c3s1
+c3 -d-> c3s2
+grado -d-> c4
+c4 -d-> c4s1
+c4 -d-> c4s2
+
+@enduml
