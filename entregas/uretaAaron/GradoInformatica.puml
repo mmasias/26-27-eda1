@@ -1,0 +1,429 @@
+
+@startuml
+
+left to right direction
+skinparam linetype ortho
+skinparam shadowing false
+
+skinparam object {
+    BackgroundColor #DBEAFE
+    BorderColor #2563EB
+    FontColor #172554
+}
+
+object "grado : Grado" as G #CBD5E1 {
+    nombre = Ingeniería Informática
+    codigo = GII
+    creditos = 240
+}
+
+' ==========================
+' PRIMER CURSO
+' ==========================
+
+object "primero : Curso" as C1 {
+    numero = 1
+    creditos = 60
+}
+
+object "semestre1 : Semestre" as S11 {
+    numero = 1
+    creditos = 30
+}
+
+object "semestre2 : Semestre" as S12 {
+    numero = 2
+    creditos = 30
+}
+
+object "Obligatorias" as B11 {
+    creditos = 30
+}
+
+object "Obligatorias" as B12 {
+    creditos = 30
+}
+
+G *-- C1
+C1 *-- S11
+C1 *-- S12
+S11 *-- B11
+S12 *-- B12
+
+object "Tecnología y Estructura de Ordenadores" as A01 {
+    creditos = 6
+}
+object "Programación I" as A02 {
+    creditos = 6
+}
+object "Introducción a la Gestión de Proyectos de Software" as A03 {
+    creditos = 6
+}
+object "Matemática I" as A04 {
+    creditos = 6
+}
+object "Física" as A05 {
+    creditos = 6
+}
+
+B11 *-- A01
+B11 *-- A02
+B11 *-- A03
+B11 *-- A04
+B11 *-- A05
+
+object "Matemática II" as A06 {
+    creditos = 6
+}
+object "Programación II" as A07 {
+    creditos = 6
+}
+object "Tecnologías de la Información y Comunicación" as A08 {
+    creditos = 6
+}
+object "Matemática Discreta" as A09 {
+    creditos = 6
+}
+object "Lógica" as A10 {
+    creditos = 6
+}
+
+B12 *-- A06
+B12 *-- A07
+B12 *-- A08
+B12 *-- A09
+B12 *-- A10
+
+' ==========================
+' SEGUNDO CURSO
+' ==========================
+
+object "segundo : Curso" as C2 {
+    numero = 2
+    creditos = 60
+}
+
+object "semestre1 : Semestre" as S21 {
+    numero = 1
+    creditos = 30
+}
+
+object "semestre2 : Semestre" as S22 {
+    numero = 2
+    creditos = 30
+}
+
+object "Obligatorias" as B21 {
+    creditos = 30
+}
+
+object "Obligatorias" as B22 {
+    creditos = 30
+}
+
+G *-- C2
+C2 *-- S21
+C2 *-- S22
+S21 *-- B21
+S22 *-- B22
+
+object "Redes de Ordenadores" as A11 {
+    creditos = 6
+}
+object "Estadística" as A12 {
+    creditos = 6
+}
+object "Bases de Datos I" as A13 {
+    creditos = 6
+}
+object "Estructuras de Datos y Algoritmos I" as A14 {
+    creditos = 6
+}
+object "Matemática Numérica" as A15 {
+    creditos = 6
+}
+
+B21 *-- A11
+B21 *-- A12
+B21 *-- A13
+B21 *-- A14
+B21 *-- A15
+
+object "Lenguajes de Programación" as A16 {
+    creditos = 6
+}
+object "Sistemas Operativos" as A17 {
+    creditos = 6
+}
+object "Bases de Datos II" as A18 {
+    creditos = 6
+}
+object "Estructuras de Datos y Algoritmos II" as A19 {
+    creditos = 6
+}
+object "Inglés II" as A20 {
+    creditos = 6
+}
+
+B22 *-- A16
+B22 *-- A17
+B22 *-- A18
+B22 *-- A19
+B22 *-- A20
+
+' ==========================
+' TERCER CURSO
+' ==========================
+
+object "tercero : Curso" as C3 {
+    numero = 3
+    creditos = 60
+}
+
+object "semestre1 : Semestre" as S31 {
+    numero = 1
+    creditos = 30
+}
+
+object "semestre2 : Semestre" as S32 {
+    numero = 2
+    creditos = 30
+}
+
+object "Obligatorias" as B31 {
+    creditos = 24
+}
+
+object "Optativa I" as O31 #D1FAE5 {
+    creditosRequeridos = 6
+    elegir = 1 de 5
+}
+
+object "Obligatorias" as B32 {
+    creditos = 24
+}
+
+object "Optativa II" as O32 #D1FAE5 {
+    creditosRequeridos = 6
+    elegir = 1 de 5
+}
+
+G *-- C3
+C3 *-- S31
+C3 *-- S32
+S31 *-- B31
+S31 *-- O31
+S32 *-- B32
+S32 *-- O32
+
+object "Ingeniería de Software I" as A21 {
+    creditos = 6
+}
+object "Sistemas Distribuidos y Programación en Paralelo" as A22 {
+    creditos = 6
+}
+object "Ética y Legislación Informática" as A23 {
+    creditos = 6
+}
+object "Inglés III" as A24 {
+    creditos = 6
+}
+
+B31 *-- A21
+B31 *-- A22
+B31 *-- A23
+B31 *-- A24
+
+object "Organización de Empresas" as OP01 #D1FAE5 {
+    creditos = 6
+}
+object "Investigación de Mercados" as OP02 #D1FAE5 {
+    creditos = 6
+}
+object "Teoría y Práctica de la Comunicación Visual" as OP03 #D1FAE5 {
+    creditos = 6
+}
+object "Contabilidad I" as OP04 #D1FAE5 {
+    creditos = 6
+}
+object "Laboratorio de Nuevas Tendencias en Tecnologías I" as OP05 #D1FAE5 {
+    creditos = 6
+}
+
+O31 *-- OP01
+O31 *-- OP02
+O31 *-- OP03
+O31 *-- OP04
+O31 *-- OP05
+
+object "Ingeniería de Software II" as A25 {
+    creditos = 6
+}
+object "Dirección de Sistemas de Información" as A26 {
+    creditos = 6
+}
+object "Seguridad Informática y Criptografía" as A27 {
+    creditos = 6
+}
+object "Inglés IV" as A28 {
+    creditos = 6
+}
+
+B32 *-- A25
+B32 *-- A26
+B32 *-- A27
+B32 *-- A28
+
+object "Recursos Humanos" as OP06 #D1FAE5 {
+    creditos = 6
+}
+object "Marketing Estratégico y Operativo" as OP07 #D1FAE5 {
+    creditos = 6
+}
+object "Sociedad de la Información y el Conocimiento" as OP08 #D1FAE5 {
+    creditos = 6
+}
+object "Contabilidad II" as OP09 #D1FAE5 {
+    creditos = 6
+}
+object "Laboratorio de Nuevas Tendencias en Tecnologías II" as OP10 #D1FAE5 {
+    creditos = 6
+}
+
+O32 *-- OP06
+O32 *-- OP07
+O32 *-- OP08
+O32 *-- OP09
+O32 *-- OP10
+
+' ==========================
+' CUARTO CURSO
+' ==========================
+
+object "cuarto : Curso" as C4 {
+    numero = 4
+    creditos = 60
+}
+
+object "semestre1 : Semestre" as S41 {
+    numero = 1
+    creditos = 30
+}
+
+object "semestre2 : Semestre" as S42 {
+    numero = 2
+    creditos = 30
+}
+
+object "Obligatorias" as B41 {
+    creditos = 24
+}
+
+object "Optativa III" as O41 #D1FAE5 {
+    creditosRequeridos = 6
+    elegir = 1 de 5
+}
+
+object "Obligatorias" as B42 {
+    creditos = 24
+}
+
+object "Optativa IV" as O42 #D1FAE5 {
+    creditosRequeridos = 6
+    elegir = 1 de 5
+}
+
+G *-- C4
+C4 *-- S41
+C4 *-- S42
+S41 *-- B41
+S41 *-- O41
+S42 *-- B42
+S42 *-- O42
+
+object "Programación Web I" as A29 {
+    creditos = 6
+}
+object "Inteligencia Artificial" as A30 {
+    creditos = 6
+}
+object "Proyectos" as A31 {
+    creditos = 6
+}
+object "Practicum" as P #FEF3C7 {
+    creditos = 6
+    tipo = PRACTICAS
+}
+
+B41 *-- A29
+B41 *-- A30
+B41 *-- A31
+B41 *-- P
+
+object "Automática y Control" as OP11 #D1FAE5 {
+    creditos = 6
+}
+object "Marketing Digital y Medios Interactivos" as OP12 #D1FAE5 {
+    creditos = 6
+}
+object "Animación Digital" as OP13 #D1FAE5 {
+    creditos = 6
+}
+object "Matemáticas Financieras" as OP14 #D1FAE5 {
+    creditos = 6
+}
+object "Taller de gestión de proyectos de software I" as OP15 #D1FAE5 {
+    creditos = 6
+}
+
+O41 *-- OP11
+O41 *-- OP12
+O41 *-- OP13
+O41 *-- OP14
+O41 *-- OP15
+
+object "Programación Web II" as A32 {
+    creditos = 6
+}
+object "Economía de la Empresa y Emprendedores" as A33 {
+    creditos = 6
+}
+object "Trabajo de Fin de Grado" as TFG #EDE9FE {
+    creditos = 12
+    tipo = TFG
+}
+
+B42 *-- A32
+B42 *-- A33
+B42 *-- TFG
+
+object "Administración de la Producción y Logística" as OP16 #D1FAE5 {
+    creditos = 6
+}
+object "Comunicación Corporativa e Institucional" as OP17 #D1FAE5 {
+    creditos = 6
+}
+object "Creación de Productos Multimedia" as OP18 #D1FAE5 {
+    creditos = 6
+}
+object "Análisis de Estados Financieros" as OP19 #D1FAE5 {
+    creditos = 6
+}
+object "Taller de gestión de proyectos de software II" as OP20 #D1FAE5 {
+    creditos = 6
+}
+
+O42 *-- OP16
+O42 *-- OP17
+O42 *-- OP18
+O42 *-- OP19
+O42 *-- OP20
+
+legend
+    Azul: Obligatorias y básicas
+    Verde: Optativas
+    Amarillo: Prácticas
+    Morado: Trabajo de Fin de Grado
+endlegend
+
+@enduml
