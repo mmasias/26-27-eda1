@@ -1,0 +1,24 @@
+@startsalt
+title Alumno (3/3): árbol indentado (ejemplo: Bruno)
+{
+{T
++ Bruno | tiempo completo
+++ Año 26-27 | 60 créditos
++++ Matemática I | 1ª vez
+++++ Ordinaria | suspenso | 4.0
+++++ Extraordinaria | suspenso | 3.0
++++ Física | 1ª vez
+++++ Ordinaria | no presentado | cuenta igual
+++++ Extraordinaria | suspenso | 3.5
++++ (8 más, aprobadas)
+++ Año 27-28 | 72 créditos
++++ Matemática I | 2ª vez
+++++ Ordinaria | aprobado | 6.2
++++ Física | 2ª vez
+++++ Ordinaria | aprobado | 5.8
++++ (las 10 de 2º curso, 1ª vez)
+++ Convalidadas
++++ Programación I | del CFGS de DAM | 7.0
+}
+}
+@endsalt

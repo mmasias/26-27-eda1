@@ -1,0 +1,35 @@
+@startuml
+!pragma layout smetana
+left to right direction
+title Plan de estudios (1/3): la cadena G - C - S - A
+
+class "Grado" as G {
+  nombre : texto
+  creditos : entero = 240
+}
+class "Curso" as C {
+  numero : entero [1..4]
+  creditos : entero = 60
+}
+class "Semestre" as S {
+  numero : entero [1..2]
+  creditos : entero = 30
+}
+class "Asignatura" as A {
+  codigo : texto
+  nombre : texto
+  creditos : entero
+  profesor : texto
+  tipo : FB, OB, OP, PE o TFG
+}
+
+G "1" -- "4" C
+C "1" -- "2" S
+S "1" -- "5..9" A
+
+note bottom of S
+  1º y 2º: 5 asignaturas
+  3º y 4º: 4 obligatorias + 5 optativas (OP), se elige 1
+  4º S2: 3 + 5 OP, porque el TFG vale 12
+end note
+@enduml

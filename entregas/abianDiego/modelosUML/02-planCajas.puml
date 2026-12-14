@@ -1,0 +1,12 @@
+@startuml
+!pragma layout smetana
+title Plan de estudios (2/3): cajas dentro de cajas
+
+rectangle "Grado\n----\nnombre\ncreditos = 240" as G {
+  rectangle "Curso  (x4)\n----\nnumero\ncreditos = 60" as C {
+    rectangle "Semestre  (x2)\n----\nnumero\ncreditos = 30" as S {
+      rectangle "Asignatura  (x5..9)\n----\ncodigo\nnombre\ncreditos\nprofesor\ntipo" as A
+    }
+  }
+}
+@enduml
