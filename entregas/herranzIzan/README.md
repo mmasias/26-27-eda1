@@ -31,6 +31,8 @@ He creado el archivo `arbol-grado.puml`, donde aparecen las asignaturas de los c
 
 Las asignaturas obligatorias aparecen directamente dentro de cada semestre, mientras que las optativas están agrupadas para diferenciarlas.
 
+![Árbol del Grado en Ingeniería Informática](arbol-grado.png)
+
 ## 4. Uso de inteligencia artificial
 
 Para desarrollar el árbol he utilizado ChatGPT, explicándole que quería representar el Grado en Ingeniería Informática siguiendo una estructura jerárquica.
