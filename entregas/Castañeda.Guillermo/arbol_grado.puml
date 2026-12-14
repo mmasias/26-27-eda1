@@ -1,0 +1,27 @@
+@startwbs
+* Grado en Ingeniería Informática\n(Arbol · Nodo · Lista · Grafo)
+** Curso 1
+*** 1º Cuatrimestre (max. 5 asignaturas)
+**** Asignatura 1\n[código, nombre, profesor, créditos, tipo, contenidos]
+**** Asignatura 2\n[código, nombre, profesor, créditos, tipo, contenidos]
+**** ... (hasta 5)
+*** 2º Cuatrimestre (max. 5 asignaturas)
+**** Asignatura 1\n[código, nombre, profesor, créditos, tipo, contenidos]
+**** ... (hasta 5)
+** Curso 2
+*** 1º Cuatrimestre (max. 5 asignaturas)
+**** Asignatura\n[código, nombre, profesor, créditos, tipo, contenidos]
+*** 2º Cuatrimestre (max. 5 asignaturas)
+**** Asignatura\n[código, nombre, profesor, créditos, tipo, contenidos]
+** Curso 3
+*** 1º Cuatrimestre (max. 5 asignaturas)
+**** Asignatura\n[código, nombre, profesor, créditos, tipo, contenidos]
+*** 2º Cuatrimestre (max. 5 asignaturas)
+**** Asignatura\n[código, nombre, profesor, créditos, tipo, contenidos]
+** Curso 4
+*** 1º Cuatrimestre (max. 5 asignaturas)
+**** Asignatura\n[código, nombre, profesor, créditos, tipo, contenidos]
+*** 2º Cuatrimestre (max. 5 asignaturas)
+**** Asignatura\n[código, nombre, profesor, créditos, tipo, contenidos]
+** Grafo de Prerrequisitos (Grafo)\n[vértices: Asignatura · aristas dirigidas: dependencia]
+@endwbs

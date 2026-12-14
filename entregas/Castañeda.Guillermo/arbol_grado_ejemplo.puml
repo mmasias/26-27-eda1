@@ -1,0 +1,55 @@
+@startuml
+top to bottom direction
+skinparam shadowing false
+skinparam rectangle {
+  BackgroundColor White
+  BorderColor Black
+}
+skinparam arrow {
+  Color Black
+}
+
+rectangle "Grado en Ingeniería Informática\n(Código: GINF)" as grado
+
+rectangle "Curso 1" as c1
+rectangle "Curso 2" as c2
+rectangle "Curso 3" as c3
+rectangle "Curso 4" as c4
+
+rectangle "1º Cuatrimestre" as c1_q1
+rectangle "2º Cuatrimestre" as c1_q2
+
+rectangle "1º Cuatrimestre" as c2_q1
+rectangle "2º Cuatrimestre" as c2_q2
+
+rectangle "PRG1 · Programación I\nProf. López · 6 ECTS · Básica\nContenidos: Variables, Recursividad, Listas" as prg1
+
+rectangle "BD1 · Bases de Datos I\nProf. Lorenzo · 6 ECTS · Obligatoria\nContenidos: Modelo Relacional, SQL" as bd1
+
+rectangle "PRG2 · Programación II\nProf. García · 6 ECTS · Obligatoria\nContenidos: Árboles, Grafos, Pilas y Colas" as prg2
+
+rectangle "RED1 · Redes de Ordenadores\nProf. Martín · 6 ECTS · Obligatoria\nContenidos: TCP/IP, Enrutamiento" as red1
+
+rectangle "Grafo de Prerrequisitos\nPRG1 --> PRG2\nBD1 --> BD2" as grafo
+
+grado --> c1
+grado --> c2
+grado --> c3
+grado --> c4
+
+c1 --> c1_q1
+c1 --> c1_q2
+
+c2 --> c2_q1
+c2 --> c2_q2
+
+c1_q1 --> prg1
+c1_q1 --> bd1
+
+c1_q2 --> prg2
+c2_q1 --> red1
+
+prg1 --> prg2 : prerrequisito
+prg1 .[#555555,dashed].> grafo
+prg2 .[#555555,dashed].> grafo
+@enduml

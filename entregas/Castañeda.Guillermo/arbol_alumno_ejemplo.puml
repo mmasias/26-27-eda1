@@ -1,0 +1,54 @@
+@startuml
+top to bottom direction
+skinparam shadowing false
+skinparam rectangle {
+  BackgroundColor White
+  BorderColor Black
+}
+skinparam arrow {
+  Color Black
+}
+
+rectangle "Alumno: Guillermo (ID: ALU-001)\nGrado en Ingeniería Informática" as alumno
+
+rectangle "Curso 1" as ac1
+rectangle "Curso 2" as ac2
+rectangle "Curso 3" as ac3
+rectangle "Curso 4" as ac4
+
+rectangle "1º Cuatrimestre" as ac1_q1
+rectangle "2º Cuatrimestre" as ac1_q2
+
+rectangle "1º Cuatrimestre" as ac2_q1
+rectangle "2º Cuatrimestre" as ac2_q2
+
+rectangle "PRG1 · Programación I\nEstado: APROBADA\nCalificación: 8.5 · Créditos: 6" as r_prg1
+
+rectangle "BD1 · Bases de Datos I\nEstado: APROBADA\nCalificación: 7.8 · Créditos: 6" as r_bd1
+
+rectangle "PRG2 · Programación II\nEstado: MATRICULADA\nCalificación: - · Créditos: 6" as r_prg2
+
+rectangle "RED1 · Redes de Ordenadores\nEstado: NO CURSADA\nCalificación: - · Créditos: 6" as r_red1
+
+rectangle "Validación de Prerrequisitos\nPRG1 (Aprobada) -> Habilita PRG2" as agrafo
+
+alumno --> ac1
+alumno --> ac2
+alumno --> ac3
+alumno --> ac4
+
+ac1 --> ac1_q1
+ac1 --> ac1_q2
+
+ac2 --> ac2_q1
+ac2 --> ac2_q2
+
+ac1_q1 --> r_prg1
+ac1_q1 --> r_bd1
+
+ac1_q2 --> r_prg2
+ac2_q1 --> r_red1
+
+r_prg1 .[#555555,dashed].> agrafo
+r_prg2 .[#555555,dashed].> agrafo
+@enduml
