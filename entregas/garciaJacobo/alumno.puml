@@ -1,0 +1,47 @@
+@startmindmap
+title Árbol del expediente académico de un alumno
+
+* Alumno
+
+** Curso académico 2026-2027
+*** Matrículas
+**** Programación I
+***** Número de matrícula: 1
+***** Estado: Suspensa
+***** Convocatoria: Sin aprobar
+**** Matemática I
+***** Número de matrícula: 1
+***** Estado: Aprobada
+***** Convocatoria: Primera convocatoria
+**** Física
+***** Número de matrícula: 1
+***** Estado: Aprobada
+***** Convocatoria: Primera convocatoria
+
+** Curso académico 2027-2028
+*** Matrículas
+**** Programación I
+***** Número de matrícula: 2
+***** Estado: Aprobada
+***** Convocatoria: Extraordinaria
+**** Matemática II
+***** Número de matrícula: 1
+***** Estado: Aprobada
+***** Convocatoria: Primera convocatoria
+**** Bases de Datos I
+***** Número de matrícula: 1
+***** Estado: Suspensa
+***** Convocatoria: Sin aprobar
+
+** Curso académico 2028-2029
+*** Matrículas
+**** Bases de Datos I
+***** Número de matrícula: 2
+***** Estado: Aprobada
+***** Convocatoria: Primera convocatoria
+**** Ingeniería de Software I
+***** Número de matrícula: 1
+***** Estado: Pendiente
+***** Convocatoria: Sin aprobar
+
+@endmindmap
