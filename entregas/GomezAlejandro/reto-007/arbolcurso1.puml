@@ -1,0 +1,96 @@
+
+@startuml
+title GRADO EN INGENIERIA INFORMATICA - PRIMER CURSO
+
+left to right direction
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+
+class "Grado en Ingenieria Informatica" as Grado {
+    universidad: Universidad Europea del Atlántico
+    duracion: 4 años
+    creditosTotales: 60
+}
+
+class "1º Curso" as Curso
+class "1º Cuatrimestre" as C1
+class "2º Cuatrimestre" as C2
+
+class "Tecnologia y Estructura de Ordenadores" as A1 {
+    codigo: GII-IYA001
+    profesor: Loyda Leticia Alas Castaneda
+    creditos: 6 ECTS
+    tipo: Obligatoria
+}
+class "Programacion I" as A2 {
+    codigo: GII-IYA003
+    profesor: Manuel Masias Vergara
+    creditos: 6 ECTS
+    tipo: Obligatoria
+}
+class "Matematica I" as A3 {
+    codigo: GII-IYA009
+    profesor: Jorge Crespo Alvarez
+    creditos: 6 ECTS
+    tipo: Obligatoria
+}
+class "Fisica" as A4 {
+    codigo: GII-IYA011
+    profesor: Vicente Bayarri Cayon
+    creditos: 6 ECTS
+    tipo: Obligatoria
+}
+class "Introduccion a la Gestion de Proyectos de Software" as A5 {
+    codigo: GII-IYA058
+    profesor: Miguel Angel Cabezon
+    creditos: 6 ECTS
+    tipo: Obligatoria
+}
+class "Tecnologias de la Informacion y la Comunicacion" as A6 {
+    codigo: GII-CSJ145
+    profesor: Lazaro Javier Hernandez
+    creditos: 6 ECTS
+    tipo: Obligatoria
+}
+class "Programacion II" as A7 {
+    codigo: GII-IYA005
+    profesor: Manuel Masias Vergara
+    creditos: 6 ECTS
+    tipo: Obligatoria
+}
+class "Matematicas Discreta" as A8 {
+    codigo: GII-IYA007
+    profesor: Jorge Crespo Alvarez
+    creditos: 6 ECTS
+    tipo: Obligatoria
+}
+class "Logica" as A9 {
+    codigo: GII-IYA008
+    profesor: Jose Brenosa
+    creditos: 6 ECTS
+    tipo: Obligatoria
+}
+class "Matematica II" as A10 {
+    codigo: GII-IYA010
+    profesor: Jorge Crespo Alvarez
+    creditos: 6 ECTS
+    tipo: Obligatoria
+}
+
+Grado *-- Curso
+Curso *-- C1
+Curso *-- C2
+
+C1 *-- A1
+C1 *-- A2
+C1 *-- A3
+C1 *-- A4
+C1 *-- A5
+
+C2 *-- A6
+C2 *-- A7
+C2 *-- A8
+C2 *-- A9
+C2 *-- A10
+
+@enduml
