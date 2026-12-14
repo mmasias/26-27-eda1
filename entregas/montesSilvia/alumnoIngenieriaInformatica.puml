@@ -1,0 +1,142 @@
+@startuml
+
+title Modelo del dominio de un alumno de Ingeniería Informática
+
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+hide methods
+hide circle
+
+class Alumno {
+    nombre
+    dni
+    numeroMatricula
+}
+
+class Grado {
+    nombre
+}
+
+class Curso {
+    numero
+}
+
+class Cuatrimestre {
+    numero
+}
+
+class Asignatura {
+    codigo
+    nombre
+    creditos
+    tipo
+}
+
+class MatriculaAnual {
+    anioAcademico
+    /creditosMatriculados
+}
+
+class ExpedienteAcademico {
+}
+
+class RegistroAsignatura {
+    /numeroSuspensos
+}
+
+class Intento {
+    numero
+    nota
+    estado
+}
+
+class GrupoOptativas {
+}
+
+enum Estado {
+    APROBADO
+    SUSPENSO
+}
+
+enum TipoAsignatura {
+    OBLIGATORIA
+    OPTATIVA
+}
+
+Alumno "0..*" -- "1" Grado : cursa
+
+Grado "1" *-- "4" Curso : contiene
+
+Curso "1" *-- "2" Cuatrimestre : se divide en
+
+Cuatrimestre "1" -- "0..*" Asignatura : oferta
+
+Alumno "1" *-- "0..*" MatriculaAnual : realiza
+
+MatriculaAnual "0..*" -- "1..*" Asignatura : incluye
+
+Alumno "1" *-- "1" ExpedienteAcademico : posee
+
+ExpedienteAcademico "1" *-- "0..40" RegistroAsignatura : contiene
+
+RegistroAsignatura "0..*" -- "1" Asignatura : corresponde a
+
+RegistroAsignatura "1" *-- "1..*" Intento : registra
+
+Intento ..> Estado
+
+Asignatura ..> TipoAsignatura
+
+Curso "1" *-- "0..1" GrupoOptativas : ofrece
+
+GrupoOptativas "0..1" -- "5" Asignatura : ofrece
+
+Alumno "0..*" -- "0..2" Asignatura : elige optativas
+
+note right of MatriculaAnual
+    Máximo 90 créditos por año académico.
+
+    Los créditos matriculados son la suma
+    de los créditos de las asignaturas
+    incluidas en la matrícula.
+
+    Una matrícula por alumno y año.
+end note
+
+note right of RegistroAsignatura
+    Máximo 3 suspensos por asignatura.
+
+    Caso particular:
+    Asignatura: Física
+    Intento 1: SUSPENSO
+    Intento 2: SUSPENSO
+
+    Suspensos acumulados: 2
+    Suspensos restantes permitidos: 1
+end note
+
+note right of GrupoOptativas
+    Primer curso: sin grupo de optativas.
+    Segundo curso: sin grupo de optativas.
+    Tercer curso: elegir 1 de 5.
+    Cuarto curso: elegir 1 de 5.
+
+    Todas las asignaturas del grupo
+    son de tipo OPTATIVA.
+end note
+
+note left of Cuatrimestre
+    El alumno debe cursar
+    5 asignaturas por cuatrimestre
+    según el plan de estudios.
+
+    Las optativas elegidas están
+    incluidas en esas 5 asignaturas.
+end note
+
+note bottom of ExpedienteAcademico
+    Un único registro por asignatura
+    dentro del expediente del alumno.
+end note
+
+@enduml

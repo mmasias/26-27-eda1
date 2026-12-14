@@ -1,0 +1,146 @@
+@startuml
+title Modelo del dominio del Grado de Ingeniería Informática 
+
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+skinparam shadowing false
+
+hide methods
+hide circle
+
+class Universidad {
+    nombre
+}
+
+class Grado {
+    nombre
+}
+
+class PlanEstudios {
+    /creditosTotales
+}
+
+class Curso {
+    numero
+    /creditosTotales
+}
+
+class Cuatrimestre {
+    numero
+    /creditosTotales
+}
+
+abstract class Asignatura {
+    nombre
+    creditos
+}
+
+class AsignaturaNoOptativa {
+}
+
+class AsignaturaOptativa {
+}
+
+class GrupoOptativas {
+    numero
+}
+
+class TrabajoFinGrado {
+}
+
+class Practicum {
+}
+
+Universidad "1" -- "0..*" Grado : imparte
+
+Grado "1" *-- "1" PlanEstudios : posee
+
+PlanEstudios "1" *-- "4" Curso : contiene
+
+Curso "1" *-- "2" Cuatrimestre : se divide en
+
+Cuatrimestre "1" *-- "3..5" AsignaturaNoOptativa : contiene
+
+Cuatrimestre "1" *-- "0..1" GrupoOptativas : ofrece
+
+GrupoOptativas "1" *-- "5" AsignaturaOptativa : agrupa
+
+AsignaturaNoOptativa --|> Asignatura
+AsignaturaOptativa --|> Asignatura
+
+TrabajoFinGrado --|> AsignaturaNoOptativa
+Practicum --|> AsignaturaNoOptativa
+
+note right of Universidad
+    Universidad Europea del Atlantico
+    UNEATLANTICO
+end note
+
+note left of Grado
+    Ingenieria Informatica
+    Modalidad presencial
+end note
+
+note right of PlanEstudios
+    240 creditos ECTS
+    4 cursos
+    8 cuatrimestres
+    39 asignaturas a superar
+end note
+
+note left of Curso
+    Cursos: 1, 2, 3 y 4.
+    Cada curso tiene 60 ECTS.
+end note
+
+note left of Cuatrimestre
+    Cada cuatrimestre tiene 30 ECTS.
+
+    Primero y segundo curso:
+    5 asignaturas no optativas.
+
+    Tercer curso:
+    4 asignaturas no optativas
+    y 1 optativa por cuatrimestre.
+
+    Cuarto curso, primer cuatrimestre:
+    4 asignaturas no optativas
+    y 1 optativa.
+
+    Cuarto curso, segundo cuatrimestre:
+    3 asignaturas no optativas
+    y 1 optativa.
+end note
+
+note right of GrupoOptativas
+    Existen cuatro grupos:
+
+    Optativa I: 3o, cuatrimestre 1.
+    Optativa II: 3o, cuatrimestre 2.
+    Optativa III: 4o, cuatrimestre 1.
+    Optativa IV: 4o, cuatrimestre 2.
+
+    Cada grupo ofrece 5 asignaturas.
+    Se debe superar una por grupo.
+
+    Cada optativa tiene 6 ECTS.
+end note
+
+note right of Asignatura
+    Todas las asignaturas tienen
+    6 creditos, excepto el TFG,
+    que tiene 12 creditos.
+end note
+
+note bottom of TrabajoFinGrado
+    Cuarto curso.
+    Segundo cuatrimestre.
+    12 creditos ECTS.
+end note
+
+note bottom of Practicum
+    Cuarto curso.
+    Primer cuatrimestre.
+    6 creditos ECTS.
+end note
+@enduml
