@@ -1,0 +1,48 @@
+@startuml GrafoGrado
+skinparam classAttributeIconSize 0
+
+class Grado {
+  - nombre: String
+  - creditosTotales: int
+}
+
+class Curso {
+  - numeroCurso: int
+}
+
+class Semestre {
+  - numeroSemestre: int
+}
+
+class Asignatura {
+  - codigo: String
+  - nombre: String
+  - creditos: int
+  - alumnosMatriculados: int
+}
+
+class Profesor {
+  - dni: String
+  - nombre: String
+}
+
+class Alumno {
+  - dni: String
+  - nombre: String
+}
+
+class Matricula {
+  - cursoAcademico: String
+  - aprueba: boolean
+  + estaAprobada(): boolean
+}
+
+Grado "1" *-- "4" Curso
+Curso "1" *-- "2" Semestre
+Semestre "1" *-- "1..*" Asignatura
+
+Profesor "1" --> "1..*" Asignatura : imparte
+Alumno "1" --> "0..*" Matricula : realiza
+Matricula "0..*" --> "1" Asignatura : corresponde a
+
+@enduml

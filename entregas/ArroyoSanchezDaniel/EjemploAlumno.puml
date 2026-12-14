@@ -1,0 +1,23 @@
+@startmindmap EjemploAlumno
+* Alumno: Lucia Gomez (DNI 72145896K) - cursoActual: 1
+** Año Academico 2026
+*** 1er Semestre (5 asignaturas: 4 aprobadas, 1 suspensa)
+**** INF101 - Fundamentos de Programacion (aprueba: true, esRepeticion: false, esAsignaturaNueva: true)
+**** INF102 - Matematicas I (aprueba: true, esRepeticion: false, esAsignaturaNueva: true)
+**** INF103 - Arquitectura de Computadores (aprueba: true, esRepeticion: false, esAsignaturaNueva: true)
+**** INF104 - Logica y Matematica Discreta (aprueba: true, esRepeticion: false, esAsignaturaNueva: true)
+**** INF105 - Intro. a los Sistemas Operativos (aprueba: false, esRepeticion: false, esAsignaturaNueva: true)
+*** 2do Semestre (5 asignaturas: 4 aprobadas, 1 suspensa)
+**** INF106 - Programacion Orientada a Objetos (aprueba: true, esRepeticion: false, esAsignaturaNueva: true)
+**** INF107 - Matematicas II (aprueba: true, esRepeticion: false, esAsignaturaNueva: true)
+**** INF108 - Estructura de Datos y Algoritmos (aprueba: true, esRepeticion: false, esAsignaturaNueva: true)
+**** INF109 - Redes de Computadores I (aprueba: false, esRepeticion: false, esAsignaturaNueva: true)
+**** INF110 - Organizacion de Computadores (aprueba: true, esRepeticion: false, esAsignaturaNueva: true)
+** Año Academico 2027 (Repite suspensas + nuevas)
+*** 1er Semestre
+**** INF105 - Intro. a los Sistemas Operativos (esRepeticion: true, esAsignaturaNueva: false, aprueba: true)
+**** INF201 - Diseno de Algoritmos (esRepeticion: false, esAsignaturaNueva: true, aprueba: true)
+*** 2do Semestre
+**** INF109 - Redes de Computadores I (esRepeticion: true, esAsignaturaNueva: false, aprueba: true)
+**** INF202 - Bases de Datos I (esRepeticion: false, esAsignaturaNueva: true, aprueba: true)
+@endmindmap
