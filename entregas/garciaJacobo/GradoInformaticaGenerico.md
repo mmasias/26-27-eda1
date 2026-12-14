@@ -74,7 +74,7 @@ Para mantener una organización correcta del árbol, establezco las siguientes c
 
 ## 7. Diagrama del árbol completo
 
-El siguiente diagrama representa un ejemplo del grado de Ingeniería Informática. En él se muestra la organización de los cursos, cuatrimestres, asignaturas y grupos de optativas.
+El siguiente diagrama representa un ejemplo del grado de Ingeniería Informática. Cada cuatrimestre contiene una asignatura de ejemplo y, en tercero y cuarto, también se incluyen los grupos de optativas.
 
 ```mermaid
 flowchart TB
@@ -97,17 +97,36 @@ flowchart TB
     C4 --> C41["1.º Cuatrimestre"]
     C4 --> C42["2.º Cuatrimestre"]
 
-    C11 --> A1["Asignatura 1"]
-    C11 --> A2["Asignatura 2"]
+    C11 --> A1["Asignatura"]
+    C12 --> A2["Asignatura"]
 
-    C12 --> A3["Asignatura 3"]
-    C12 --> A4["Asignatura 4"]
+    C21 --> A3["Asignatura"]
+    C22 --> A4["Asignatura"]
 
-    C21 --> A5["Asignatura 5"]
-    C21 --> A6["Asignatura 6"]
+    C31 --> A5["Asignatura"]
+    C31 --> O1["Optativas"]
+    O1 --> OA1["Optativa 1"]
+    O1 --> OA2["Optativa 2"]
 
-    C22 --> A7["Asignatura 7"]
-    C22 --> A8["Asignatura 8"]
+    C32 --> A6["Asignatura"]
+    C32 --> O2["Optativas"]
+    O2 --> OA3["Optativa 3"]
+    O2 --> OA4["Optativa 4"]
 
-    C31 --> A9["Asignatura 9"]
+    C41 --> A7["Asignatura"]
+    C41 --> O3["Optativas"]
+    O3 --> OA5["Optativa 5"]
+    O3 --> OA6["Optativa 6"]
+
+    C42 --> A8["Asignatura"]
+    C42 --> O4["Optativas"]
+    O4 --> OA7["Optativa 7"]
+    O4 --> OA8["Optativa 8"]
+```
+
+En este ejemplo:
+- Primero y segundo tienen una asignatura por cuatrimestre.
+- Tercero y cuarto tienen una asignatura y un nodo de optativas por cuatrimestre.
+- Cada nodo de optativas agrupa varias asignaturas optativas.
+- Todos los elementos utilizan la misma estructura de nodo.
    
