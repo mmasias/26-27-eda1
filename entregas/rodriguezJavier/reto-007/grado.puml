@@ -1,0 +1,204 @@
+@startuml
+left to right direction
+
+object "Grado en Ingeniería Informática" as grado
+
+' ==================== CURSOS ====================
+
+object "Curso Primero" as c1
+object "Curso Segundo" as c2
+object "Curso Tercero" as c3
+object "Curso Cuarto" as c4
+
+grado --> c1
+grado --> c2
+grado --> c3
+grado --> c4
+
+' ==================== CURSO PRIMERO ====================
+
+object "Cuatrimestre 1" as c1s1
+object "Cuatrimestre 2" as c1s2
+
+c1 --> c1s1
+c1 --> c1s2
+
+object "Matemática I" as c1s1_a1
+object "Física" as c1s1_a2
+object "Introducción a la Gestión de Proyectos de Software" as c1s1_a3
+object "Tecnología y Estructura de Ordenadores" as c1s1_a4
+
+c1s1 --> c1s1_a1
+c1s1 --> c1s1_a2
+c1s1 --> c1s1_a3
+c1s1 --> c1s1_a4
+
+object "Matemática II" as c1s2_a1
+object "Matemática Numérica" as c1s2_a2
+object "Tecnologías de la Información y Comunicación" as c1s2_a3
+object "Programación II" as c1s2_a4
+object "Matemática Discreta" as c1s2_a5
+object "Lógica" as c1s2_a6
+
+c1s2 --> c1s2_a1
+c1s2 --> c1s2_a2
+c1s2 --> c1s2_a3
+c1s2 --> c1s2_a4
+c1s2 --> c1s2_a5
+c1s2 --> c1s2_a6
+
+' ==================== CURSO SEGUNDO ====================
+
+object "Cuatrimestre 1" as c2s1
+object "Cuatrimestre 2" as c2s2
+
+c2 --> c2s1
+c2 --> c2s2
+
+object "Redes de Ordenadores" as c2s1_a1
+object "Estadística" as c2s1_a2
+object "Bases de Datos I" as c2s1_a3
+object "Estructuras de Datos y Algoritmos I" as c2s1_a4
+
+c2s1 --> c2s1_a1
+c2s1 --> c2s1_a2
+c2s1 --> c2s1_a3
+c2s1 --> c2s1_a4
+
+object "Lenguajes de Programación" as c2s2_a1
+object "Sistemas Operativos" as c2s2_a2
+object "Bases de Datos II" as c2s2_a3
+object "Estructuras de Datos y Algoritmos II" as c2s2_a4
+object "Inglés II" as c2s2_a5
+
+c2s2 --> c2s2_a1
+c2s2 --> c2s2_a2
+c2s2 --> c2s2_a3
+c2s2 --> c2s2_a4
+c2s2 --> c2s2_a5
+
+' ==================== CURSO TERCERO ====================
+
+object "Cuatrimestre 1" as c3s1
+object "Cuatrimestre 2" as c3s2
+
+c3 --> c3s1
+c3 --> c3s2
+
+object "Ingeniería de Software I" as c3s1_a1
+object "Sistemas Distribuidos y Programación en Paralelo" as c3s1_a2
+object "Ética y Legislación Informática" as c3s1_a3
+object "Inglés III" as c3s1_a4
+object "Optativa I" as opt1
+
+c3s1 --> c3s1_a1
+c3s1 --> c3s1_a2
+c3s1 --> c3s1_a3
+c3s1 --> c3s1_a4
+c3s1 --> opt1
+
+object "Organización de Empresas" as opt1_a1
+object "Investigación de Mercados" as opt1_a2
+object "Teoría y Práctica de la Comunicación Visual" as opt1_a3
+object "Contabilidad I" as opt1_a4
+object "Laboratorio de Nuevas Tendencias en Tecnologías I" as opt1_a5
+
+opt1 --> opt1_a1
+opt1 --> opt1_a2
+opt1 --> opt1_a3
+opt1 --> opt1_a4
+opt1 --> opt1_a5
+
+object "Ingeniería de Software II" as c3s2_a1
+object "Dirección de Sistemas de Información" as c3s2_a2
+object "Seguridad Informática y Criptografía" as c3s2_a3
+object "Inglés IV" as c3s2_a4
+object "Optativa II" as opt2
+
+c3s2 --> c3s2_a1
+c3s2 --> c3s2_a2
+c3s2 --> c3s2_a3
+c3s2 --> c3s2_a4
+c3s2 --> opt2
+
+object "Recursos Humanos" as opt2_a1
+object "Marketing Estratégico y Operativo" as opt2_a2
+object "Sociedad de la Información y el Conocimiento" as opt2_a3
+object "Contabilidad II" as opt2_a4
+object "Laboratorio de Nuevas Tendencias en Tecnologías II" as opt2_a5
+
+opt2 --> opt2_a1
+opt2 --> opt2_a2
+opt2 --> opt2_a3
+opt2 --> opt2_a4
+opt2 --> opt2_a5
+
+' ==================== CURSO CUARTO ====================
+
+object "Cuatrimestre 1" as c4s1
+object "Cuatrimestre 2" as c4s2
+
+c4 --> c4s1
+c4 --> c4s2
+
+object "Practicum" as c4s1_a1
+object "Programación Web I" as c4s1_a2
+object "Inteligencia Artificial" as c4s1_a3
+object "Proyectos" as c4s1_a4
+object "Optativa III" as opt3
+
+c4s1 --> c4s1_a1
+c4s1 --> c4s1_a2
+c4s1 --> c4s1_a3
+c4s1 --> c4s1_a4
+c4s1 --> opt3
+
+object "Automática y Control" as opt3_a1
+object "Marketing Digital y Medios Interactivos" as opt3_a2
+object "Animación Digital" as opt3_a3
+object "Matemáticas Financieras" as opt3_a4
+object "Taller de gestión de proyectos de software I" as opt3_a5
+
+opt3 --> opt3_a1
+opt3 --> opt3_a2
+opt3 --> opt3_a3
+opt3 --> opt3_a4
+opt3 --> opt3_a5
+
+object "Trabajo de Fin de Grado" as c4s2_a1
+object "Programación Web II" as c4s2_a2
+object "Economía de la Empresa y Emprendedores" as c4s2_a3
+object "Optativa IV" as opt4
+
+c4s2 --> c4s2_a1
+c4s2 --> c4s2_a2
+c4s2 --> c4s2_a3
+c4s2 --> opt4
+
+object "Administración de la Producción y Logística" as opt4_a1
+object "Comunicación Corporativa e Institucional" as opt4_a2
+object "Creación de Productos Multimedia" as opt4_a3
+object "Análisis de Estados Financieros" as opt4_a4
+object "Taller de gestión de proyectos de software II" as opt4_a5
+
+opt4 --> opt4_a1
+opt4 --> opt4_a2
+opt4 --> opt4_a3
+opt4 --> opt4_a4
+opt4 --> opt4_a5
+
+' ==================== REGLA DE MATRICULACIÓN ====================
+
+note bottom of grado
+  FUNCIONAMIENTO DE LA UNIVERSIDAD
+
+  Cada alumno puede cursar como máximo
+  15 asignaturas por curso académico.
+
+  El límite se calcula sumando los dos cuatrimestres.
+
+  Cuatrimestre 1 + Cuatrimestre 2 <= 15
+
+end note
+
+@enduml
