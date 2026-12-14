@@ -1,0 +1,90 @@
+flowchart TD
+    G["GRADO EN INGENIERÍA INFORMÁTICA"]
+
+    G --> C1["1.º Curso"]
+    G --> C2["2.º Curso"]
+    G --> C3["3.º Curso"]
+    G --> C4["4.º Curso"]
+
+    C1 --> S11["Semestre 1"]
+    C1 --> S12["Semestre 2"]
+
+    S11 --> A11["Tecnología y Estructura de Ordenadores"]
+    S11 --> A12["Programación I"]
+    S11 --> A13["Introducción a la Gestión de Proyectos de Software"]
+    S11 --> A14["Matemática I"]
+    S11 --> A15["Física"]
+
+    S12 --> A16["Matemática II"]
+    S12 --> A17["Programación II"]
+    S12 --> A18["Tecnologías de la Información y Comunicación"]
+    S12 --> A19["Matemática Discreta"]
+    S12 --> A110["Lógica"]
+
+    C2 --> S21["Semestre 1"]
+    C2 --> S22["Semestre 2"]
+
+    S21 --> A21["Redes de Ordenadores"]
+    S21 --> A22["Estadística"]
+    S21 --> A23["Bases de Datos I"]
+    S21 --> A24["Estructuras de Datos y Algoritmos I"]
+    S21 --> A25["Matemática Numérica"]
+
+    S22 --> A26["Lenguajes de Programación"]
+    S22 --> A27["Sistemas Operativos"]
+    S22 --> A28["Bases de Datos II"]
+    S22 --> A29["Estructuras de Datos y Algoritmos II"]
+    S22 --> A210["Inglés II"]
+
+    C3 --> S31["Semestre 1"]
+    C3 --> S32["Semestre 2"]
+
+    S31 --> A31["Ingeniería de Software I"]
+    S31 --> A32["Sistemas Distribuidos y Programación en Paralelo"]
+    S31 --> A33["Ética y Legislación Informática"]
+    S31 --> A34["Inglés III"]
+    S31 --> O1["Optativa I"]
+
+    O1 --> E11["Organización de Empresas"]
+    O1 --> E12["Investigación de Mercados"]
+    O1 --> E13["Teoría y Práctica de la Comunicación Visual"]
+    O1 --> E14["Contabilidad I"]
+    O1 --> E15["Laboratorio de Nuevas Tendencias en Tecnologías I"]
+
+    S32 --> A35["Ingeniería de Software II"]
+    S32 --> A36["Dirección de Sistemas de Información"]
+    S32 --> A37["Seguridad Informática y Criptografía"]
+    S32 --> A38["Inglés IV"]
+    S32 --> O2["Optativa II"]
+
+    O2 --> E21["Recursos Humanos"]
+    O2 --> E22["Marketing Estratégico y Operativo"]
+    O2 --> E23["Sociedad de la Información y el Conocimiento"]
+    O2 --> E24["Contabilidad II"]
+    O2 --> E25["Laboratorio de Nuevas Tendencias en Tecnologías II"]
+
+    C4 --> S41["Semestre 1"]
+    C4 --> S42["Semestre 2"]
+
+    S41 --> A41["Practicum"]
+    S41 --> A42["Programación Web I"]
+    S41 --> A43["Inteligencia Artificial"]
+    S41 --> A44["Proyectos"]
+    S41 --> O3["Optativa III"]
+
+    O3 --> E31["Automática y Control"]
+    O3 --> E32["Marketing Digital y Medios Interactivos"]
+    O3 --> E33["Animación Digital"]
+    O3 --> E34["Matemáticas Financieras"]
+    O3 --> E35["Taller de gestión de proyectos de software I"]
+
+    S42 --> A45["Trabajo de Fin de Grado"]
+    S42 --> A46["Programación Web II"]
+    S42 --> A47["Economía de la Empresa y Emprendedores"]
+    S42 --> O4["Optativa IV"]
+
+    O4 --> E41["Administración de la Producción y Logística"]
+    O4 --> E42["Comunicación Corporativa e Institucional"]
+    O4 --> E43["Creación de Productos Multimedia"]
+    O4 --> E44["Análisis de Estados Financieros"]
+    O4 --> E45["Taller de gestión de proyectos de software II"]
