@@ -28,7 +28,7 @@ El objetivo de este árbol es representar toda la estructura oficial del Grado e
 La organización de la carrera será la siguiente:
 
 
-
+```
 Grado en Ingeniería Informática
 │
 ├── Curso 1
@@ -106,7 +106,8 @@ Grado en Ingeniería Informática
         ├── Análisis de Estados Financieros (Optativa)
         └── Taller de Gestión de Proyectos de Software II (Optativa)
 
-me puedes poner este arbol para que se vea tipo foto como un arbol dibujado
+```
+
 
 
 
@@ -193,7 +194,7 @@ NodoArbol --> NodoArbol : siguienteHermano
 NodoArbol --> ElementoAcademico : dato
 
 @enduml
-```
+```plantuml
 
 ## 2.4. Explicación del diagrama
 
