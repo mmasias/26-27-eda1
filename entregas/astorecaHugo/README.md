@@ -29,77 +29,84 @@ La organización de la carrera será la siguiente:
 
 
 
-@startmindmap
+Grado en Ingeniería Informática
+│
+├── Curso 1
+│   ├── Semestre 1
+│   │   ├── Tecnología y Estructura de Ordenadores (Obligatoria)
+│   │   ├── Programación I (Obligatoria)
+│   │   ├── Introducción a la Gestión de Proyectos de Software (Obligatoria)
+│   │   ├── Matemática I (Obligatoria)
+│   │   └── Física (Obligatoria)
+│   │
+│   └── Semestre 2
+│       ├── Matemática II (Obligatoria)
+│       ├── Programación II (Obligatoria)
+│       ├── Tecnologías de la Información y Comunicación (Obligatoria)
+│       ├── Matemática Discreta (Obligatoria)
+│       └── Lógica (Obligatoria)
+│
+├── Curso 2
+│   ├── Semestre 1
+│   │   ├── Redes de Ordenadores (Obligatoria)
+│   │   ├── Estadística (Obligatoria)
+│   │   ├── Bases de Datos I (Obligatoria)
+│   │   ├── Estructuras de Datos y Algoritmos I (Obligatoria)
+│   │   └── Matemática Numérica (Obligatoria)
+│   │
+│   └── Semestre 2
+│       ├── Lenguajes de Programación (Obligatoria)
+│       ├── Sistemas Operativos (Obligatoria)
+│       ├── Bases de Datos II (Obligatoria)
+│       ├── Estructuras de Datos y Algoritmos II (Obligatoria)
+│       └── Inglés II (Obligatoria)
+│
+├── Curso 3
+│   ├── Semestre 1
+│   │   ├── Ingeniería de Software I (Obligatoria)
+│   │   ├── Sistemas Distribuidos y Programación en Paralelo (Obligatoria)
+│   │   ├── Ética y Legislación Informática (Obligatoria)
+│   │   ├── Inglés III (Obligatoria)
+│   │   ├── Organización de Empresas (Optativa)
+│   │   ├── Investigación de Mercados (Optativa)
+│   │   ├── Teoría y Práctica de la Comunicación Visual (Optativa)
+│   │   ├── Contabilidad I (Optativa)
+│   │   └── Laboratorio de Nuevas Tendencias en Tecnologías I (Optativa)
+│   │
+│   └── Semestre 2
+│       ├── Ingeniería de Software II (Obligatoria)
+│       ├── Dirección de Sistemas de Información (Obligatoria)
+│       ├── Seguridad Informática y Criptografía (Obligatoria)
+│       ├── Inglés IV (Obligatoria)
+│       ├── Recursos Humanos (Optativa)
+│       ├── Marketing Estratégico y Operativo (Optativa)
+│       ├── Sociedad de la Información y el Conocimiento (Optativa)
+│       ├── Contabilidad II (Optativa)
+│       └── Laboratorio de Nuevas Tendencias en Tecnologías II (Optativa)
+│
+└── Curso 4
+    ├── Semestre 1
+    │   ├── Practicum (Obligatoria)
+    │   ├── Programación Web I (Obligatoria)
+    │   ├── Inteligencia Artificial (Obligatoria)
+    │   ├── Proyectos (Obligatoria)
+    │   ├── Automática y Control (Optativa)
+    │   ├── Marketing Digital y Medios Interactivos (Optativa)
+    │   ├── Animación Digital (Optativa)
+    │   ├── Matemáticas Financieras (Optativa)
+    │   └── Taller de Gestión de Proyectos de Software I (Optativa)
+    │
+    └── Semestre 2
+        ├── Trabajo de Fin de Grado (Obligatoria)
+        ├── Programación Web II (Obligatoria)
+        ├── Economía de la Empresa y Emprendedores (Obligatoria)
+        ├── Administración de la Producción y Logística (Optativa)
+        ├── Comunicación Corporativa e Institucional (Optativa)
+        ├── Creación de Productos Multimedia (Optativa)
+        ├── Análisis de Estados Financieros (Optativa)
+        └── Taller de Gestión de Proyectos de Software II (Optativa)
 
-* Grado en Ingeniería Informática
-** Curso 1
-*** Semestre 1
-**** Tecnología y Estructura de Ordenadores\n(Obligatoria)
-**** Programación I\n(Obligatoria)
-**** Introducción a la Gestión de Proyectos de Software\n(Obligatoria)
-**** Matemática I\n(Obligatoria)
-**** Física\n(Obligatoria)
-*** Semestre 2
-**** Matemática II\n(Obligatoria)
-**** Programación II\n(Obligatoria)
-**** Tecnologías de la Información y Comunicación\n(Obligatoria)
-**** Matemática Discreta\n(Obligatoria)
-**** Lógica\n(Obligatoria)
-** Curso 2
-*** Semestre 1
-**** Redes de Ordenadores\n(Obligatoria)
-**** Estadística\n(Obligatoria)
-**** Bases de Datos I\n(Obligatoria)
-**** Estructuras de Datos y Algoritmos I\n(Obligatoria)
-**** Matemática Numérica\n(Obligatoria)
-*** Semestre 2
-**** Lenguajes de Programación\n(Obligatoria)
-**** Sistemas Operativos\n(Obligatoria)
-**** Bases de Datos II\n(Obligatoria)
-**** Estructuras de Datos y Algoritmos II\n(Obligatoria)
-**** Inglés II\n(Obligatoria)
-** Curso 3
-*** Semestre 1
-**** Ingeniería de Software I\n(Obligatoria)
-**** Sistemas Distribuidos y Programación en Paralelo\n(Obligatoria)
-**** Ética y Legislación Informática\n(Obligatoria)
-**** Inglés III\n(Obligatoria)
-**** Organización de Empresas\n(Optativa)
-**** Investigación de Mercados\n(Optativa)
-**** Teoría y Práctica de la Comunicación Visual\n(Optativa)
-**** Contabilidad I\n(Optativa)
-**** Laboratorio de Nuevas Tendencias en Tecnologías I\n(Optativa)
-*** Semestre 2
-**** Ingeniería de Software II\n(Obligatoria)
-**** Dirección de Sistemas de Información\n(Obligatoria)
-**** Seguridad Informática y Criptografía\n(Obligatoria)
-**** Inglés IV\n(Obligatoria)
-**** Recursos Humanos\n(Optativa)
-**** Marketing Estratégico y Operativo\n(Optativa)
-**** Sociedad de la Información y el Conocimiento\n(Optativa)
-**** Contabilidad II\n(Optativa)
-**** Laboratorio de Nuevas Tendencias en Tecnologías II\n(Optativa)
-** Curso 4
-*** Semestre 1
-**** Practicum\n(Obligatoria)
-**** Programación Web I\n(Obligatoria)
-**** Inteligencia Artificial\n(Obligatoria)
-**** Proyectos\n(Obligatoria)
-**** Automática y Control\n(Optativa)
-**** Marketing Digital y Medios Interactivos\n(Optativa)
-**** Animación Digital\n(Optativa)
-**** Matemáticas Financieras\n(Optativa)
-**** Taller de Gestión de Proyectos de Software I\n(Optativa)
-*** Semestre 2
-**** Trabajo de Fin de Grado\n(Obligatoria)
-**** Programación Web II\n(Obligatoria)
-**** Economía de la Empresa y Emprendedores\n(Obligatoria)
-**** Administración de la Producción y Logística\n(Optativa)
-**** Comunicación Corporativa e Institucional\n(Optativa)
-**** Creación de Productos Multimedia\n(Optativa)
-**** Análisis de Estados Financieros\n(Optativa)
-**** Taller de Gestión de Proyectos de Software II\n(Optativa)
-@endmindmap
+me puedes poner este arbol para que se vea tipo foto como un arbol dibujado
 
 
 
