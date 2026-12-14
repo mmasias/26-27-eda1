@@ -1,0 +1,75 @@
+@startuml
+hide circle
+hide empty members
+
+class PlanDeEstudios {
+  - nombre: String
+  - raiz: NodoPlan
+  + buscar(nombre: String): NodoPlan
+  + vista(programa: Programa): Lista
+  + creditosDe(nombre: String, programa: Programa): int
+  + imprimir(programa: Programa)
+}
+
+class NodoPlan {
+  - nombre: String
+  - tipo: TipoNodo
+  - hijos: Lista
+  + agregarHijo(hijo: NodoPlan)
+  + calcularCreditos(programa: Programa): int
+  + contieneTipo(tipo: TipoAsignatura): boolean
+  + esHoja(): boolean
+}
+
+class Asignatura {
+  - codigo: String
+  - creditos: int
+  - tipoAsignatura: TipoAsignatura
+  - experto: Experto
+  - grado: GradoAsignatura
+  - guiaDocente: String
+  + esVisibleEn(programa: Programa): boolean
+}
+
+enum TipoNodo {
+  GRADO
+  CURSO
+  SEMESTRE
+  HUECO_OPTATIVA
+  ASIGNATURA
+}
+
+enum TipoAsignatura {
+  OBLIGATORIA
+  OPTATIVA
+  TFG
+}
+
+enum Experto {
+  NINGUNO
+  CIBERSEGURIDAD
+  BIG_DATA_IA
+}
+
+enum GradoAsignatura {
+  II
+  IOI
+  AMBOS
+}
+
+enum Programa {
+  II
+  II_CIBERSEGURIDAD
+  II_BIG_DATA_IA
+  II_IOI
+}
+
+PlanDeEstudios o-r-> "1" NodoPlan : raiz
+NodoPlan o--> "0..*" NodoPlan : hijos
+NodoPlan --> TipoNodo
+NodoPlan --> "0..1" Asignatura : datos (solo hojas)
+Asignatura --> TipoAsignatura
+Asignatura --> Experto
+Asignatura --> GradoAsignatura
+PlanDeEstudios ..> Programa
+@enduml

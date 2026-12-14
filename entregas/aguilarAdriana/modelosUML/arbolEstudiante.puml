@@ -1,0 +1,77 @@
+@startuml
+hide circle
+hide empty members
+skinparam objectBorderColor #555555
+skinparam ArrowColor #555555
+
+object "estudiante : Estudiante" as est #E3F2FD {
+  programa = II_BIG_DATA_IA
+  becario = true
+}
+object ": Expediente" as exp #E3F2FD
+
+object "2025-26 : CursoAcademico" as ca1 #FFF3E0
+object "2026-27 : CursoAcademico" as ca2 #FFF3E0
+
+object ": Matricula" as m1 #F1F8E9
+object ": Matricula" as m2 #F1F8E9
+object ": Movilidad" as mov #F1F8E9 {
+  universidadDestino = "..."
+}
+
+object "Física : AsignaturaMatriculada" as f1
+object "Física : AsignaturaMatriculada" as f2
+object "EDA I : AsignaturaMatriculada" as eda
+
+object ": VezMatricula" as v1 #FFFDE7 {
+  numero = 1
+}
+object ": VezMatricula" as v2 #FFFDE7 {
+  numero = 2
+}
+
+object "ordinaria : Convocatoria" as ord #FCE4EC
+object "extraordinaria : Convocatoria" as ext #FCE4EC
+
+object "actividades : ActividadEvaluacion" as act {
+  peso
+  nota
+}
+object "parciales : ActividadEvaluacion" as par {
+  peso
+  nota
+}
+object "examenFinal : ActividadEvaluacion" as exf {
+  peso
+  nota
+}
+object "examenFinal : ActividadEvaluacion" as exf2 {
+  peso
+  nota
+}
+
+object "Física : NodoPlan" as nodoFis #EEEEEE {
+  creditos = 6
+}
+
+est -d-> exp
+exp -d-> ca1
+exp -d-> ca2
+ca1 -d-> m1
+ca2 -d-> m2
+ca2 -d-> mov
+m1 -d-> f1
+m2 -d-> f2
+m2 -d-> eda
+f1 -d-> v1
+f2 -d-> v2
+v1 -d-> ord
+v1 -d-> ext
+ord -d-> act
+ord -d-> par
+ord -d-> exf
+ext -d-> exf2
+
+f1 .r.> nodoFis : referencia
+f2 .l.> nodoFis : referencia
+@enduml

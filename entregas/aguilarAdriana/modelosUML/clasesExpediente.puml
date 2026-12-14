@@ -1,0 +1,88 @@
+@startuml
+hide circle
+hide empty members
+
+class Estudiante {
+  - nombre: String
+  - programa: Programa
+  - becario: boolean
+  - expediente: Expediente
+  + creditosSuperados(): int
+}
+
+class Expediente {
+  - plan: PlanDeEstudios
+  - cursos: Lista
+  + numeroDeMatricula(asignatura: NodoPlan): int
+  + notaMedia(): double
+}
+
+class CursoAcademico {
+  - anio: String
+  - matricula: Matricula
+  - movilidad: Movilidad
+}
+
+class Matricula {
+  - asignaturas: Lista
+  + matricular(asignatura: NodoPlan)
+  + numeroAsignaturas(): int
+}
+
+class Movilidad {
+  - universidadDestino: String
+  - cursadas: Lista
+  + reconocer(cursada: String, equivalente: NodoPlan)
+}
+
+class AsignaturaMatriculada {
+  - asignatura: NodoPlan
+  - vez: VezMatricula
+  + estaSuperada(): boolean
+}
+
+class VezMatricula {
+  - numero: int
+  - convocatorias: Lista
+}
+
+class Convocatoria {
+  - tipo: TipoConvocatoria
+  - actividades: Lista
+  + nota(): double
+  + calificacion(): String
+}
+
+enum TipoConvocatoria {
+  ORDINARIA
+  EXTRAORDINARIA
+  ADELANTO_FIN_ESTUDIOS
+}
+
+class ActividadEvaluacion {
+  - tipo: TipoActividad
+  - peso: double
+  - nota: double
+}
+
+enum TipoActividad {
+  ACTIVIDADES
+  PARCIALES
+  EXAMEN_FINAL
+}
+
+Estudiante *--> "1" Expediente
+Expediente *--> "1..*" CursoAcademico
+CursoAcademico *--> "1" Matricula
+CursoAcademico *--> "0..1" Movilidad
+Matricula *--> "0..*" AsignaturaMatriculada
+AsignaturaMatriculada *--> "1" VezMatricula
+VezMatricula *--> "1..2" Convocatoria
+Convocatoria --> TipoConvocatoria
+Convocatoria *--> "1..*" ActividadEvaluacion
+ActividadEvaluacion --> TipoActividad
+
+Expediente ..> "1" PlanDeEstudios : sigue
+AsignaturaMatriculada ..> "1" NodoPlan : referencia
+Movilidad ..> "0..*" NodoPlan : reconoce
+@enduml

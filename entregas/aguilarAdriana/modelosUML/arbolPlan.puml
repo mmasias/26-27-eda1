@@ -1,0 +1,86 @@
+@startuml
+hide circle
+hide empty members
+skinparam objectBorderColor #555555
+skinparam ArrowColor #555555
+
+object "Grado en Ingeniería Informática" as grado #E3F2FD
+
+object "Curso 1" as c1 #FFF3E0
+object "Curso 2" as c2 #FFF3E0
+object "Curso 3" as c3 #FFF3E0
+object "Curso 4" as c4 #FFF3E0
+
+object "Semestre 1" as c1s1 #F1F8E9
+object "Semestre 2" as c1s2 #F1F8E9
+object "Semestre 1" as c3s1 #F1F8E9
+object "Semestre 2" as c4s2 #F1F8E9
+
+object "Matemática I" as mat1 {
+  creditos = 6
+  tipo = OBLIGATORIA
+  experto = NINGUNO
+}
+object "Física" as fis {
+  creditos = 6
+  tipo = OBLIGATORIA
+}
+object "Programación II" as prog2 {
+  creditos = 6
+  tipo = OBLIGATORIA
+}
+object "Ingeniería de Software I" as is1 {
+  creditos = 6
+  tipo = OBLIGATORIA
+}
+object "Técnicas de Prog. en IA" as tpia #EDE7F6 {
+  creditos = 6
+  experto = BIG_DATA_IA
+}
+object "Optativa I" as op1 #FFCC80
+object "Organización de Empresas" as oe {
+  tipo = OPTATIVA
+}
+object "Contabilidad I" as cont1 {
+  tipo = OPTATIVA
+}
+object "Trabajo de Fin de Grado" as tfg #FCE4EC {
+  creditos = 12
+  tipo = TFG
+}
+object "Desarrollo y Seguridad del Software" as dss #E0F2F1 {
+  creditos = 6
+  experto = CIBERSEGURIDAD
+}
+object "Aplicación de Análisis de Datos" as aad #EDE7F6 {
+  creditos = 6
+  experto = BIG_DATA_IA
+}
+
+grado -d-> c1
+grado -d-> c2
+grado -d-> c3
+grado -d-> c4
+
+c1 -d-> c1s1
+c1 -d-> c1s2
+c3 -d-> c3s1
+c4 -d-> c4s2
+
+c1s1 -d-> mat1
+c1s1 -d-> fis
+c1s2 -d-> prog2
+c3s1 -d-> is1
+c3s1 -d-> tpia
+c3s1 -d-> op1
+op1 -d-> oe
+op1 -d-> cont1
+c4s2 -d-> tfg
+c4s2 -d-> dss
+c4s2 -d-> aad
+
+note bottom of c2
+  (resto de semestres
+  y asignaturas)
+end note
+@enduml
