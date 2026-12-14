@@ -1,0 +1,30 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+class Alumno {
+  - dni: String
+  - nombre: String
+  - cursoActual: int
+}
+
+class Matricula {
+  - anioAcademico: int
+  - esRepeticion: boolean
+  - esAsignaturaNueva: boolean
+  - aprueba: boolean
+}
+
+class Semestre {
+  - numeroSemestre: int
+}
+
+class Asignatura {
+  - codigo: String
+  - nombre: String
+  - creditos: int
+}
+
+Alumno "1" --> "0..*" Matricula : realiza
+Matricula "0..*" --> "1" Semestre : en
+Matricula "0..*" --> "1" Asignatura : corresponde a
+@enduml
