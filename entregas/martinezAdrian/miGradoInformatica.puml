@@ -1,0 +1,71 @@
+@startuml
+left to right direction
+
+object "Grado en Ingeniería Informática" as grado
+
+' Cursos
+object "Curso Primero" as c1
+object "Curso Segundo" as c2
+
+grado --> c1
+grado --> c2
+
+' ==================== CURSO PRIMERO ====================
+object "Semestre 1" as c1s1
+object "Semestre 2" as c1s2
+
+c1 --> c1s1
+c1 --> c1s2
+
+object "Tecnología y Estructura de Ordenadores" as c1s1_a1
+object "Introducción a la Gestión de Proyectos de Software" as c1s1_a2
+object "Matemática I" as c1s1_a3
+object "Física" as c1s1_a4
+
+c1s1 --> c1s1_a1
+c1s1 --> c1s1_a2
+c1s1 --> c1s1_a3
+c1s1 --> c1s1_a4
+
+object "Matemática II" as c1s2_a1
+object "Tecnologías de la Información y Comunicación" as c1s2_a2
+object "Matemática Discreta" as c1s2_a3
+object "Lógica" as c1s2_a4
+
+c1s2 --> c1s2_a1
+c1s2 --> c1s2_a2
+c1s2 --> c1s2_a3
+c1s2 --> c1s2_a4
+
+' ==================== CURSO SEGUNDO ====================
+object "Semestre 1" as c2s1
+object "Semestre 2" as c2s2
+
+c2 --> c2s1
+c2 --> c2s2
+
+object "Redes de Ordenadores" as c2s1_a1
+object "Estadística" as c2s1_a2
+object "Sistemas Distribuidos y Programación en Paralelo" as c2s1_a3
+object "Estructuras de Datos y Algoritmos I" as c2s1_a4
+object "Matemática Numérica" as c2s1_a5
+
+c2s1 --> c2s1_a1
+c2s1 --> c2s1_a2
+c2s1 --> c2s1_a3
+c2s1 --> c2s1_a4
+c2s1 --> c2s1_a5
+
+object "Lenguajes de Programación" as c2s2_a1
+object "Sistemas Operativos" as c2s2_a2
+object "Ingeniería de Software II" as c2s2_a3
+object "Estructuras de Datos y Algoritmos II" as c2s2_a4
+object "Inglés II" as c2s2_a5
+
+c2s2 --> c2s2_a1
+c2s2 --> c2s2_a2
+c2s2 --> c2s2_a3
+c2s2 --> c2s2_a4
+c2s2 --> c2s2_a5
+
+@enduml
