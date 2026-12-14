@@ -1,0 +1,176 @@
+@startuml
+title Modelo genérico de un grado universitario (árbol de nodos)
+skinparam classAttributeIconSize 0
+
+abstract class Nodo {
+  - nombre : String
+  - padre : Nodo
+  - hijos : List<Nodo>
+  + agregarHijo(hijo : Nodo) : void
+  + getHijos() : List<Nodo>
+  + getPadre() : Nodo
+  + esRaiz() : boolean
+  + esHoja() : boolean
+  + {abstract} getCreditos() : int
+}
+
+class Grado {
+  - duracionAnios : int = 4
+  - semestresPorAnio : int = 2
+  - creditosTotales : int = 240
+  + getCreditos() : int
+  + getCreditosConExpertos() : int
+  + validarPlan() : boolean
+}
+
+class Curso {
+  - numero : int {1..4}
+  - creditos : int = 60
+  + getCreditos() : int
+}
+
+class Semestre {
+  - numero : int {1..2}
+  - materiasPorSemestre : int = 5
+  - creditosObjetivo : int = 30
+  - mesInicio : Mes
+  - mesFin : Mes
+  + getCreditos() : int
+}
+
+class Asignatura {
+  - codigo : String
+  - creditos : int = 6
+  - tipo : TipoAsignatura
+  + getCreditos() : int
+}
+
+class TituloExperto {
+  - numeroMaterias : int = n
+  - creditosExtra : int = n * 6
+  - cursoDisponible : int = 4
+  + getCreditos() : int
+}
+
+class Convocatoria {
+  - tipo : TipoConvocatoria
+  - mes : Mes
+  - fecha : Date
+}
+
+class Profesor {
+  - nombre : String
+  - email : String
+}
+
+class Horario {
+  + getSesiones() : List<Sesion>
+}
+
+class Sesion {
+  - dia : DiaSemana
+  - horaInicio : Time
+  - horaFin : Time
+  - aula : String
+}
+
+enum TipoAsignatura {
+  BASICA
+  OBLIGATORIA
+  OPTATIVA
+  PRACTICAS
+  TFG
+}
+
+enum TipoConvocatoria {
+  ORDINARIA
+  EXTRAORDINARIA
+}
+
+enum Mes {
+  SEPTIEMBRE
+  DICIEMBRE
+  ENERO
+  FEBRERO
+  MAYO
+  JUNIO
+  JULIO
+}
+
+enum DiaSemana {
+  LUNES
+  MARTES
+  MIERCOLES
+  JUEVES
+  VIERNES
+}
+
+Nodo "0..1 padre" -- "0..* hijos" Nodo
+
+Nodo <|-- Grado
+Nodo <|-- Curso
+Nodo <|-- Semestre
+Nodo <|-- Asignatura
+Nodo <|-- TituloExperto
+
+Grado "1" *-- "4" Curso
+Curso "1" *-- "2" Semestre
+Semestre "1" o-- "4..5" Asignatura
+Grado "1" o-- "0..*" TituloExperto
+TituloExperto "1" o-- "n" Asignatura : materias extra >
+
+Asignatura "0..*" --> "1" Profesor : imparte <
+Asignatura "1" *-- "1" Horario
+Horario "1" *-- "1..*" Sesion
+Asignatura "1" *-- "1..2" Convocatoria
+
+Asignatura ..> TipoAsignatura
+Convocatoria ..> TipoConvocatoria
+Convocatoria ..> Mes
+Semestre ..> Mes
+Sesion ..> DiaSemana
+
+note right of Nodo
+  Raíz: Grado (nodo padre).
+  Hojas: Asignatura.
+  getCreditos() de un nodo
+  = suma de los créditos de sus hijos.
+end note
+
+note bottom of Grado
+  Valores (happy path):
+  - 4 años x 2 semestres = 8 semestres
+  - 5 materias x 6 créditos = 30 créditos por semestre
+  - 30 x 2 = 60 créditos por curso
+  - 60 x 4 = 240 créditos en total
+  - getCreditosConExpertos() = 240 + n x 6
+end note
+
+note right of Semestre
+  Semestre 1: SEPTIEMBRE a DICIEMBRE
+  Semestre 2: FEBRERO a MAYO
+  Un semestre tiene 4..5 materias:
+  siempre suma 30 créditos
+  (el TFG de 12 ocupa 2 huecos).
+end note
+
+note right of Asignatura
+  creditos = 6 por defecto
+  (TFG = 12 créditos)
+end note
+
+note bottom of Convocatoria
+  ORDINARIA (examen final):
+  - Semestre 1: ENERO
+  - Semestre 2: JUNIO
+  EXTRAORDINARIA: JULIO, solo para
+  quien suspende el final de una materia
+  del semestre 1 y/o del semestre 2.
+end note
+
+note right of TituloExperto
+  Cada experto añade n materias
+  y n x 6 créditos extra
+  que se suman a los 240.
+end note
+@enduml
