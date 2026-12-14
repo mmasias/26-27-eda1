@@ -1,0 +1,91 @@
+@startuml
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+hide empty members
+
+class Grado {
+  - plan : Semestre[4][2]
+  - catalogo : Catalogo
+  - porIndice : Asignatura[]
+  + buscar(codigo : int) : Asignatura
+  + agregarDependencia(previa : int, posterior : int)
+  + requisitosPendientes(alumno : Alumno, a : Asignatura) : Lista<Asignatura>
+  + alcanzables(origen : Asignatura, haciaDelante : boolean) : Lista<Asignatura>
+  + planSinCiclos() : boolean
+  + imprimirOleadas()
+  + matricular(alumno : Alumno, codigo : int) : String
+  + anularMatricula(alumno : Alumno, codigo : int) : String
+  + renunciarAEspera(alumno : Alumno, codigo : int) : String
+}
+
+class Semestre {
+  - curso : int
+  - numero : int
+  - asignaturas : Lista<Asignatura>
+  + creditos() : int
+}
+
+class Catalogo <<ABB>> {
+  - raiz : NodoArbol
+  + insertarEquilibrado(ordenadas : Asignatura[])
+  + buscar(codigo : int) : Asignatura
+  + altura() : int
+  + enOrden() : Lista<Asignatura>
+}
+
+class NodoArbol {
+  - izquierdo : NodoArbol
+  - derecho : NodoArbol
+}
+
+class Asignatura <<nodo del grafo>> {
+  - codigo : int
+  - nombre : String
+  - creditos : int
+  - requisitos : Lista<Asignatura>
+  - habilita : Lista<Asignatura>
+  - cupo : Cupo
+  + recorrerRequisitos() : Recorrido<Asignatura>
+  + recorrerHabilita() : Recorrido<Asignatura>
+  + esOptativa() : boolean
+  + getSemestreDelPlan() : int
+}
+
+class Cupo {
+  - plazas : int
+  - admitidos : Lista<Alumno>
+  - espera : Cola<Alumno>
+  - renuncias : Lista<Alumno>
+  + hayPlaza() : boolean
+}
+
+class Alumno {
+  - nombre : String
+  - expediente : Lista<Calificacion>
+  - matricula : Lista<Asignatura>
+  - esperas : Lista<Asignatura>
+  + registrarSuperada(a : Asignatura, nota : double)
+  + haSuperado(a : Asignatura) : boolean
+  + creditosSuperados() : int
+  + notaMedia() : double
+  + creditosMatriculados() : int
+}
+
+class Calificacion {
+  - nota : double
+}
+
+Grado *-- "4x2" Semestre
+Grado *-- "1" Catalogo
+Catalogo *-- "0..1\nraiz" NodoArbol
+NodoArbol --> "0..2\nhijos" NodoArbol
+NodoArbol --> "1" Asignatura
+Semestre o-- "*" Asignatura
+Asignatura "*" --> "*" Asignatura : requisitos\n/ habilita
+Asignatura *-- "0..1" Cupo
+Cupo o-- "*" Alumno : admitidos /\nen espera
+Alumno *-- "*" Calificacion : expediente
+Calificacion --> "1" Asignatura
+Alumno o-- "*" Asignatura : matrícula
+
+@enduml
