@@ -1,0 +1,219 @@
+classDiagram
+direction TB
+
+class Grado {
+    nombre
+    codigo
+    creditos
+}
+
+class Curso {
+    numero
+    creditos
+}
+
+class Semestre {
+    numero
+    creditos
+}
+
+class Asignatura {
+    nombre
+    creditos
+    obligatoria
+}
+
+class Optativa {
+    nombre
+    creditos
+}
+
+class Alumno {
+    nombre
+    dni
+    expediente
+}
+
+class Matricula {
+    nota
+    convocatoria
+    aprobada
+}
+
+Grado "1" *-- "4" Curso : contiene
+Curso "1" *-- "2" Semestre : se divide en
+Semestre "1" *-- "0..*" Asignatura : incluye
+Semestre "1" *-- "0..*" Optativa : ofrece
+Grado "1" -- "0..*" Alumno : matricula
+Alumno "1" *-- "0..*" Matricula : expediente
+Matricula "0..*" --> "1" Asignatura : corresponde a
+
+class C1["1.º Curso"]
+class S11["Semestre 1"]
+class S12["Semestre 2"]
+
+C1 *-- S11
+C1 *-- S12
+
+class A01["Tecnología y Estructura de Ordenadores"]
+class A02["Programación I"]
+class A03["Introducción a la Gestión de Proyectos de Software"]
+class A04["Matemática I"]
+class A05["Física"]
+
+S11 *-- A01
+S11 *-- A02
+S11 *-- A03
+S11 *-- A04
+S11 *-- A05
+
+class A06["Matemática II"]
+class A07["Programación II"]
+class A08["Tecnologías de la Información y Comunicación"]
+class A09["Matemática Discreta"]
+class A10["Lógica"]
+
+S12 *-- A06
+S12 *-- A07
+S12 *-- A08
+S12 *-- A09
+S12 *-- A10
+
+class C2["2.º Curso"]
+class S21["Semestre 1"]
+class S22["Semestre 2"]
+
+C2 *-- S21
+C2 *-- S22
+
+class A11["Redes de Ordenadores"]
+class A12["Estadística"]
+class A13["Bases de Datos I"]
+class A14["Estructuras de Datos y Algoritmos I"]
+class A15["Matemática Numérica"]
+
+S21 *-- A11
+S21 *-- A12
+S21 *-- A13
+S21 *-- A14
+S21 *-- A15
+
+class A16["Lenguajes de Programación"]
+class A17["Sistemas Operativos"]
+class A18["Bases de Datos II"]
+class A19["Estructuras de Datos y Algoritmos II"]
+class A20["Inglés II"]
+
+S22 *-- A16
+S22 *-- A17
+S22 *-- A18
+S22 *-- A19
+S22 *-- A20
+
+class C3["3.º Curso"]
+class S31["Semestre 1"]
+class S32["Semestre 2"]
+
+C3 *-- S31
+C3 *-- S32
+
+class A21["Ingeniería de Software I"]
+class A22["Sistemas Distribuidos y Programación en Paralelo"]
+class A23["Ética y Legislación Informática"]
+class A24["Inglés III"]
+class O31["Optativa I"]
+
+S31 *-- A21
+S31 *-- A22
+S31 *-- A23
+S31 *-- A24
+S31 *-- O31
+
+class OP01["Organización de Empresas"]
+class OP02["Investigación de Mercados"]
+class OP03["Teoría y Práctica de la Comunicación Visual"]
+class OP04["Contabilidad I"]
+class OP05["Laboratorio de Nuevas Tendencias en Tecnologías I"]
+
+O31 *-- OP01
+O31 *-- OP02
+O31 *-- OP03
+O31 *-- OP04
+O31 *-- OP05
+
+class A25["Ingeniería de Software II"]
+class A26["Dirección de Sistemas de Información"]
+class A27["Seguridad Informática y Criptografía"]
+class A28["Inglés IV"]
+class O32["Optativa II"]
+
+S32 *-- A25
+S32 *-- A26
+S32 *-- A27
+S32 *-- A28
+S32 *-- O32
+
+class OP06["Recursos Humanos"]
+class OP07["Marketing Estratégico y Operativo"]
+class OP08["Sociedad de la Información y el Conocimiento"]
+class OP09["Contabilidad II"]
+class OP10["Laboratorio de Nuevas Tendencias en Tecnologías II"]
+
+O32 *-- OP06
+O32 *-- OP07
+O32 *-- OP08
+O32 *-- OP09
+O32 *-- OP10
+
+class C4["4.º Curso"]
+class S41["Semestre 1"]
+class S42["Semestre 2"]
+
+C4 *-- S41
+C4 *-- S42
+
+class A29["Practicum"]
+class A30["Programación Web I"]
+class A31["Inteligencia Artificial"]
+class A32["Proyectos"]
+class O41["Optativa III"]
+
+S41 *-- A29
+S41 *-- A30
+S41 *-- A31
+S41 *-- A32
+S41 *-- O41
+
+class OP11["Automática y Control"]
+class OP12["Marketing Digital y Medios Interactivos"]
+class OP13["Animación Digital"]
+class OP14["Matemáticas Financieras"]
+class OP15["Taller de gestión de proyectos de software I"]
+
+O41 *-- OP11
+O41 *-- OP12
+O41 *-- OP13
+O41 *-- OP14
+O41 *-- OP15
+
+class A33["Trabajo de Fin de Grado"]
+class A34["Programación Web II"]
+class A35["Economía de la Empresa y Emprendedores"]
+class O42["Optativa IV"]
+
+S42 *-- A33
+S42 *-- A34
+S42 *-- A35
+S42 *-- O42
+
+class OP16["Administración de la Producción y Logística"]
+class OP17["Comunicación Corporativa e Institucional"]
+class OP18["Creación de Productos Multimedia"]
+class OP19["Análisis de Estados Financieros"]
+class OP20["Taller de gestión de proyectos de software II"]
+
+O42 *-- OP16
+O42 *-- OP17
+O42 *-- OP18
+O42 *-- OP19
+O42 *-- OP20
