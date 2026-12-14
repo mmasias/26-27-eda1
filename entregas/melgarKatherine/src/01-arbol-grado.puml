@@ -1,0 +1,80 @@
+@startuml
+title UML 1 - Árbol del Grado de Ingeniería Informática
+top to bottom direction
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+
+class Grado {
+  +nombre: String
+}
+
+class PlanEstudios {
+  +cursoAcademico: String
+}
+
+class Curso {
+  +numero: Integer
+  +nombre: String
+}
+
+class Semestre {
+  +numero: Integer
+  +nombre: String
+}
+
+class Asignatura {
+  +id: String
+  +nombre: String
+  +creditos: Integer
+  +tipo: TipoAsignatura
+  +idioma: String
+}
+
+enum TipoAsignatura {
+  BASICA
+  OBLIGATORIA
+  OPTATIVA
+}
+
+class GrupoOptativas {
+  +numero: Integer
+  +nombre: String
+}
+
+Grado "1" *-- "1" PlanEstudios
+PlanEstudios "1" *-- "4" Curso : contiene
+Curso "1" *-- "2" Semestre : contiene
+Semestre "1" *-- "1..8" Asignatura : oferta
+Semestre "1" o-- "0..1" GrupoOptativas : puede incluir
+GrupoOptativas "1" o-- "1..5" Asignatura : opciones disponibles
+
+note right of Grado
+  Un grado tiene exactamente
+  cuatro cursos.
+end note
+
+note right of Curso
+  Cada curso tiene exactamente
+  dos semestres.
+end note
+
+note right of Semestre
+  Cada semestre ofrece como mínimo
+  una asignatura y como máximo ocho.
+  En los semestres con optativas,
+  las opciones disponibles no significan
+  que el alumno curse todas.
+end note
+
+note bottom of Asignatura
+  Atributos requeridos:
+  nombre, créditos, tipo e idioma.
+  Los tipos e idiomas concretos deben
+  verificarse en las guías docentes.
+end note
+
+package "1.º curso" {
+  object "Semestre 1" as s11
+  object "Semestre 2" as s12
+}
+@enduml

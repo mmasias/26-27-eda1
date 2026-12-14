@@ -1,0 +1,96 @@
+@startuml
+title UML 3 - Relación entre el plan de estudios y los alumnos
+left to right direction
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+
+class Grado {
+  +nombre: String
+}
+
+class PlanEstudios {
+  +cursoAcademico: String
+}
+
+class Curso {
+  +numero: Integer
+}
+
+class Semestre {
+  +numero: Integer
+}
+
+class Asignatura {
+  +idAsignatura: String
+  +nombre: String
+  +creditos: Integer
+  +tipo: TipoAsignatura
+  +idioma: String
+}
+
+enum TipoAsignatura {
+  BASICA
+  OBLIGATORIA
+  OPTATIVA
+}
+
+class Alumno {
+  +idAlumno: String
+  +nombre: String
+}
+
+class TrayectoriaAcademica {
+  +idTrayectoria: String
+}
+
+class MatriculaAsignatura {
+  +idMatricula: String
+  +fechaMatricula: Date
+  +estadoActual: EstadoAsignatura
+}
+
+class Convocatoria {
+  +numero: Integer
+  +fecha: Date
+  +calificacion: Decimal
+  +estado: EstadoConvocatoria
+}
+
+enum EstadoAsignatura {
+  PENDIENTE
+  APROBADA
+  SUSPENSA
+  NO_PRESENTADA
+}
+
+enum EstadoConvocatoria {
+  APROBADA
+  SUSPENSA
+  NO_PRESENTADA
+}
+
+Grado "1" *-- "1" PlanEstudios
+PlanEstudios "1" *-- "4" Curso
+Curso "1" *-- "2" Semestre
+Semestre "1" *-- "1..8" Asignatura
+
+Alumno "1" *-- "1" TrayectoriaAcademica
+TrayectoriaAcademica "1" *-- "0..4" Curso : cursos cursados
+TrayectoriaAcademica "1" *-- "0..*" MatriculaAsignatura : matrículas
+MatriculaAsignatura "0..*" --> "1" Asignatura : corresponde a
+MatriculaAsignatura "1" *-- "1..*" Convocatoria
+
+note top of MatriculaAsignatura
+  Cada matrícula pertenece a un alumno
+  mediante su trayectoria y referencia
+  una asignatura única del plan oficial.
+  Varios alumnos pueden matricularse
+  de la misma asignatura.
+end note
+
+note bottom of Asignatura
+  La asignatura oficial se define una sola vez
+  en el plan de estudios. Las matrículas
+  de los alumnos la referencian por ID.
+end note
+@enduml

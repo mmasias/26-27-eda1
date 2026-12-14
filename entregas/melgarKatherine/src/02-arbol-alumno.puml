@@ -1,0 +1,100 @@
+@startuml
+title UML 2 - Árbol de la trayectoria académica de un alumno
+top to bottom direction
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+
+class Alumno {
+  +idAlumno: String
+  +nombre: String
+  +anioInicio: Integer
+  +semestreInicio: SemestreInicio
+}
+
+enum SemestreInicio {
+  SEPTIEMBRE
+  FEBRERO
+}
+
+class TrayectoriaAcademica {
+  +idTrayectoria: String
+}
+
+class CursoAlumno {
+  +numero: Integer
+  +nombre: String
+}
+
+class SemestreMatricula {
+  +numero: Integer
+  +periodo: String
+}
+
+class MatriculaAsignatura {
+  +idMatricula: String
+  +fechaMatricula: Date
+  +estadoActual: EstadoAsignatura
+}
+
+class Asignatura {
+  +idAsignatura: String
+  +nombre: String
+  +creditos: Integer
+}
+
+class Convocatoria {
+  +numero: Integer
+  +fecha: Date
+  +calificacion: Decimal
+  +estado: EstadoConvocatoria
+}
+
+enum EstadoAsignatura {
+  PENDIENTE
+  APROBADA
+  SUSPENSA
+  NO_PRESENTADA
+}
+
+enum EstadoConvocatoria {
+  APROBADA
+  SUSPENSA
+  NO_PRESENTADA
+}
+
+Alumno "1" *-- "1" TrayectoriaAcademica
+TrayectoriaAcademica "1" *-- "0..4" CursoAlumno
+CursoAlumno "1" *-- "2" SemestreMatricula
+SemestreMatricula "1" *-- "1..8" MatriculaAsignatura
+MatriculaAsignatura "0..*" --> "1" Asignatura : referencia asignatura oficial
+MatriculaAsignatura "1" *-- "1..*" Convocatoria : historial
+
+note right of Alumno
+  El alumno puede incorporarse
+  en septiembre o en febrero.
+  Si comienza en febrero, el primer
+  semestre no cursado no necesita
+  contener matrículas.
+end note
+
+note right of SemestreMatricula
+  Restricción por semestre:
+  mínimo 1 y máximo 8 asignaturas
+  matriculadas cuando exista matrícula.
+end note
+
+note bottom of MatriculaAsignatura
+  Una nueva matrícula de la misma
+  asignatura genera otro registro
+  de matrícula y conserva el historial
+  de intentos anteriores.
+end note
+
+note bottom of Convocatoria
+  Se registran los intentos y resultados.
+  Al acumular tres suspensos se requiere
+  revisar la situación académica.
+  Un intento posterior solo se registra
+  si está permitido por la normativa.
+end note
+@enduml
