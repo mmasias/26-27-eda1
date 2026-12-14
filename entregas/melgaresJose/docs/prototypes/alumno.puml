@@ -1,11 +1,25 @@
 @startmindmap
 * Alumno
 ** Ingreso
+*** Grado 
+**** Extranjero
+**** Español
 *** Curso
-*** Año
+**** Año
+** Practicas
+*** Externas
+*** Internas (Beca)
+
 ** Materias
 *** Cursadas
 **** Aprobadas
+***** Convocatoria
+****** Ordinaria
+****** Extraordinaria
+***** Reconocidas
+****** Practicas
+****** Externas
 **** Reprobadas
+***** Matricula
 *** No cursadas
 @endmindmap
