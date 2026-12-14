@@ -12,7 +12,7 @@ El primer diagrama recoge la estructura completa de la titulación desplegada ho
 3. **Semestres:** División de cada curso en Semestre 1 y Semestre 2 (30 ECTS cada uno).
 4. **Asignaturas y Optativas:** Detalle de las materias obligatorias con su carga lectiva y el listado de optativas disponibles a partir de tercer curso.
 
-![Diagrama del Plan de Estudios Estándar](./ArbolEstandarGII.puml)
+![Diagrama del Plan de Estudios Estándar](./ArbolEstandarGII.svg)
 
 ---
 
@@ -24,7 +24,7 @@ El segundo diagrama adapta el árbol anterior a mi situación académica actual 
 * **Azul claro (`#LightBlue`) — Planificadas próximamente:** Asignaturas seleccionadas para cursar en el próximo segundo cuatrimestre (*Ingeniería de Software II* y *Seguridad Informática y Criptografía*).
 * **Blanco — Pendientes:** Resto de asignaturas obligatorias, optativas, *Practicum* y *Trabajo de Fin de Grado* aún por cursar.
 
-![Diagrama del Itinerario Personalizado](./sanmiguelHector.puml)
+![Diagrama del Itinerario Personalizado](./sanmiguelHector.svg)
 
 ---
 
