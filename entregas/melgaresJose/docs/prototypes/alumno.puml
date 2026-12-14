@@ -1,0 +1,11 @@
+@startmindmap
+* Alumno
+** Ingreso
+*** Curso
+*** Año
+** Materias
+*** Cursadas
+**** Aprobadas
+**** Reprobadas
+*** No cursadas
+@endmindmap
