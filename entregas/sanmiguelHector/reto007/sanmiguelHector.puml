@@ -1,0 +1,81 @@
+@startmindmap MiPlanEstudios
+left to right direction
+
+* Grado en Ingeniería Informática (240 ECTS)
+
+**[#LightGreen] Curso Primero (Completado - 60 ECTS)
+***[#LightGreen] Semestre 1 (30 ECTS)
+****[#LightGreen] Matemática I (Convalidada)
+****[#LightGreen] Tecnología y Estructura de Ordenadores (Aprobada)
+****[#LightGreen] Programación I (Aprobada)
+****[#LightGreen] Introducción a la Gestión de Proyectos de Software (Aprobada)
+****[#LightGreen] Física (Aprobada)
+***[#LightGreen] Semestre 2 (30 ECTS)
+****[#LightGreen] Matemática II (Convalidada)
+****[#LightGreen] Programación II (Aprobada)
+****[#LightGreen] Tecnologías de la Información y Comunicación (Aprobada)
+****[#LightGreen] Matemática Discreta (Aprobada)
+****[#LightGreen] Lógica (Aprobada)
+
+** Curso Segundo (Actual)
+*** Semestre 1 (Actual)
+****[#Khaki] Redes de Ordenadores (Cursando)
+****[#Khaki] Estadística (Cursando)
+****[#Khaki] Bases de Datos I (Cursando)
+****[#Khaki] Estructuras de Datos y Algoritmos I (Cursando)
+****[#Khaki] Matemática Numérica (Cursando)
+*** Semestre 2
+****[#LightGreen] Lenguajes de Programación (Aprobada)
+****[#LightGreen] Sistemas Operativos (Aprobada)
+****[#LightGreen] Inglés II (Convalidada)
+**** Bases de Datos II
+**** Estructuras de Datos y Algoritmos II
+
+** Curso Tercero
+*** Semestre 1
+****[#Khaki] Sistemas Distribuidos y Programación en Paralelo (Cursando)
+****[#LightGreen] Inglés III (Convalidada)
+**** Ingeniería de Software I
+**** Ética y Legislación Informática
+**** Optativa I
+*****_ Organización de Empresas
+*****_ Investigación de Mercados
+*****_ Teoría y Práctica de la Comunicación Visual
+*****_ Contabilidad I
+*****_ Laboratorio de Nuevas Tendencias en Tecnologías I
+*** Semestre 2
+****[#LightBlue] Ingeniería de Software II (Haré)
+****[#LightBlue] Seguridad Informática y Criptografía (Haré)
+****[#LightGreen] Inglés IV (Convalidada)
+**** Dirección de Sistemas de Información
+**** Optativa II
+*****_ Recursos Humanos
+*****_ Marketing Estratégico y Operativo
+*****_ Sociedad de la Información y el Conocimiento
+*****_ Contabilidad II
+*****_ Laboratorio de Nuevas Tendencias en Tecnologías II
+
+** Curso Cuarto
+*** Semestre 1
+**** Practicum
+**** Programación Web I
+**** Inteligencia Artificial
+**** Proyectos
+**** Optativa III
+*****_ Automática y Control
+*****_ Marketing Digital y Medios Interactivos
+*****_ Animación Digital
+*****_ Matemáticas Financieras
+*****_ Taller de gestión de proyectos de software I
+*** Semestre 2
+**** Trabajo de Fin de Grado
+**** Programación Web II
+**** Economía de la Empresa y Emprendedores
+**** Optativa IV
+*****_ Administración de la Producción y Logística
+*****_ Comunicación Corporativa e Institucional
+*****_ Creación de Productos Multimedia
+*****_ Análisis de Estados Financieros
+*****_ Taller de gestión de proyectos de software II
+
+@endmindmap
