@@ -1,0 +1,236 @@
+
+@startuml
+
+left to right direction
+skinparam shadowing false
+skinparam linetype ortho
+skinparam nodesep 15
+skinparam ranksep 45
+
+' =====================================
+' ESTUDIANTE
+' =====================================
+
+object "Aaron Ureta" as E #CBD5E1 {
+    grado = Ingeniería Informática
+    créditos aprobados = 60 / 240
+}
+
+object "Primer año académico" as Y1 {
+    créditos matriculados = 60
+}
+
+object "Segundo año académico" as Y2 {
+    créditos matriculados = 60
+}
+
+object "Tercer año académico" as Y3 {
+    créditos matriculados = 72
+}
+
+E *-- Y1
+E *-- Y2
+E *-- Y3
+
+' =====================================
+' FUNCION PARA CREAR ASIGNATURAS
+' =====================================
+
+!procedure $materia($grupo, $id, $nombre, $matricula, $ord, $ext, $colorOrd, $colorExt)
+
+object "$nombre" as $id {
+    matrícula = $matricula
+    créditos = 6
+}
+
+object "Convocatoria Ordinaria" as $id##O $colorOrd {
+    resultado = $ord
+}
+
+object "Convocatoria Extraordinaria" as $id##X $colorExt {
+    resultado = $ext
+}
+
+$grupo *-- $id
+$id *-- $id##O
+$id *-- $id##X
+
+!endprocedure
+
+' =====================================
+' PRIMER AÑO - SEMESTRE 1
+' =====================================
+
+object "Semestre 1" as S11 {
+    número = 1
+    créditos = 30
+}
+
+object "Obligatorias" as G11 #DBEAFE
+
+Y1 *-- S11
+S11 *-- G11
+
+$materia(G11, M1, "Tecnología y Estructura de Ordenadores", 1, "Reprobada", "Reprobada", "#FEE2E2", "#FEE2E2")
+
+$materia(G11, M2, "Programación I", 1, "Reprobada", "Aprobada", "#FEE2E2", "#D1FAE5")
+
+$materia(G11, M3, "Introducción a la Gestión de Proyectos de Software", 1, "Reprobada", "Reprobada", "#FEE2E2", "#FEE2E2")
+
+$materia(G11, M4, "Matemática I", 1, "Reprobada", "Reprobada", "#FEE2E2", "#FEE2E2")
+
+$materia(G11, M5, "Física", 1, "Reprobada", "Reprobada", "#FEE2E2", "#FEE2E2")
+
+' =====================================
+' PRIMER AÑO - SEMESTRE 2
+' =====================================
+
+object "Semestre 2" as S12 {
+    número = 2
+    créditos = 30
+}
+
+object "Obligatorias" as G12 #DBEAFE
+
+Y1 *-- S12
+S12 *-- G12
+
+$materia(G12, M6, "Matemática II", 1, "Reprobada", "Reprobada", "#FEE2E2", "#FEE2E2")
+
+$materia(G12, M7, "Programación II", 1, "Aprobada", "No necesaria", "#D1FAE5", "#E5E7EB")
+
+$materia(G12, M8, "Tecnologías de la Información y Comunicación", 1, "Aprobada", "No necesaria", "#D1FAE5", "#E5E7EB")
+
+$materia(G12, M9, "Matemática Discreta", 1, "Aprobada", "No necesaria", "#D1FAE5", "#E5E7EB")
+
+$materia(G12, M10, "Lógica", 1, "Reprobada", "Reprobada", "#FEE2E2", "#FEE2E2")
+
+' =====================================
+' SEGUNDO AÑO - SEMESTRE 1
+' =====================================
+
+object "Semestre 1" as S21 {
+    número = 1
+    créditos = 36
+}
+
+object "Obligatorias" as G21 #DBEAFE
+
+Y2 *-- S21
+S21 *-- G21
+
+$materia(G21, M11, "Tecnología y Estructura de Ordenadores", 2, "Reprobada", "Aprobada", "#FEE2E2", "#D1FAE5")
+
+$materia(G21, M12, "Introducción a la Gestión de Proyectos de Software", 2, "Reprobada", "Aprobada", "#FEE2E2", "#D1FAE5")
+
+$materia(G21, M13, "Matemática I", 2, "Reprobada", "Reprobada", "#FEE2E2", "#FEE2E2")
+
+$materia(G21, M14, "Física", 2, "Reprobada", "Reprobada", "#FEE2E2", "#FEE2E2")
+
+$materia(G21, M15, "Bases de Datos I", 1, "Aprobada", "No necesaria", "#D1FAE5", "#E5E7EB")
+
+$materia(G21, M16, "Estructuras de Datos y Algoritmos I", 1, "Reprobada", "Reprobada", "#FEE2E2", "#FEE2E2")
+
+' =====================================
+' SEGUNDO AÑO - SEMESTRE 2
+' =====================================
+
+object "Semestre 2" as S22 {
+    número = 2
+    créditos = 24
+}
+
+object "Obligatorias" as G22 #DBEAFE
+
+Y2 *-- S22
+S22 *-- G22
+
+$materia(G22, M17, "Matemática II", 2, "Aprobada", "No necesaria", "#D1FAE5", "#E5E7EB")
+
+$materia(G22, M18, "Lógica", 2, "Reprobada", "Reprobada", "#FEE2E2", "#FEE2E2")
+
+$materia(G22, M19, "Bases de Datos II", 1, "Aprobada", "No necesaria", "#D1FAE5", "#E5E7EB")
+
+$materia(G22, M20, "Estructuras de Datos y Algoritmos II", 1, "Aprobada", "No necesaria", "#D1FAE5", "#E5E7EB")
+
+' =====================================
+' TERCER AÑO - SEMESTRE 1
+' =====================================
+
+object "Semestre 1" as S31 {
+    número = 1
+    créditos = 36
+}
+
+object "Obligatorias" as G31 #DBEAFE
+
+Y3 *-- S31
+S31 *-- G31
+
+$materia(G31, M21, "Matemática I", 3, "Pendiente", "Pendiente", "#FEF3C7", "#FEF3C7")
+
+$materia(G31, M22, "Física", 3, "Pendiente", "Pendiente", "#FEF3C7", "#FEF3C7")
+
+$materia(G31, M23, "Redes de Ordenadores", 1, "Pendiente", "Pendiente", "#FEF3C7", "#FEF3C7")
+
+$materia(G31, M24, "Estructuras de Datos y Algoritmos I", 2, "Pendiente", "Pendiente", "#FEF3C7", "#FEF3C7")
+
+$materia(G31, M25, "Estadística", 1, "Pendiente", "Pendiente", "#FEF3C7", "#FEF3C7")
+
+$materia(G31, M26, "Matemática Numérica", 1, "Pendiente", "Pendiente", "#FEF3C7", "#FEF3C7")
+
+' =====================================
+' TERCER AÑO - SEMESTRE 2
+' =====================================
+
+object "Semestre 2" as S32 {
+    número = 2
+    créditos = 36
+}
+
+object "Obligatorias" as G32 #DBEAFE
+
+Y3 *-- S32
+S32 *-- G32
+
+$materia(G32, M27, "Seguridad Informática y Criptografía", 1, "Pendiente", "Pendiente", "#FEF3C7", "#FEF3C7")
+
+$materia(G32, M28, "Inglés IV", 1, "Pendiente", "Pendiente", "#FEF3C7", "#FEF3C7")
+
+$materia(G32, M29, "Lógica", 3, "Pendiente", "Pendiente", "#FEF3C7", "#FEF3C7")
+
+$materia(G32, M30, "Lenguajes de Programación", 1, "Pendiente", "Pendiente", "#FEF3C7", "#FEF3C7")
+
+$materia(G32, M31, "Sistemas Operativos", 1, "Pendiente", "Pendiente", "#FEF3C7", "#FEF3C7")
+
+$materia(G32, M32, "Inglés II", 1, "Pendiente", "Pendiente", "#FEF3C7", "#FEF3C7")
+
+' =====================================
+' SEGUNDAS MATRICULAS
+' =====================================
+
+M1X ..> M11 : 2.ª matrícula
+M3X ..> M12 : 2.ª matrícula
+M4X ..> M13 : 2.ª matrícula
+M5X ..> M14 : 2.ª matrícula
+M6X ..> M17 : 2.ª matrícula
+M10X ..> M18 : 2.ª matrícula
+M16X ..> M24 : 2.ª matrícula
+
+' =====================================
+' TERCERAS MATRICULAS
+' =====================================
+
+M13X ..> M21 : 3.ª matrícula
+M14X ..> M22 : 3.ª matrícula
+M18X ..> M29 : 3.ª matrícula
+
+legend
+    Verde: Aprobada
+    Rojo: Reprobada
+    Amarillo: Pendiente
+    Gris: Convocatoria no necesaria
+    Azul: Asignaturas obligatorias
+endlegend
+
+@enduml
