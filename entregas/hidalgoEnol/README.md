@@ -14,6 +14,9 @@ El modelo parte de estas reglas del grado:
 - Una asignatura suspendida se **repite el año siguiente, en el mismo semestre**.
 - Un alumno puede matricularse como máximo de **15 asignaturas por año**.
 
+  <img width="1167" height="996" alt="diagrama" src="https://github.com/user-attachments/assets/4e976d79-2a8e-4dbf-b8b6-556ac0b733e4" />
+
+
 ## 2. La estructura de la carrera
 
 El diagrama empieza por la clase **Carrera**, que representa el grado. Guarda su nombre, su duración (4 años) y el número máximo de asignaturas por año (15).
