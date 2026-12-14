@@ -1,0 +1,150 @@
+@startmindmap
+title Arbol Academico - Grado en Ingenieria Informatica (con recuperaciones)
+
+<style>
+mindmapDiagram {
+  node {
+    Padding 4
+    Margin 2
+  }
+  .aprobada {
+    BackgroundColor #C8E6C9
+  }
+  .suspendida {
+    BackgroundColor #FFCDD2
+  }
+  .matriculada {
+    BackgroundColor #FFF9C4
+  }
+  .pendiente {
+    BackgroundColor #FFE0B2
+  }
+}
+</style>
+
+* Grado en Ingenieria Informatica
+
+** Primer curso (10 asignaturas)
+*** Primer cuatrimestre
+**** Matematicas I (Laura Martin) - Obligatoria <<aprobada>>
+**** Fundamentos de Programacion (Carlos Vega) - Obligatoria <<aprobada>>
+**** Fundamentos de Computadores (Elena Torres) - Obligatoria <<aprobada>>
+**** Introduccion a la Informatica (Pablo Ruiz) - Obligatoria <<aprobada>>
+**** Algebra (Marta Leon) - Obligatoria <<aprobada>>
+*** Segundo cuatrimestre
+**** Matematicas II (Laura Martin) - Obligatoria <<aprobada>>
+**** Programacion II (Alejandro Ruiz) - Obligatoria <<suspendida>>
+**** Tecnologia de Computadores (Elena Torres) - Obligatoria <<aprobada>>
+**** Matematica Discreta (Pablo Ruiz) - Obligatoria <<aprobada>>
+**** Logica (Marta Leon) - Obligatoria <<aprobada>>
+
+** Segundo curso (11 asignaturas: 10 ordinarias + 1 pendiente)
+*** Pendiente de primero
+**** Programacion II (Alejandro Ruiz) - Obligatoria <<pendiente>>
+*** Primer cuatrimestre
+**** Algoritmos y Estructuras de Datos (Diego Santos) - Obligatoria <<aprobada>>
+**** Arquitectura de Computadores (Sofia Perez) - Obligatoria <<aprobada>>
+**** Bases de Datos I (Mateo Rivas) - Obligatoria <<aprobada>>
+**** Estadistica (Claudia Pena) - Obligatoria <<aprobada>>
+**** Sistemas Operativos I (Diego Santos) - Obligatoria <<aprobada>>
+*** Segundo cuatrimestre
+**** Lenguajes de Programacion (Sofia Perez) - Obligatoria <<aprobada>>
+**** Sistemas Operativos (Mateo Rivas) - Obligatoria <<suspendida>>
+**** Bases de Datos II (Claudia Pena) - Obligatoria <<aprobada>>
+**** Estructuras de Datos II (Diego Santos) - Obligatoria <<aprobada>>
+**** Ingles II (Sofia Perez) - Obligatoria <<aprobada>>
+
+** Tercer curso (11 asignaturas: 10 ordinarias + 1 pendiente)
+*** Pendiente de segundo
+**** Sistemas Operativos (Mateo Rivas) - Obligatoria <<pendiente>>
+*** Primer cuatrimestre
+**** Ingenieria del Software I (Mateo Rivas) - Obligatoria <<aprobada>>
+**** Sistemas Distribuidos (Claudia Pena) - Obligatoria <<aprobada>>
+**** Programacion Paralela (Diego Santos) - Obligatoria <<aprobada>>
+**** Etica y Legislacion Informatica (Sofia Perez) - Obligatoria <<aprobada>>
+**** Ingles III (Laura Martin) - Optativa <<aprobada>>
+*** Segundo cuatrimestre
+**** Ingenieria del Software II (Mateo Rivas) - Obligatoria <<suspendida>>
+**** Gestion de Sistemas de Informacion (Claudia Pena) - Obligatoria <<aprobada>>
+**** Seguridad Informatica y Criptografia (Diego Santos) - Obligatoria <<aprobada>>
+**** Ingles IV (Sofia Perez) - Optativa <<aprobada>>
+**** Optativa II (Laura Martin) - Optativa <<aprobada>>
+
+** Cuarto curso (11 asignaturas: 10 ordinarias + 1 pendiente)
+*** Pendiente de tercero
+**** Ingenieria del Software II (Mateo Rivas) - Obligatoria <<pendiente>>
+*** Primer cuatrimestre
+**** Practicas Externas (Claudia Pena) - Obligatoria <<matriculada>>
+**** Programacion Web I (Mateo Rivas) - Obligatoria <<matriculada>>
+**** Inteligencia Artificial (Diego Santos) - Obligatoria <<matriculada>>
+**** Proyectos Informaticos (Sofia Perez) - Obligatoria <<matriculada>>
+**** Optativa III (Laura Martin) - Optativa <<matriculada>>
+*** Segundo cuatrimestre
+**** Trabajo Fin de Grado (Claudia Pena) - Obligatoria <<matriculada>>
+**** Programacion Web II (Mateo Rivas) - Obligatoria <<matriculada>>
+**** Economia de la Empresa (Diego Santos) - Obligatoria <<matriculada>>
+**** Productos Multimedia (Sofia Perez) - Optativa <<matriculada>>
+**** Optativa de Especializacion (Laura Martin) - Optativa <<matriculada>>
+
+left side
+
+** Reglas de matricula
+*** 10 asignaturas ordinarias por curso (5 por cuatrimestre)
+*** Maximo 15 asignaturas matriculadas por año
+*** Las suspendidas pasan al curso siguiente
+*** Las aprobadas no se vuelven a matricular
+*** Las pendientes cuentan dentro del limite de 15
+*** Si hay mas de 5 pendientes se posponen ordinarias
+*** Las pendientes de cuarto quedan en el expediente
+
+** Recuento por curso (limite 15)
+*** Primero: 10
+*** Segundo: 10 + 1 pendiente = 11
+*** Tercero: 10 + 1 pendiente = 11
+*** Cuarto: 10 + 1 pendiente = 11
+
+** Leyenda
+*** Formato: Asignatura (Profesor) - Tipo
+*** Aprobada <<aprobada>>
+*** Suspendida <<suspendida>>
+*** Matriculada <<matriculada>>
+*** Pendiente (recuperacion) <<pendiente>>
+
+@endmindmap
+
+La idea es que el diagrama de clases pasa casi directo a Java, con una excepción importante.
+
+Las 40 asignaturas no son 40 clases, son objetos. En el diagrama aparecen como clases para dibujarlas, pero en Java habría una sola clase Asignatura, y "Matematicas I", "Algebra" o "Logica" serían instancias suyas. Se cargarían desde una lista, un fichero o una base de datos.
+
+Clases y enums:
+
+TipoAsignatura (obligatoria u optativa) y EstadoAsignatura (pendiente, matriculada, aprobada o suspendida) serían enum.
+Asignatura guarda nombre, tipo, profesor y estado, y permite cambiarlo con métodos como aprobar() o suspender().
+Cuatrimestre contiene una lista de asignaturas (composición, *-- en el diagrama).
+Curso contiene sus dos cuatrimestres y el límite de 15 asignaturas como constante.
+Alumno tiene sus cursos y una referencia a su ExpedienteAcademico.
+ExpedienteAcademico no posee las asignaturas, solo las consulta (la flecha de puntos ..>). Por eso devuelve las aprobadas, suspendidas o matriculadas filtrando por estado, sin guardar listas aparte.
+
+Las reglas de matrícula irían en una clase aparte, por ejemplo GestorMatricula, para que el modelo no se llene de lógica. Su método principal recibiría un alumno y un curso, y aplicaría las reglas de tu diagrama:
+
+Incluir las suspendidas.
+Excluir las aprobadas.
+Respetar el máximo de 15.
+Posponer ordinarias si hay más de 5 pendientes.
+
+Mostrando solo la parte pública, quedaría algo así:
+
+java
+public class Asignatura {
+    public String getNombre();
+    public TipoAsignatura getTipo();
+    public EstadoAsignatura getEstado();
+    public void aprobar();
+    public void suspender();
+}
+
+public class GestorMatricula {
+    public List<Asignatura> calcularMatricula(Alumno alumno, Curso curso);
+}
+
+Si quieres, te escribo el código completo de alguna de estas clases.
