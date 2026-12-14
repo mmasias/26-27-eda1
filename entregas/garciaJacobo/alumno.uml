@@ -1,1 +1,34 @@
 
+@startuml
+
+title Diagrama UML - Expediente académico
+
+class ExpedienteAcademico {
+    - raiz : Nodo
+    --
+    + ExpedienteAcademico()
+    + añadirCursoAcademico(nombre : String) : void
+    + añadirMatricula() : void
+    + buscarAsignatura(nombre : String) : Nodo
+    + actualizarEstado() : void
+    + mostrarExpediente() : void
+}
+
+class Nodo {
+    - nombre : String
+    - tipo : String
+    - numeroMatricula : int
+    - estado : String
+    - convocatoria : String
+    - primerHijo : Nodo
+    - siguienteHermano : Nodo
+    --
+    + Nodo(nombre : String, tipo : String)
+}
+
+ExpedienteAcademico --> Nodo : raiz
+Nodo --> Nodo : primerHijo
+Nodo --> Nodo : siguienteHermano
+
+@enduml
+
