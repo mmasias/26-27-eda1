@@ -1,0 +1,15 @@
+@startmindmap
+* Alumno
+** Materias
+*** Cursadas
+**** Aprobadas
+***** Convocatoria
+****** Ordinaria
+****** Extraordinaria
+***** Reconocidas
+****** Practicas
+****** Externas
+**** Reprobadas
+***** Matricula
+*** No cursadas
+@endmindmap

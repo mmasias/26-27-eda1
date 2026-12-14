@@ -1,0 +1,62 @@
+@startuml
+skinparam classAttributeIconSize 0
+skinparam nodesep 55
+skinparam ranksep 60
+
+class Grado {
+  - codigo : String
+  - nombre : String
+  - universidad : String
+  - centro : String
+  - ramaConocimiento : String
+  - creditosTotales : int
+  - modalidad : String
+}
+
+class CursoAcademico {
+  - numero : int
+  - anioAcademico : String
+}
+
+class Semestre {
+  - numero : int
+}
+
+class Matricula {
+  - numMatricula : int
+  - estado : String
+  - notaFinal : double
+}
+
+class Asignatura {
+  - codigo : String
+  - nombre : String
+  - creditosECTS : int
+  - idioma : String
+  - caracter : String
+}
+
+class Convocatoria {
+  - fecha : Date
+  - notaConvocatoria : double
+}
+
+class Ordinaria
+class Extraordinaria
+
+class Evaluacion {
+  - tipo : String
+  - ponderacion : double
+  - nota : double
+}
+
+Grado "1" *-- "1..5" CursoAcademico : se estructura en >
+CursoAcademico "1" *-- "2" Semestre : divide en >
+Semestre "1" o-- "1..*" Matricula : incluye >
+Matricula "1..*" o-- "1" Asignatura : contiene >
+Matricula "1" *-- "1..2" Convocatoria : dispone de >
+Convocatoria "1" *-- "1..*" Evaluacion : se califica con >
+Convocatoria <|-- Ordinaria
+Convocatoria <|-- Extraordinaria
+Asignatura "0..*" --> "0..*" Asignatura : prerrequisito >
+@enduml
