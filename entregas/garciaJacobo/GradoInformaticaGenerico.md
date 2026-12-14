@@ -98,35 +98,16 @@ flowchart TB
     C4 --> C42["2.º Cuatrimestre"]
 
     C11 --> A1["Asignatura 1"]
-   
-    C12 --> A3["Asignatura 3]
+    C11 --> A2["Asignatura 2"]
 
-    C21 --> A4["Asignatura 4"]
+    C12 --> A3["Asignatura 3"]
+    C12 --> A4["Asignatura 4"]
+
     C21 --> A5["Asignatura 5"]
-    C22 --> A6["Asignatura 6"]
+    C21 --> A6["Asignatura 6"]
 
-    C31 --> A7["Asignatura 7"]
-    C31 --> O1["Optativas"]
-    O1 --> OA1["Optativa 1"]
-    O1 --> OA2["Optativa 2"]
+    C22 --> A7["Asignatura 7"]
+    C22 --> A8["Asignatura 8"]
 
-    C32 --> A8["Asignatura 8"]
-    C32 --> O2["Optativas"]
-    O2 --> OA3["Optativa 3"]
-    O2 --> OA4["Optativa 4"]
-
-    C41 --> A9["Asignatura 9"]
-    C42 --> A10["Asignatura 10"]
-    C42 --> O3["Optativas"]
-    O3 --> OA5["Optativa 5"]
-    O3 --> OA6["Optativa 6"]
-```
-
-**Funcionamiento del árbol:**
-
-- El grado es la raíz.
-- Cada curso es hijo del grado.
-- Cada cuatrimestre es hijo de su curso.
-- Las asignaturas son hijas de su cuatrimestre.
-- Cuando hay asignaturas optativas, creo un nodo `Optativas` que las agrupa.
-- Cada nodo puede tener tantos hijos como necesite.
+    C31 --> A9["Asignatura 9"]
+   
