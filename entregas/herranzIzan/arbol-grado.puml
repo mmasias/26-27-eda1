@@ -1,0 +1,85 @@
+@startwbs
+
+* Grado en Ingeniería Informática
+
+** Primer curso
+*** Primer semestre
+**** Tecnología y Estructura de Ordenadores
+**** Programación I
+**** Introducción a la Gestión de Proyectos de Software
+**** Matemática I
+**** Física
+
+*** Segundo semestre
+**** Matemática II
+**** Programación II
+**** Tecnologías de la Información y Comunicación
+**** Matemática Discreta
+**** Lógica
+
+** Segundo curso
+*** Primer semestre
+**** Redes de Ordenadores
+**** Estadística
+**** Bases de Datos I
+**** Estructuras de Datos y Algoritmos I
+**** Matemática Numérica
+
+*** Segundo semestre
+**** Lenguajes de Programación
+**** Sistemas Operativos
+**** Bases de Datos II
+**** Estructuras de Datos y Algoritmos II
+**** Inglés II
+
+** Tercer curso
+*** Primer semestre
+**** Ingeniería de Software I
+**** Sistemas Distribuidos y Programación en Paralelo
+**** Ética y Legislación Informática
+**** Inglés III
+**** Optativa I
+***** Organización de Empresas
+***** Investigación de Mercados
+***** Teoría y Práctica de la Comunicación Visual
+***** Contabilidad I
+***** Laboratorio de Nuevas Tendencias en Tecnologías I
+
+*** Segundo semestre
+**** Ingeniería de Software II
+**** Dirección de Sistemas de Información
+**** Seguridad Informática y Criptografía
+**** Inglés IV
+**** Optativa II
+***** Recursos Humanos
+***** Marketing Estratégico y Operativo
+***** Sociedad de la Información y el Conocimiento
+***** Contabilidad II
+***** Laboratorio de Nuevas Tendencias en Tecnologías II
+
+** Cuarto curso
+*** Primer semestre
+**** Practicum
+**** Programación Web I
+**** Inteligencia Artificial
+**** Proyectos
+**** Optativa III
+***** Automática y Control
+***** Marketing Digital y Medios Interactivos
+***** Animación Digital
+***** Matemáticas Financieras
+***** Taller de gestión de proyectos de software I
+
+*** Segundo semestre
+**** Trabajo de Fin de Grado
+**** Programación Web II
+**** Economía de la Empresa y Emprendedores
+**** Optativa IV
+***** Administración de la Producción y Logística
+***** Comunicación Corporativa e Institucional
+***** Creación de Productos Multimedia
+***** Análisis de Estados Financieros
+***** Taller de gestión de proyectos de software II
+
+@endwbs
+
