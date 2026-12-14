@@ -1,0 +1,31 @@
+@startuml
+
+class Grado {
+  - nombre: String
+}
+
+class Curso {
+  - numero: int
+}
+
+class Semestre {
+  - numero: int
+}
+
+class BloqueOptativa {
+- materiasAElegir: int
+}
+
+class Asignatura {
+  - codigo: String
+  - nombre: String
+  - creditos: int
+- caracter: String
+}
+
+Grado "1" *-- "4" Curso
+Curso "1" *-- "2" Semestre
+Semestre "1" *-- "1..*" Asignatura
+Semestre "1" *-- "0..*" BloqueOptativa
+BloqueOptativa "1" *-- "1..*" Asignatura
+@enduml

@@ -1,0 +1,18 @@
+class Estudiante {
+  - dni: String
+  - nombre: String
+}
+
+class ListaMatriculas {
+}
+
+class Matricula {
+  - periodoAcademico: String
+  - nota: double
+  - estado: String
+}
+
+Estudiante "0..*" --> "1" Grado
+Estudiante "1" *-- "1" ListaMatriculas
+ListaMatriculas "1" *-- "0..*" Matricula
+Matricula "0..*" --> "1" Asignatura
