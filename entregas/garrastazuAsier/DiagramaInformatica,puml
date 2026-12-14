@@ -1,0 +1,152 @@
+@startuml
+title ARBOL ACADEMICO - INGENIERIA INFORMATICA\nUniversidad Europea del Atlantico
+
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontSize 11
+skinparam packageStyle rectangle
+
+top to bottom direction
+
+package "Grado en Ingenieria Informatica" {
+
+  package "1er Curso" {
+
+    package "Primer Cuatrimestre" {
+      object "Tecnologia y Estructura de Ordenadores\nTipo: Obligatoria\nProfesor: Laura Mendez" as A1
+      object "Programacion I\nTipo: Obligatoria\nProfesor: Daniel Ortega" as A2
+      object "Gestion de Proyectos de Software\nTipo: Obligatoria\nProfesor: Sergio Navarro" as A3
+      object "Matematica I\nTipo: Obligatoria\nProfesor: Elena Martin" as A4
+      object "Fisica\nTipo: Obligatoria\nProfesor: Pablo Herrera" as A5
+    }
+
+    package "Segundo Cuatrimestre" {
+      object "Matematica II\nTipo: Obligatoria\nProfesor: Marta Gonzalez" as A6
+      object "Programacion II\nTipo: Obligatoria\nProfesor: Alejandro Ruiz" as A7
+      object "Tecnologias de la Informacion y Comunicacion\nTipo: Obligatoria\nProfesor: Carlos Fernandez" as A8
+      object "Matematica Discreta\nTipo: Obligatoria\nProfesor: Natalia Castro" as A9
+      object "Logica\nTipo: Obligatoria\nProfesor: Javier Romero" as A10
+    }
+  }
+
+  package "2do Curso" {
+
+    package "Primer Cuatrimestre" {
+      object "Redes de Ordenadores\nTipo: Obligatoria\nProfesor: Adrian Lopez" as A11
+      object "Estadistica\nTipo: Obligatoria\nProfesor: Isabel Torres" as A12
+      object "Bases de Datos I\nTipo: Obligatoria\nProfesor: Marcos Vidal" as A13
+      object "Estructuras de Datos y Algoritmos I\nTipo: Obligatoria\nProfesor: Patricia Sanchez" as A14
+      object "Matematica Numerica\nTipo: Obligatoria\nProfesor: Ruben Gomez" as A15
+    }
+
+    package "Segundo Cuatrimestre" {
+      object "Lenguajes de Programacion\nTipo: Obligatoria\nProfesor: Andrea Molina" as A16
+      object "Sistemas Operativos\nTipo: Obligatoria\nProfesor: David Perez" as A17
+      object "Bases de Datos II\nTipo: Obligatoria\nProfesor: Cristina Alonso" as A18
+      object "Estructuras de Datos y Algoritmos II\nTipo: Obligatoria\nProfesor: Miguel Santos" as A19
+      object "Ingles II\nTipo: Obligatoria\nProfesor: Beatriz Romero" as A20
+    }
+  }
+
+  package "3er Curso" {
+
+    package "Primer Cuatrimestre" {
+      object "Ingenieria de Software I\nTipo: Obligatoria\nProfesor: Fernando Diaz" as A21
+      object "Sistemas Distribuidos y Programacion en Paralelo\nTipo: Obligatoria\nProfesor: Raquel Ibanez" as A22
+      object "Etica y Legislacion Informatica\nTipo: Obligatoria\nProfesor: Alvaro Martin" as A23
+      object "Ingles III\nTipo: Obligatoria\nProfesor: Lucia Vega" as A24
+      object "Optativa I\nTipo: Optativa\nProfesor: Guillermo Ruiz" as A25
+    }
+
+    package "Segundo Cuatrimestre" {
+      object "Ingenieria de Software II\nTipo: Obligatoria\nProfesor: Carmen Blanco" as A26
+      object "Direccion de Sistemas de Informacion\nTipo: Obligatoria\nProfesor: Diego Moreno" as A27
+      object "Seguridad Informatica y Criptografia\nTipo: Obligatoria\nProfesor: Irene Campos" as A28
+      object "Ingles IV\nTipo: Obligatoria\nProfesor: Samuel Ortega" as A29
+      object "Optativa II\nTipo: Optativa\nProfesor: Marta Fuentes" as A30
+    }
+  }
+
+  package "4to Curso" {
+
+    package "Primer Cuatrimestre" {
+      object "Practicum\nTipo: Obligatoria\nProfesor: Nicolas Herrera" as A31
+      object "Programacion Web I\nTipo: Obligatoria\nProfesor: Ana Beltran" as A32
+      object "Inteligencia Artificial\nTipo: Obligatoria\nProfesor: Mateo Rivas" as A33
+      object "Proyectos\nTipo: Obligatoria\nProfesor: Victor Sanchez" as A34
+      object "Optativa III\nTipo: Optativa\nProfesor: Paula Mendez" as A35
+    }
+
+    package "Segundo Cuatrimestre" {
+      object "Trabajo de Fin de Grado\nTipo: Obligatoria\nProfesor: Roberto Iglesias" as A36
+      object "Programacion Web II\nTipo: Obligatoria\nProfesor: Silvia Martin" as A37
+      object "Economia de la Empresa y Emprendedores\nTipo: Obligatoria\nProfesor: Jaime Fernandez" as A38
+      object "Creacion de Productos Multimedia\nTipo: Optativa\nProfesor: Claudia Pena" as A39
+      object "Optativa de Especializacion\nTipo: Optativa\nProfesor: Alejandro Castro" as A40
+    }
+  }
+}
+
+@enduml
+
+Explicación de la implementación del árbol académico en Java
+La implementación del árbol académico del Grado en Ingeniería Informática de la Universidad Europea del Atlántico se podría realizar utilizando el lenguaje de programación Java, mediante una estructura de datos jerárquica basada en nodos.
+
+El objetivo sería representar la organización de la titulación, permitiendo almacenar y consultar los cursos, cuatrimestres y asignaturas de una manera ordenada.
+1. Estructura general del programa
+El programa estaría dividido en varias clases, cada una encargada de representar una parte del árbol académico.
+- Titulación: sería la raíz del árbol y contendría los cuatro cursos académicos.
+- Curso: representaría cada uno de los cuatro años de la carrera y contendría dos cuatrimestres.
+- Cuatrimestre: representaría cada periodo académico y almacenaría las cinco asignaturas correspondientes.
+- Asignatura: sería el último nivel del árbol y contendría los datos propios de cada materia.
+- ÁrbolAcadémico: gestionaría la estructura y las operaciones del árbol.
+2. Clases principales
+Clase	Función
+Titulacion	Almacena el nombre del grado y sus cursos.
+Curso	Contiene el número del curso y sus cuatrimestres.
+Cuatrimestre	Almacena el periodo y sus asignaturas.
+Asignatura	Contiene nombre, tipo y profesor.
+ArbolAcademico	Gestiona la estructura y las operaciones del árbol.
+
+3. Funcionamiento de la estructura
+La estructura seguiría una relación jerárquica:
+1. Se crea un objeto de tipo Titulacion, que representa el Grado en Ingeniería Informática.
+2. Se crean cuatro objetos de tipo Curso, correspondientes a primero, segundo, tercero y cuarto.
+3. Cada curso contiene dos objetos de tipo Cuatrimestre.
+4. Cada cuatrimestre almacena cinco objetos de tipo Asignatura.
+5. Cada asignatura contiene tres atributos principales:
+   - Nombre.
+   - Tipo (obligatoria u optativa).
+   - Profesor.
+De esta manera, cada elemento estaría relacionado con el nivel inmediatamente superior, formando una estructura de árbol.
+4. Representación conceptual en Java
+Una posible implementación utilizaría las siguientes clases:
+
+class Asignatura {
+    private String nombre;
+    private String tipo;
+    private String profesor;
+}
+
+class Cuatrimestre {
+    private int numero;
+    private List<Asignatura> asignaturas;
+}
+
+class Curso {
+    private int numero;
+    private List<Cuatrimestre> cuatrimestres;
+}
+
+class Titulacion {
+    private String nombre;
+    private List<Curso> cursos;
+}
+
+class ArbolAcademico {
+    private Titulacion raiz;
+}
+
+
+
+Para gestionar las colecciones se utilizaría ArrayList, perteneciente a la biblioteca de colecciones de Java (java.util).
