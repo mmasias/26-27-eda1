@@ -1,0 +1,432 @@
+@startuml modelo_grado
+title Modelo del Grado en Ingeniería Informática
+
+skinparam classAttributeIconSize 0
+hide methods
+left to right direction
+
+' ================= ÁRBOL DE OBJETOS =================
+package "Árbol del grado (objetos)" {
+  object "gii : Grado" as gii {
+    codigo = "GII"
+    nombre = "Grado en Ingeniería Informática"
+    totalCreditos = 240
+  }
+  object "curso4 : Curso" as c4 {
+    numero = 4
+    totalCreditos = 60
+  }
+  gii -- c4
+  object "s4_2 : Semestre" as s4_2 {
+    numero = 2
+    totalCreditos = 30
+  }
+  c4 -- s4_2
+  object ":Asignatura" as a4_2_8 {
+    nombre = "Taller de gestión de proyectos de software II"
+    creditos = 6
+    esOptativa = true
+  }
+  s4_2 -- a4_2_8
+  object ":Asignatura" as a4_2_7 {
+    nombre = "Análisis de Estados Financieros"
+    creditos = 6
+    esOptativa = true
+  }
+  s4_2 -- a4_2_7
+  object ":Asignatura" as a4_2_6 {
+    nombre = "Creación de Productos Multimedia"
+    creditos = 6
+    esOptativa = true
+  }
+  s4_2 -- a4_2_6
+  object ":Asignatura" as a4_2_5 {
+    nombre = "Comunicación Corporativa e Institucional"
+    creditos = 6
+    esOptativa = true
+  }
+  s4_2 -- a4_2_5
+  object ":Asignatura" as a4_2_4 {
+    nombre = "Administración de la Producción y Logística"
+    creditos = 6
+    esOptativa = true
+  }
+  s4_2 -- a4_2_4
+  object ":Asignatura" as a4_2_3 {
+    nombre = "Economía de la Empresa y Emprendedores"
+    creditos = 6
+    esOptativa = false
+  }
+  s4_2 -- a4_2_3
+  object ":Asignatura" as a4_2_2 {
+    nombre = "Programación Web II"
+    creditos = 6
+    esOptativa = false
+  }
+  s4_2 -- a4_2_2
+  object ":Asignatura" as a4_2_1 {
+    nombre = "Trabajo de Fin de Grado"
+    creditos = 12
+    esOptativa = false
+  }
+  s4_2 -- a4_2_1
+  object "s4_1 : Semestre" as s4_1 {
+    numero = 1
+    totalCreditos = 30
+  }
+  c4 -- s4_1
+  object ":Asignatura" as a4_1_9 {
+    nombre = "Taller de gestión de proyectos de software I"
+    creditos = 6
+    esOptativa = true
+  }
+  s4_1 -- a4_1_9
+  object ":Asignatura" as a4_1_8 {
+    nombre = "Matemáticas Financieras"
+    creditos = 6
+    esOptativa = true
+  }
+  s4_1 -- a4_1_8
+  object ":Asignatura" as a4_1_7 {
+    nombre = "Animación Digital"
+    creditos = 6
+    esOptativa = true
+  }
+  s4_1 -- a4_1_7
+  object ":Asignatura" as a4_1_6 {
+    nombre = "Marketing Digital y Medios Interactivos"
+    creditos = 6
+    esOptativa = true
+  }
+  s4_1 -- a4_1_6
+  object ":Asignatura" as a4_1_5 {
+    nombre = "Automática y Control"
+    creditos = 6
+    esOptativa = true
+  }
+  s4_1 -- a4_1_5
+  object ":Asignatura" as a4_1_4 {
+    nombre = "Proyectos"
+    creditos = 6
+    esOptativa = false
+  }
+  s4_1 -- a4_1_4
+  object ":Asignatura" as a4_1_3 {
+    nombre = "Inteligencia Artificial"
+    creditos = 6
+    esOptativa = false
+  }
+  s4_1 -- a4_1_3
+  object ":Asignatura" as a4_1_2 {
+    nombre = "Programación Web I"
+    creditos = 6
+    esOptativa = false
+  }
+  s4_1 -- a4_1_2
+  object ":Asignatura" as a4_1_1 {
+    nombre = "Practicum"
+    creditos = 6
+    esOptativa = false
+  }
+  s4_1 -- a4_1_1
+  object "curso3 : Curso" as c3 {
+    numero = 3
+    totalCreditos = 60
+  }
+  gii -- c3
+  object "s3_2 : Semestre" as s3_2 {
+    numero = 2
+    totalCreditos = 30
+  }
+  c3 -- s3_2
+  object ":Asignatura" as a3_2_9 {
+    nombre = "Laboratorio de Nuevas Tendencias en Tecnologías II"
+    creditos = 6
+    esOptativa = true
+  }
+  s3_2 -- a3_2_9
+  object ":Asignatura" as a3_2_8 {
+    nombre = "Contabilidad II"
+    creditos = 6
+    esOptativa = true
+  }
+  s3_2 -- a3_2_8
+  object ":Asignatura" as a3_2_7 {
+    nombre = "Sociedad de la Información y el Conocimiento"
+    creditos = 6
+    esOptativa = true
+  }
+  s3_2 -- a3_2_7
+  object ":Asignatura" as a3_2_6 {
+    nombre = "Marketing Estratégico y Operativo"
+    creditos = 6
+    esOptativa = true
+  }
+  s3_2 -- a3_2_6
+  object ":Asignatura" as a3_2_5 {
+    nombre = "Recursos Humanos"
+    creditos = 6
+    esOptativa = true
+  }
+  s3_2 -- a3_2_5
+  object ":Asignatura" as a3_2_4 {
+    nombre = "Inglés IV"
+    creditos = 6
+    esOptativa = false
+  }
+  s3_2 -- a3_2_4
+  object ":Asignatura" as a3_2_3 {
+    nombre = "Seguridad Informática y Criptografía"
+    creditos = 6
+    esOptativa = false
+  }
+  s3_2 -- a3_2_3
+  object ":Asignatura" as a3_2_2 {
+    nombre = "Dirección de Sistemas de Información"
+    creditos = 6
+    esOptativa = false
+  }
+  s3_2 -- a3_2_2
+  object ":Asignatura" as a3_2_1 {
+    nombre = "Ingeniería de Software II"
+    creditos = 6
+    esOptativa = false
+  }
+  s3_2 -- a3_2_1
+  object "s3_1 : Semestre" as s3_1 {
+    numero = 1
+    totalCreditos = 30
+  }
+  c3 -- s3_1
+  object ":Asignatura" as a3_1_9 {
+    nombre = "Laboratorio de Nuevas Tendencias en Tecnologías I"
+    creditos = 6
+    esOptativa = true
+  }
+  s3_1 -- a3_1_9
+  object ":Asignatura" as a3_1_8 {
+    nombre = "Contabilidad I"
+    creditos = 6
+    esOptativa = true
+  }
+  s3_1 -- a3_1_8
+  object ":Asignatura" as a3_1_7 {
+    nombre = "Teoría y Práctica de la Comunicación Visual"
+    creditos = 6
+    esOptativa = true
+  }
+  s3_1 -- a3_1_7
+  object ":Asignatura" as a3_1_6 {
+    nombre = "Investigación de Mercados"
+    creditos = 6
+    esOptativa = true
+  }
+  s3_1 -- a3_1_6
+  object ":Asignatura" as a3_1_5 {
+    nombre = "Organización de Empresas"
+    creditos = 6
+    esOptativa = true
+  }
+  s3_1 -- a3_1_5
+  object ":Asignatura" as a3_1_4 {
+    nombre = "Inglés III"
+    creditos = 6
+    esOptativa = false
+  }
+  s3_1 -- a3_1_4
+  object ":Asignatura" as a3_1_3 {
+    nombre = "Ética y Legislación Informática"
+    creditos = 6
+    esOptativa = false
+  }
+  s3_1 -- a3_1_3
+  object ":Asignatura" as a3_1_2 {
+    nombre = "Sistemas Distribuidos y Programación en Paralelo"
+    creditos = 6
+    esOptativa = false
+  }
+  s3_1 -- a3_1_2
+  object ":Asignatura" as a3_1_1 {
+    nombre = "Ingeniería de Software I"
+    creditos = 6
+    esOptativa = false
+  }
+  s3_1 -- a3_1_1
+  object "curso2 : Curso" as c2 {
+    numero = 2
+    totalCreditos = 60
+  }
+  gii -- c2
+  object "s2_2 : Semestre" as s2_2 {
+    numero = 2
+    totalCreditos = 30
+  }
+  c2 -- s2_2
+  object ":Asignatura" as a2_2_5 {
+    nombre = "Inglés II"
+    creditos = 6
+    esOptativa = false
+  }
+  s2_2 -- a2_2_5
+  object ":Asignatura" as a2_2_4 {
+    nombre = "Estructuras de Datos y Algoritmos II"
+    creditos = 6
+    esOptativa = false
+  }
+  s2_2 -- a2_2_4
+  object ":Asignatura" as a2_2_3 {
+    nombre = "Bases de Datos II"
+    creditos = 6
+    esOptativa = false
+  }
+  s2_2 -- a2_2_3
+  object ":Asignatura" as a2_2_2 {
+    nombre = "Sistemas Operativos"
+    creditos = 6
+    esOptativa = false
+  }
+  s2_2 -- a2_2_2
+  object ":Asignatura" as a2_2_1 {
+    nombre = "Lenguajes de Programación"
+    creditos = 6
+    esOptativa = false
+  }
+  s2_2 -- a2_2_1
+  object "s2_1 : Semestre" as s2_1 {
+    numero = 1
+    totalCreditos = 30
+  }
+  c2 -- s2_1
+  object ":Asignatura" as a2_1_5 {
+    nombre = "Matemática Numérica"
+    creditos = 6
+    esOptativa = false
+  }
+  s2_1 -- a2_1_5
+  object ":Asignatura" as a2_1_4 {
+    nombre = "Estructuras de Datos y Algoritmos I"
+    creditos = 6
+    esOptativa = false
+  }
+  s2_1 -- a2_1_4
+  object ":Asignatura" as a2_1_3 {
+    nombre = "Bases de Datos I"
+    creditos = 6
+    esOptativa = false
+  }
+  s2_1 -- a2_1_3
+  object ":Asignatura" as a2_1_2 {
+    nombre = "Estadística"
+    creditos = 6
+    esOptativa = false
+  }
+  s2_1 -- a2_1_2
+  object ":Asignatura" as a2_1_1 {
+    nombre = "Redes de Ordenadores"
+    creditos = 6
+    esOptativa = false
+  }
+  s2_1 -- a2_1_1
+  object "curso1 : Curso" as c1 {
+    numero = 1
+    totalCreditos = 60
+  }
+  gii -- c1
+  object "s1_2 : Semestre" as s1_2 {
+    numero = 2
+    totalCreditos = 30
+  }
+  c1 -- s1_2
+  object ":Asignatura" as a1_2_5 {
+    nombre = "Lógica"
+    creditos = 6
+    esOptativa = false
+  }
+  s1_2 -- a1_2_5
+  object ":Asignatura" as a1_2_4 {
+    nombre = "Matemática Discreta"
+    creditos = 6
+    esOptativa = false
+  }
+  s1_2 -- a1_2_4
+  object ":Asignatura" as a1_2_3 {
+    nombre = "Tecnologías de la Información y Comunicación"
+    creditos = 6
+    esOptativa = false
+  }
+  s1_2 -- a1_2_3
+  object ":Asignatura" as a1_2_2 {
+    nombre = "Programación II"
+    creditos = 6
+    esOptativa = false
+  }
+  s1_2 -- a1_2_2
+  object ":Asignatura" as a1_2_1 {
+    nombre = "Matemática II"
+    creditos = 6
+    esOptativa = false
+  }
+  s1_2 -- a1_2_1
+  object "s1_1 : Semestre" as s1_1 {
+    numero = 1
+    totalCreditos = 30
+  }
+  c1 -- s1_1
+  object ":Asignatura" as a1_1_5 {
+    nombre = "Física"
+    creditos = 6
+    esOptativa = false
+  }
+  s1_1 -- a1_1_5
+  object ":Asignatura" as a1_1_4 {
+    nombre = "Matemática I"
+    creditos = 6
+    esOptativa = false
+  }
+  s1_1 -- a1_1_4
+  object ":Asignatura" as a1_1_3 {
+    nombre = "Introducción a la Gestión de Proyectos de Software"
+    creditos = 6
+    esOptativa = false
+  }
+  s1_1 -- a1_1_3
+  object ":Asignatura" as a1_1_2 {
+    nombre = "Programación I"
+    creditos = 6
+    esOptativa = false
+  }
+  s1_1 -- a1_1_2
+  object ":Asignatura" as a1_1_1 {
+    nombre = "Tecnología y Estructura de Ordenadores"
+    creditos = 6
+    esOptativa = false
+  }
+  s1_1 -- a1_1_1
+}
+
+' ================= DIAGRAMA DE CLASES =================
+package "Diagrama de clases" {
+  class Grado {
+    - codigo : String
+    - nombre : String
+    - totalCreditos : int
+  }
+  class Curso {
+    - numero : int
+    - totalCreditos : int
+  }
+  class Semestre {
+    - numero : int
+    - totalCreditos : int
+  }
+  class Asignatura {
+    - nombre : String
+    - creditos : int
+    - esOptativa : boolean
+  }
+  Grado "1" *-- "4" Curso : tiene >
+  Curso "1" *-- "2" Semestre : tiene >
+  Semestre "1" *-- "5..9" Asignatura : ofrece >
+}
+
+@enduml
