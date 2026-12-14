@@ -1,0 +1,34 @@
+@startwbs
+skinparam monochrome true
+skinparam shadowing false
+
+* Año académico de un alumno
+**:AnioCurso
+--
+anioInicio : int
+codigoAlumno : String;
+***:GradoCursado (1)
+--
+codigoGrado : String;
+****:SemestreCursado 1
+--
+numero : int;
+*****:AsignaturaCursada (1..*)
+--
+codigoAsignatura : String
+numeroMatricula : int
+notaOrdinaria : double
+notaExtraordinaria : double
+estado : EstadoAsignatura;
+****:SemestreCursado 2
+--
+numero : int;
+*****:AsignaturaCursada (1..*)
+--
+codigoAsignatura : String
+numeroMatricula : int
+notaOrdinaria : double
+notaExtraordinaria : double
+estado : EstadoAsignatura;
+
+@endwbs
