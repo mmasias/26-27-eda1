@@ -1,0 +1,59 @@
+@startuml
+!pragma layout smetana
+top to bottom direction
+hide circle
+hide empty methods
+
+class Alumno {
+  - nombre : String
+  - egresado : boolean
+}
+
+class CursoAcademico {
+  - numero : int
+}
+
+class Semestre {
+  - numero : int
+}
+
+class AsignaturaMatriculada {
+  - estado : String
+}
+
+class PracticaMatriculada {
+  - esBeca : boolean
+  - lugar : String
+}
+
+class Asignatura {
+  - nombre : String
+  - profesor : String
+  - creditos : int
+  - obligatoria : boolean
+}
+
+class Convocatoria {
+  - notaFinal : double
+}
+
+class ConvocatoriaExtraordinaria {
+  - notaFinal : double
+}
+
+class Evaluacion {
+  - nombre : String
+  - nota : double
+}
+
+Alumno "1" *-- "1..4" CursoAcademico
+CursoAcademico "1" *-- "1..2" Semestre
+Semestre "1" *-- "1..5" AsignaturaMatriculada
+PracticaMatriculada --|> AsignaturaMatriculada
+
+AsignaturaMatriculada "1" *-- "1" Asignatura : nodo hijo
+AsignaturaMatriculada "1" *-- "0..1" Convocatoria
+AsignaturaMatriculada "1" *-- "0..1" ConvocatoriaExtraordinaria
+Convocatoria "1" *-- "1..3" Evaluacion
+ConvocatoriaExtraordinaria "1" *-- "1" Evaluacion
+@enduml
