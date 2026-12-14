@@ -1,0 +1,13 @@
+@startuml
+!pragma layout smetana
+title Alumno (2/3): cajas dentro de cajas
+
+rectangle "Alumno\n----\nnombre\ntiempo" as AL {
+  rectangle "Año académico  (x1..*)\n----\nanio\ncreditos" as Y {
+    rectangle "Matrícula  (x1..*)\n----\nvez\n-> asignatura del plan" as M {
+      rectangle "Convocatoria  (x0..2)\n----\ntipo\nresultado\nnota" as CV
+    }
+  }
+  rectangle "Convalidada  (x0..*)\n----\ndeDonde\nnota\n-> asignatura del plan" as R
+}
+@enduml

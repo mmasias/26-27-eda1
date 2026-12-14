@@ -1,0 +1,75 @@
+@startsalt
+title Plan de estudios (3/3): árbol indentado, como las carpetas de un ordenador
+{
+{T
++ Grado en Ingeniería Informática | 240 créditos
+++ Curso 1º | 60 créditos
++++ 1º - Semestre 1 | 30 créditos
+++++ GII-11-01 | Tecnología y Estructura de Ordenadores | 6 cr | FB u OB | prof. ¿?
+++++ GII-11-02 | Programación I | 6 cr | FB u OB | prof. ¿?
+++++ GII-11-03 | Introducción a la Gestión de Proyectos de Software | 6 cr | FB u OB | prof. ¿?
+++++ GII-11-04 | Matemática I | 6 cr | FB u OB | prof. ¿?
+++++ GII-11-05 | Física | 6 cr | FB u OB | prof. ¿?
++++ 1º - Semestre 2 | 30 créditos
+++++ GII-12-01 | Matemática II | 6 cr | FB u OB | prof. ¿?
+++++ GII-12-02 | Programación II | 6 cr | FB u OB | prof. ¿?
+++++ GII-12-03 | Tecnologías de la Información y Comunicación | 6 cr | FB u OB | prof. ¿?
+++++ GII-12-04 | Matemática Discreta | 6 cr | FB u OB | prof. ¿?
+++++ GII-12-05 | Lógica | 6 cr | FB u OB | prof. ¿?
+++ Curso 2º | 60 créditos
++++ 2º - Semestre 1 | 30 créditos
+++++ GII-21-01 | Redes de Ordenadores | 6 cr | FB u OB | prof. ¿?
+++++ GII-21-02 | Estadística | 6 cr | FB u OB | prof. ¿?
+++++ GII-21-03 | Bases de Datos I | 6 cr | FB u OB | prof. ¿?
+++++ GII-21-04 | Estructuras de Datos y Algoritmos I | 6 cr | FB u OB | prof. Manuel Masías
+++++ GII-21-05 | Matemática Numérica | 6 cr | FB u OB | prof. ¿?
++++ 2º - Semestre 2 | 30 créditos
+++++ GII-22-01 | Lenguajes de Programación | 6 cr | FB u OB | prof. ¿?
+++++ GII-22-02 | Sistemas Operativos | 6 cr | FB u OB | prof. ¿?
+++++ GII-22-03 | Bases de Datos II | 6 cr | FB u OB | prof. ¿?
+++++ GII-22-04 | Estructuras de Datos y Algoritmos II | 6 cr | FB u OB | prof. ¿?
+++++ GII-22-05 | Inglés II | 6 cr | FB u OB | prof. ¿?
+++ Curso 3º | 60 créditos
++++ 3º - Semestre 1 | 30 créditos | de las OP se elige 1
+++++ GII-31-01 | Ingeniería de Software I | 6 cr | FB u OB | prof. ¿?
+++++ GII-31-02 | Sistemas Distribuidos y Programación en Paralelo | 6 cr | FB u OB | prof. ¿?
+++++ GII-31-03 | Ética y Legislación Informática | 6 cr | FB u OB | prof. ¿?
+++++ GII-31-04 | Inglés III | 6 cr | FB u OB | prof. ¿?
+++++ GII-31-05 | Organización de Empresas | 6 cr | OP | prof. ¿?
+++++ GII-31-06 | Investigación de Mercados | 6 cr | OP | prof. ¿?
+++++ GII-31-07 | Teoría y Práctica de la Comunicación Visual | 6 cr | OP | prof. ¿?
+++++ GII-31-08 | Contabilidad I | 6 cr | OP | prof. ¿?
+++++ GII-31-09 | Laboratorio de Nuevas Tendencias en Tecnologías I | 6 cr | OP | prof. ¿?
++++ 3º - Semestre 2 | 30 créditos | de las OP se elige 1
+++++ GII-32-01 | Ingeniería de Software II | 6 cr | FB u OB | prof. ¿?
+++++ GII-32-02 | Dirección de Sistemas de Información | 6 cr | FB u OB | prof. ¿?
+++++ GII-32-03 | Seguridad Informática y Criptografía | 6 cr | FB u OB | prof. ¿?
+++++ GII-32-04 | Inglés IV | 6 cr | FB u OB | prof. ¿?
+++++ GII-32-05 | Recursos Humanos | 6 cr | OP | prof. ¿?
+++++ GII-32-06 | Marketing Estratégico y Operativo | 6 cr | OP | prof. ¿?
+++++ GII-32-07 | Sociedad de la Información y el Conocimiento | 6 cr | OP | prof. ¿?
+++++ GII-32-08 | Contabilidad II | 6 cr | OP | prof. ¿?
+++++ GII-32-09 | Laboratorio de Nuevas Tendencias en Tecnologías II | 6 cr | OP | prof. ¿?
+++ Curso 4º | 60 créditos
++++ 4º - Semestre 1 | 30 créditos | de las OP se elige 1
+++++ GII-41-01 | Practicum | 6 cr | PE | prof. ¿?
+++++ GII-41-02 | Programación Web I | 6 cr | FB u OB | prof. ¿?
+++++ GII-41-03 | Inteligencia Artificial | 6 cr | FB u OB | prof. ¿?
+++++ GII-41-04 | Proyectos | 6 cr | FB u OB | prof. ¿?
+++++ GII-41-05 | Automática y Control | 6 cr | OP | prof. ¿?
+++++ GII-41-06 | Marketing Digital y Medios Interactivos | 6 cr | OP | prof. ¿?
+++++ GII-41-07 | Animación Digital | 6 cr | OP | prof. ¿?
+++++ GII-41-08 | Matemáticas Financieras | 6 cr | OP | prof. ¿?
+++++ GII-41-09 | Taller de gestión de proyectos de software I | 6 cr | OP | prof. ¿?
++++ 4º - Semestre 2 | 30 créditos | de las OP se elige 1
+++++ GII-42-01 | Trabajo de Fin de Grado | 12 cr | TFG | prof. ¿?
+++++ GII-42-02 | Programación Web II | 6 cr | FB u OB | prof. ¿?
+++++ GII-42-03 | Economía de la Empresa y Emprendedores | 6 cr | FB u OB | prof. ¿?
+++++ GII-42-04 | Administración de la Producción y Logística | 6 cr | OP | prof. ¿?
+++++ GII-42-05 | Comunicación Corporativa e Institucional | 6 cr | OP | prof. ¿?
+++++ GII-42-06 | Creación de Productos Multimedia | 6 cr | OP | prof. ¿?
+++++ GII-42-07 | Análisis de Estados Financieros | 6 cr | OP | prof. ¿?
+++++ GII-42-08 | Taller de gestión de proyectos de software II | 6 cr | OP | prof. ¿?
+}
+}
+@endsalt

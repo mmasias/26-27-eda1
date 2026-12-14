@@ -1,0 +1,42 @@
+@startuml
+!pragma layout smetana
+title Metaárbol (el molde) y árbol de datos (lo que sale del molde)
+
+package "Metaárbol" {
+  object "Grado" as mG {
+    hijos = 4 Cursos
+  }
+  object "Curso" as mC {
+    hijos = 2 Semestres
+  }
+  object "Semestre" as mS {
+    hijos = 5..9 Asignaturas
+  }
+  object "Asignatura" as mA {
+    hijos = ninguno
+  }
+}
+
+package "Árbol de datos" {
+  object "Grado en Ingeniería Informática" as dG
+  object "Curso 2º" as dC
+  object "2º - Semestre 1" as dS
+  object "Estructuras de Datos y Algoritmos I" as dA {
+    codigo = "GII-21-04"
+    creditos = 6
+    profesor = "Manuel Masías"
+  }
+}
+
+mG -d-> mC
+mC -d-> mS
+mS -d-> mA
+dG -d-> dC
+dC -d-> dS
+dS -d-> dA
+
+dG .l.> mG : es un
+dC .l.> mC : es un
+dS .l.> mS : es un
+dA .l.> mA : es un
+@enduml
