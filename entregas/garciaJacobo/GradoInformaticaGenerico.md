@@ -2,31 +2,31 @@
 
 ## 1. Responsabilidad
 
-El objetivo de este modelo es representar el plan de estudios de cualquier grado universitario mediante un árbol.
+Mi objetivo es representar el plan de estudios de cualquier grado universitario mediante un árbol.
 
-El árbol organiza la información del grado en cursos, cuatrimestres y asignaturas. También permite agrupar las asignaturas optativas dentro de un nodo específico.
+Quiero organizar la información del grado en cursos, cuatrimestres y asignaturas. También quiero poder agrupar las asignaturas optativas dentro de un nodo específico.
 
-El modelo no establece un número fijo de cursos, cuatrimestres ni asignaturas, ya que cada grado puede tener una organización diferente.
+No voy a establecer un número fijo de cursos, cuatrimestres ni asignaturas, ya que cada grado puede tener una organización diferente.
 
-Se utilizará el grado de Ingeniería Informática como ejemplo para comprobar el funcionamiento del modelo.
+Utilizaré el grado de Ingeniería Informática como ejemplo para comprobar el funcionamiento de mi modelo.
 
 ## 2. Estructura de datos
 
-Se utilizará un árbol de varios hijos representado mediante la relación **primer hijo – siguiente hermano**.
+He decidido utilizar un árbol de varios hijos representado mediante la relación **primer hijo – siguiente hermano**.
 
 Cada nodo tendrá los siguientes atributos:
 
-- `nombre`: nombre del elemento representado.
-- `creditos`: número de créditos de la asignatura. En los demás tipos de nodos no se utiliza.
+- `nombre`: nombre del elemento que representa.
+- `creditos`: número de créditos de la asignatura. En los demás tipos de nodos no lo utilizaré.
 - `tipo`: indica si el nodo representa un grado, curso, cuatrimestre, asignatura o grupo de optativas.
 - `primerHijo`: referencia al primer hijo del nodo.
 - `siguienteHermano`: referencia al siguiente nodo que comparte el mismo padre.
 
-Todos los elementos utilizarán el mismo tipo de nodo.
+He decidido que todos los elementos utilicen el mismo tipo de nodo para simplificar la estructura.
 
 ## 3. Organización del árbol
 
-La organización será la siguiente:
+He establecido la siguiente organización:
 
 - **Raíz:** representa el grado universitario.
 - **Hijos de la raíz:** representan los cursos.
@@ -34,20 +34,22 @@ La organización será la siguiente:
 - **Hijos de cada cuatrimestre:** representan las asignaturas y, si existen, el nodo de optativas.
 - **Hijos del nodo de optativas:** representan las diferentes asignaturas optativas disponibles.
 
-Esta organización permite que cada grado tenga tantos cursos, cuatrimestres y asignaturas como necesite.
+Con esta organización consigo que cada grado pueda tener tantos cursos, cuatrimestres y asignaturas como necesite.
 
 ## 4. Tabla de decisiones de diseño
 
-| Qué necesitamos representar | Decisión tomada | Justificación | Alternativa descartada | Qué conlleva la decisión |
+| Qué necesito representar | Decisión que he tomado | Justificación | Alternativa que he descartado | Qué conlleva mi decisión |
 |---|---|---|---|---|
 | La organización del grado | Utilizar un árbol | La información está organizada por niveles y existe una relación entre los elementos. | Utilizar una lista | Es necesario recorrer el árbol para acceder a los diferentes niveles. |
-| Elementos con varios hijos | Utilizar primer hijo y siguiente hermano | Permite que un nodo tenga cualquier número de hijos. | Utilizar un árbol binario tradicional | Para acceder a los hijos puede ser necesario recorrer los hermanos. |
-| Los diferentes elementos del grado | Utilizar un único tipo de nodo | Todos los elementos comparten una estructura similar. | Crear una clase diferente para cada elemento | Es necesario utilizar el atributo `tipo` para distinguirlos. |
-| Las asignaturas optativas | Crear un nodo específico de optativas | Permite agrupar las diferentes opciones disponibles. | Colocar todas las optativas directamente en el cuatrimestre | Se añade un nivel más al árbol. |
-| La información de las asignaturas | Guardar nombre y créditos en el nodo | Permite conocer la información de cada asignatura individualmente. | Guardar los créditos únicamente en el cuatrimestre | No se podrían consultar fácilmente los créditos de cada asignatura. |
-| La cantidad de elementos | Permitir un número variable de nodos | Cada grado puede tener una cantidad diferente de cursos, cuatrimestres y asignaturas. | Establecer cantidades fijas | El árbol se construye según las necesidades de cada grado. |
+| Elementos con varios hijos | Utilizar primer hijo y siguiente hermano | Me permite que un nodo tenga cualquier número de hijos. | Utilizar un árbol binario tradicional | Para acceder a los hijos puede ser necesario recorrer los hermanos. |
+| Los diferentes elementos del grado | Utilizar un único tipo de nodo | Todos los elementos comparten una estructura similar. | Crear una clase diferente para cada elemento | Necesito utilizar el atributo `tipo` para distinguirlos. |
+| Las asignaturas optativas | Crear un nodo específico de optativas | Me permite agrupar las diferentes opciones disponibles. | Colocar todas las optativas directamente en el cuatrimestre | Añado un nivel más al árbol. |
+| La información de las asignaturas | Guardar nombre y créditos en el nodo | Puedo conocer la información de cada asignatura individualmente. | Guardar los créditos únicamente en el cuatrimestre | No podría consultar fácilmente los créditos de cada asignatura. |
+| La cantidad de elementos | Permitir un número variable de nodos | Cada grado puede tener una cantidad diferente de cursos, cuatrimestres y asignaturas. | Establecer cantidades fijas | Construyo el árbol según las necesidades de cada grado. |
 
 ## 5. Operaciones
+
+He definido las siguientes operaciones para trabajar con el árbol:
 
 - `añadirCurso()`: añade un curso como hijo del nodo raíz.
 - `añadirCuatrimestre()`: añade un cuatrimestre como hijo de un curso.
@@ -58,6 +60,8 @@ Esta organización permite que cada grado tenga tantos cursos, cuatrimestres y a
 
 ## 6. Invariantes
 
+Para mantener una organización correcta del árbol, establezco las siguientes condiciones:
+
 - La raíz del árbol siempre representa un grado universitario.
 - Los cursos dependen directamente del grado.
 - Los cuatrimestres dependen de un curso.
@@ -65,4 +69,48 @@ Esta organización permite que cada grado tenga tantos cursos, cuatrimestres y a
 - El nodo de optativas solamente agrupa asignaturas optativas.
 - Las asignaturas tienen nombre y número de créditos.
 - Todos los elementos utilizan la misma estructura de nodo.
-- No existe un límite fijo en el número de cursos, cuatrimestres o asignaturas.
+- No establezco un límite fijo en el número de cursos, cuatrimestres o asignaturas.
+- ## 7. Diagrama UML completo del árbol
+
+El siguiente diagrama representa un ejemplo del grado de Ingeniería Informática. En él se muestra cómo organizo el grado en cursos, cuatrimestres, asignaturas y optativas.
+
+```mermaid
+flowchart TB
+    G["Grado: Ingeniería Informática"]
+
+    G --> C1["1.º Curso"]
+    G --> C2["2.º Curso"]
+    G --> C3["3.º Curso"]
+    G --> C4["4.º Curso"]
+
+    C1 --> C11["1.º Cuatrimestre"]
+    C1 --> C12["2.º Cuatrimestre"]
+
+    C2 --> C21["1.º Cuatrimestre"]
+    C2 --> C22["2.º Cuatrimestre"]
+
+    C3 --> C31["1.º Cuatrimestre"]
+    C3 --> C32["2.º Cuatrimestre"]
+
+    C4 --> C41["1.º Cuatrimestre"]
+    C4 --> C42["2.º Cuatrimestre"]
+
+    C11 --> A1["Asignatura"]
+    C11 --> A2["Asignatura"]
+    C12 --> A3["Asignatura"]
+
+    C21 --> A4["Asignatura"]
+    C22 --> A5["Asignatura"]
+
+    C31 --> A6["Asignatura"]
+    C32 --> A7["Asignatura"]
+
+    C41 --> A8["Asignatura"]
+    C42 --> O["Optativas"]
+
+    O --> O1["Optativa 1"]
+    O --> O2["Optativa 2"]
+    O --> O3["Optativa 3"]
+```
+
+Todos los elementos del diagrama se representan utilizando el mismo tipo de nodo. Para conectarlos utilizo las referencias `primerHijo` y `siguienteHermano`.
