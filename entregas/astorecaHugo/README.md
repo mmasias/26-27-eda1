@@ -194,7 +194,7 @@ NodoArbol --> NodoArbol : siguienteHermano
 NodoArbol --> ElementoAcademico : dato
 
 @enduml
-```plantuml
+```
 
 ## 2.4. Explicación del diagrama
 
