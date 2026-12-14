@@ -1,0 +1,87 @@
+@startuml
+left to right direction
+skinparam rectangle {
+  BackgroundColor #FFFFFF
+  BorderColor #181818
+}
+skinparam packageStyle rectangle
+
+package "1º curso · S1" {
+  rectangle "Tecnología y Estructura de Ordenadores\n<size:10>1110</size>" as a1110
+  rectangle "Programación I\n<size:10>1120</size>" as a1120
+  rectangle "Introducción a la Gestión de Proyectos de Software\n<size:10>1130</size>" as a1130
+  rectangle "Matemática I\n<size:10>1140</size>" as a1140
+}
+package "1º curso · S2" {
+  rectangle "Matemática II\n<size:10>1210</size>" as a1210
+  rectangle "Programación II\n<size:10>1220</size>" as a1220
+  rectangle "Matemática Discreta\n<size:10>1240</size>" as a1240
+}
+package "2º curso · S1" {
+  rectangle "Redes de Ordenadores\n<size:10>2110</size>" as a2110
+  rectangle "Estadística\n<size:10>2120</size>" as a2120
+  rectangle "Bases de Datos I\n<size:10>2130</size>" as a2130
+  rectangle "Estructuras de Datos y Algoritmos I\n<size:10>2140</size>" as a2140
+  rectangle "Matemática Numérica\n<size:10>2150</size>" as a2150
+}
+package "2º curso · S2" {
+  rectangle "Lenguajes de Programación\n<size:10>2210</size>" as a2210
+  rectangle "Sistemas Operativos\n<size:10>2220</size>" as a2220
+  rectangle "Bases de Datos II\n<size:10>2230</size>" as a2230
+  rectangle "Estructuras de Datos y Algoritmos II\n<size:10>2240</size>" as a2240
+  rectangle "Inglés II\n<size:10>2250</size>" as a2250
+}
+package "3º curso · S1" {
+  rectangle "Ingeniería de Software I\n<size:10>3110</size>" as a3110
+  rectangle "Sistemas Distribuidos y Programación en Paralelo\n<size:10>3120</size>" as a3120
+  rectangle "Inglés III\n<size:10>3140</size>" as a3140
+  rectangle "Contabilidad I\n<size:10>3154</size>" as a3154
+  rectangle "Laboratorio de Nuevas Tendencias en Tecnologías I\n<size:10>3155</size>" as a3155
+}
+package "3º curso · S2" {
+  rectangle "Ingeniería de Software II\n<size:10>3210</size>" as a3210
+  rectangle "Seguridad Informática y Criptografía\n<size:10>3230</size>" as a3230
+  rectangle "Inglés IV\n<size:10>3240</size>" as a3240
+  rectangle "Contabilidad II\n<size:10>3254</size>" as a3254
+  rectangle "Laboratorio de Nuevas Tendencias en Tecnologías II\n<size:10>3255</size>" as a3255
+}
+package "4º curso · S1" {
+  rectangle "Programación Web I\n<size:10>4120</size>" as a4120
+  rectangle "Inteligencia Artificial\n<size:10>4130</size>" as a4130
+  rectangle "Proyectos\n<size:10>4140</size>" as a4140
+  rectangle "Taller de Gestión de Proyectos de Software I\n<size:10>4155</size>" as a4155
+}
+package "4º curso · S2" {
+  rectangle "Trabajo de Fin de Grado\n<size:10>4210</size>" as a4210
+  rectangle "Programación Web II\n<size:10>4220</size>" as a4220
+  rectangle "Taller de Gestión de Proyectos de Software II\n<size:10>4245</size>" as a4245
+}
+
+a1120 --> a1220
+a1220 --> a2140
+a2140 --> a2240
+a1220 --> a2210
+a1220 --> a3110
+a1140 --> a1210
+a1210 --> a2150
+a1140 --> a2120
+a1110 --> a2110
+a1110 --> a2220
+a2110 --> a3120
+a2220 --> a3120
+a2130 --> a2230
+a2130 --> a4120
+a4120 --> a4220
+a3110 --> a3210
+a1130 --> a4140
+a4140 --> a4210
+a3210 --> a4210
+a1240 --> a3230
+a1240 --> a4130
+a2240 --> a4130
+a2250 --> a3140
+a3140 --> a3240
+a3154 --> a3254
+a3155 --> a3255
+a4155 --> a4245
+@enduml

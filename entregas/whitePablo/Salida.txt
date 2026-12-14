@@ -1,0 +1,200 @@
+
+== 1. El plan: matriz de 4 cursos x 2 semestres ==
+Grado en Ingeniería Informática (UNEATLÁNTICO)
+  1º curso, semestre 1 (30 ECTS)
+    1110  Tecnología y Estructura de Ordenadores (6)
+    1120  Programación I (6)
+    1130  Introducción a la Gestión de Proyectos de Software (6)
+    1140  Matemática I (6)
+    1150  Física (6)
+  1º curso, semestre 2 (30 ECTS)
+    1210  Matemática II (6)
+    1220  Programación II (6)
+    1230  Tecnologías de la Información y Comunicación (6)
+    1240  Matemática Discreta (6)
+    1250  Lógica (6)
+  2º curso, semestre 1 (30 ECTS)
+    2110  Redes de Ordenadores (6)
+    2120  Estadística (6)
+    2130  Bases de Datos I (6)
+    2140  Estructuras de Datos y Algoritmos I (6)
+    2150  Matemática Numérica (6)
+  2º curso, semestre 2 (30 ECTS)
+    2210  Lenguajes de Programación (6)
+    2220  Sistemas Operativos (6)
+    2230  Bases de Datos II (6)
+    2240  Estructuras de Datos y Algoritmos II (6)
+    2250  Inglés II (6)
+  3º curso, semestre 1 (30 ECTS)
+    3110  Ingeniería de Software I (6)
+    3120  Sistemas Distribuidos y Programación en Paralelo (6)
+    3130  Ética y Legislación Informática (6)
+    3140  Inglés III (6)
+    Optativa I (6), elegir una:
+      3151  Organización de Empresas
+      3152  Investigación de Mercados
+      3153  Teoría y Práctica de la Comunicación Visual
+      3154  Contabilidad I
+      3155  Laboratorio de Nuevas Tendencias en Tecnologías I
+  3º curso, semestre 2 (30 ECTS)
+    3210  Ingeniería de Software II (6)
+    3220  Dirección de Sistemas de Información (6)
+    3230  Seguridad Informática y Criptografía (6)
+    3240  Inglés IV (6)
+    Optativa II (6), elegir una:
+      3251  Recursos Humanos
+      3252  Marketing Estratégico y Operativo
+      3253  Sociedad de la Información y el Conocimiento
+      3254  Contabilidad II
+      3255  Laboratorio de Nuevas Tendencias en Tecnologías II
+  4º curso, semestre 1 (30 ECTS)
+    4110  Practicum (6)
+    4120  Programación Web I (6)
+    4130  Inteligencia Artificial (6)
+    4140  Proyectos (6)
+    Optativa III (6), elegir una:
+      4151  Automática y Control
+      4152  Marketing Digital y Medios Interactivos
+      4153  Animación Digital
+      4154  Matemáticas Financieras
+      4155  Taller de Gestión de Proyectos de Software I
+  4º curso, semestre 2 (30 ECTS)
+    4210  Trabajo de Fin de Grado (12)
+    4220  Programación Web II (6)
+    4230  Economía de la Empresa y Emprendedores (6)
+    Optativa IV (6), elegir una:
+      4241  Administración de la Producción y Logística
+      4242  Comunicación Corporativa e Institucional
+      4243  Creación de Productos Multimedia
+      4244  Análisis de Estados Financieros
+      4245  Taller de Gestión de Proyectos de Software II
+  Total: 240 ECTS
+
+== 2. El catálogo: ABB por código ==
+  Asignaturas en el catálogo: 55
+  Altura cargando por medianas: 6 niveles
+  Altura si se cargara en el orden del plan: 55 niveles (degenera en lista)
+  buscar(2140) -> Estructuras de Datos y Algoritmos I [2140]
+  buscar(9999) -> null
+
+== 3. Las dependencias: grafo dirigido ==
+  55 asignaturas, 27 dependencias
+  Una matriz de adyacencia tendría 3025 celdas para 27 aristas (0.9 % ocupado)
+  ¿Plan sin ciclos? true
+
+  Antes del Trabajo de Fin de Grado hay que superar (DFS hacia atrás, con Pila):
+    - Programación I [1120]
+    - Introducción a la Gestión de Proyectos de Software [1130]
+    - Programación II [1220]
+    - Ingeniería de Software I [3110]
+    - Ingeniería de Software II [3210]
+    - Proyectos [4140]
+
+  Si no se supera Programación I, queda bloqueado (DFS hacia delante, con Pila):
+    - Programación II [1220]
+    - Estructuras de Datos y Algoritmos I [2140]
+    - Lenguajes de Programación [2210]
+    - Estructuras de Datos y Algoritmos II [2240]
+    - Ingeniería de Software I [3110]
+    - Ingeniería de Software II [3210]
+    - Inteligencia Artificial [4130]
+    - Trabajo de Fin de Grado [4210]
+
+  Orden mínimo de cursado (Kahn, con Cola):
+  Oleada 1: 31 asignaturas sin requisitos
+  Oleada 2: 1210 1220 2110 2120 2220 2230 3140 3230 3254 3255 4120 4140 4245
+  Oleada 3: 2140 2150 2210 3110 3120 3240 4220
+  Oleada 4: 2240 3210
+  Oleada 5: 4130 4210
+  Sin holgura: el plan las pone en el primer semestre posible (oleada = semestre del plan):
+    Matemática II [1210]: semestre 2 del plan, oleada 2
+    Programación II [1220]: semestre 2 del plan, oleada 2
+    Estructuras de Datos y Algoritmos I [2140]: semestre 3 del plan, oleada 3
+    Matemática Numérica [2150]: semestre 3 del plan, oleada 3
+    Estructuras de Datos y Algoritmos II [2240]: semestre 4 del plan, oleada 4
+
+== 4. Matrícula: casos límite ==
+  Ana ha superado 1º entero: 60 ECTS, media 6.95
+  Luis ha superado 1º salvo Programación I y II: 48 ECTS
+
+  > Ana se matricula de 2º S1
+    Ana: MATRICULADA Redes de Ordenadores [2110]
+    Ana: MATRICULADA Estadística [2120]
+    Ana: MATRICULADA Bases de Datos I [2130]
+    Ana: MATRICULADA Estructuras de Datos y Algoritmos I [2140]
+    Ana: MATRICULADA Matemática Numérica [2150]
+  > Requisito matriculado pero no superado
+    Ana: RECHAZADA Estructuras de Datos y Algoritmos II [2240], le falta superar Estructuras de Datos y Algoritmos I [2140]
+  > Código inexistente
+    Ana: RECHAZADA, no existe ninguna asignatura con código 9999
+  > Asignatura ya superada
+    Ana: RECHAZADA Programación I [1120], ya está superada
+  > Asignatura ya matriculada
+    Ana: RECHAZADA Bases de Datos I [2130], ya está matriculada
+  > Requisito suspendido
+    Luis: RECHAZADA Programación II [1220], le falta superar Programación I [1120]
+  > Requisito de un requisito
+    Luis: RECHAZADA Estructuras de Datos y Algoritmos I [2140], le falta superar Programación II [1220]
+  > Ana completa hasta el máximo de créditos
+    Ana: MATRICULADA Lenguajes de Programación [2210]
+    Ana: MATRICULADA Sistemas Operativos [2220]
+    Ana: MATRICULADA Inglés II [2250]
+    Ana: MATRICULADA Ética y Legislación Informática [3130]
+    Ana: MATRICULADA Dirección de Sistemas de Información [3220]
+  > Superar el máximo de créditos
+    Ana: RECHAZADA Organización de Empresas [3151], se iría a 66 ECTS y el máximo es 60
+  > Anular algo que no está matriculado
+    Luis: NO ANULADA Estructuras de Datos y Algoritmos I [2140], no estaba matriculado
+
+  Matrícula de Ana (60 ECTS):
+    - Redes de Ordenadores [2110]
+    - Estadística [2120]
+    - Bases de Datos I [2130]
+    - Estructuras de Datos y Algoritmos I [2140]
+    - Matemática Numérica [2150]
+    - Lenguajes de Programación [2210]
+    - Sistemas Operativos [2220]
+    - Inglés II [2250]
+    - Ética y Legislación Informática [3130]
+    - Dirección de Sistemas de Información [3220]
+
+== 5. Lista de espera de una optativa con cupo (Cola) ==
+  Laboratorio de Nuevas Tendencias en Tecnologías I [3155]: 2 plazas
+  > Llegan cuatro alumnos
+    Bea: MATRICULADA Laboratorio de Nuevas Tendencias en Tecnologías I [3155]
+    Carlos: MATRICULADA Laboratorio de Nuevas Tendencias en Tecnologías I [3155]
+    Dani: EN ESPERA Laboratorio de Nuevas Tendencias en Tecnologías I [3155], grupo lleno (2 plazas), puesto 1 de la cola
+    Eva: EN ESPERA Laboratorio de Nuevas Tendencias en Tecnologías I [3155], grupo lleno (2 plazas), puesto 2 de la cola
+  > Pedir plaza estando ya en la cola
+    Dani: RECHAZADA Laboratorio de Nuevas Tendencias en Tecnologías I [3155], ya está en su lista de espera
+  > Dos optativas del mismo bloque
+    Bea: RECHAZADA Organización de Empresas [3151], ya tiene otra asignatura del bloque Optativa I
+  > Salir de la cola por el medio
+    Dani: RENUNCIA a la espera de Laboratorio de Nuevas Tendencias en Tecnologías I [3155] (su entrada sigue en la cola hasta que le toque salir)
+  > Volver a la cola tras renunciar
+    Dani: RECHAZADA Laboratorio de Nuevas Tendencias en Tecnologías I [3155], renunció a esta lista de espera y no puede volver a ella este curso
+  > Se libera una plaza: la cola descarta a quien renunció
+    Bea: ANULADA Laboratorio de Nuevas Tendencias en Tecnologías I [3155]
+      sale de la cola Dani: había renunciado, se descarta
+      sale de la cola Eva: MATRICULADA
+  > Fran se pone a la cola y, mientras espera, coge otra del bloque
+    Fran: EN ESPERA Laboratorio de Nuevas Tendencias en Tecnologías I [3155], grupo lleno (2 plazas), puesto 1 de la cola
+    Fran: MATRICULADA Organización de Empresas [3151]
+  > Se libera otra plaza: quien ya no cumple se descarta
+    Carlos: ANULADA Laboratorio de Nuevas Tendencias en Tecnologías I [3155]
+      sale de la cola Fran: ya no cumple (ya tiene otra asignatura del bloque Optativa I), se descarta
+      cola vacía: la plaza queda libre (1/2)
+  Estado final: 1/2 plazas ocupadas, 0 en la cola
+
+== 6. Un plan mal cargado: ciclo en las dependencias ==
+  Se añade por error: EDA II -> Programación II
+  ¿Plan sin ciclos? false
+  No se pueden ordenar (forman el ciclo o dependen de él):
+    - Programación II [1220]
+    - Estructuras de Datos y Algoritmos I [2140]
+    - Lenguajes de Programación [2210]
+    - Estructuras de Datos y Algoritmos II [2240]
+    - Ingeniería de Software I [3110]
+    - Ingeniería de Software II [3210]
+    - Inteligencia Artificial [4130]
+    - Trabajo de Fin de Gra

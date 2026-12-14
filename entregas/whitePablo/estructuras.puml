@@ -1,0 +1,17 @@
+@startuml
+skinparam componentStyle rectangle
+
+component "**Grafo dirigido**\ndependencias entre asignaturas" as Grafo
+component "**Árbol (ABB)**\ncatálogo por código" as Arbol
+component "**Lista**\nexpediente, matrícula,\nasignaturas de un semestre,\nadmitidos de una optativa" as Lista
+component "**Pila**\nDFS: qué bloquea un suspenso\ny qué hay antes de una asignatura;\ninorden del catálogo" as Pila
+component "**Cola**\nlista de espera de una optativa;\nKahn: orden por oleadas;\ncarga por medianas y altura del ABB" as Cola
+component "**Matriz 4x2** (PRG1)\nplan: cursos x semestres" as Matriz
+
+Grafo --> Arbol : Restricción:\nConexo + Acíclico
+Arbol --> Lista : Restricción:\nGrado máx 2
+Lista --> Pila : Restricción:\nLIFO
+Lista --> Cola : Restricción:\nFIFO
+Matriz ..> Lista : cada celda\nguarda una
+
+@enduml
