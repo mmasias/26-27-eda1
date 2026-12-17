@@ -1,41 +1,129 @@
 @startuml
-title Plan de estudios - Grado en Ingeniería Informática
-top to bottom direction
+title Plan de estudios de un grado
 skinparam monochrome true
 skinparam shadowing false
-skinparam classAttributeIconSize 0
-skinparam ranksep 45
-hide methods
-hide empty members
 
-class Grado {
-  - codigo : String
-  - nombre : String
+object "grado : Grado" as grado {
+  codigo = "COD_GRADO"
+  nombre = "NOMBRE_GRADO"
+  version = n
+  creditosMinimosAnio = n
+  creditosMaximosAnio = n
+  creditosMinimosParcial = n
+  creditosMinimosPrimerAnio = n
+  maxMatriculasAsignatura = n
+  maxCreditosConvalidados = n
+  maxCreditosPendientesTFG = n
+  minCreditosPracticas = n
 }
 
-class Curso {
-  - codigo : String
-  - nombre : String
-  - numero : int
+object "c1 : Curso" as c1 {
+  numero = 1
 }
 
-class Semestre {
-  - codigo : String
-  - nombre : String
-  - numero : int
-  - creditosOptativos : int
+object "cN : Curso" as cN {
+  numero = N
 }
 
-class Asignatura {
-  - codigo : String
-  - nombre : String
-  - tipo : TipoAsignatura
-  - creditos : int
-  - codigosProfesor : String[]
+object "c1s1 : Semestre" as c1s1 {
+  numero = 1
+  creditosOptativos = 0..n
 }
 
+object "c1s2 : Semestre" as c1s2 {
+  numero = 2
+  creditosOptativos = 0..n
+}
 
-Grado "1" *-down- "4" Curso
-Curso "1" *-down- "2" Semestre
-Semestre "1" *-down- "1..*" Asignatura
+object "c1s1_aN : Asignatura" as a1n {
+  codigo = "COD_ASIGNATURA"
+  nombre = "NOMBRE_ASIGNATURA"
+  tipo = TIPO
+  creditos = n
+  plazasMaximas = n
+  listaEspera = Cola<codigoAlumno>
+}
+
+object "c1s2_aN : Asignatura" as a2n {
+  codigo = "COD_ASIGNATURA"
+  nombre = "NOMBRE_ASIGNATURA"
+  tipo = TIPO
+  creditos = n
+  plazasMaximas = n
+  listaEspera = Cola<codigoAlumno>
+}
+
+grado -d-> c1
+grado -d-> cN
+c1 -d-> c1s1
+c1 -d-> c1s2
+
+c1s1 -d-> a1n
+
+c1s2 -d-> a2n
+
+note right of cN
+  De 1 a N cursos según el grado (1..*).
+  Cada curso tiene la misma estructura
+  que el curso 1: dos semestres con
+  sus asignaturas.
+end note
+
+note bottom of c1s2
+  Cada semestre tiene 1..* asignaturas
+  (de a_1 a a_N).
+end note
+
+note right of grado
+  Límites de créditos (ECTS):
+  - Semestre: 30 créditos
+    (asignaturas no optativas + creditosOptativos)
+  - Curso: 60 créditos (2 semestres)
+  - Grado: 60 x N créditos
+    (240 si son 4 cursos)
+  - Asignatura: creditos > 0
+
+  Límite de alumnos:
+  - plazasMaximas > 0
+  - No se admiten más matrículas en la
+    asignatura cuando el número de alumnos
+    matriculados llega a plazasMaximas
+end note
+
+note left of grado
+  Políticas de matrícula:
+  1. Lista de espera: con las plazas llenas,
+     el alumno entra en listaEspera (Cola).
+     Si alguien anula, entra el primero.
+  2. Prioridad: los repetidores
+     (numeroMatricula > 1) ocupan plaza
+     antes que los de primera matrícula.
+  3. Pendientes primero: no se matriculan
+     asignaturas nuevas sin las básicas
+     suspendidas de cursos anteriores.
+  4. Créditos por año: entre
+     creditosMinimosAnio y creditosMaximosAnio
+     (creditosMinimosParcial a tiempo parcial).
+  5. TFG: solo si quedan como mucho
+     maxCreditosPendientesTFG por aprobar.
+     Prácticas: con al menos
+     minCreditosPracticas aprobados.
+end note
+
+note bottom of a1n
+  Políticas de carrera y del plan:
+  6. Permanencia: como mucho
+     maxMatriculasAsignatura matrículas por
+     asignatura, y creditosMinimosPrimerAnio
+     aprobados en el primer año.
+  7. Convocatorias: extraordinaria solo si
+     suspendió o no se presentó en ordinaria.
+     Lo aprobado no se vuelve a examinar.
+  8. Convalidaciones: como mucho
+     maxCreditosConvalidados reconocidos.
+  9. Códigos de asignatura únicos en el plan.
+  10. Con alumnos matriculados no se borran
+      asignaturas ni se cambian créditos:
+      se crea una nueva version del plan.
+end note
 @enduml
