@@ -1,0 +1,76 @@
+@startuml
+title Año académico de un alumno
+skinparam monochrome true
+skinparam shadowing false
+
+object "año : AñoAcademico" as anio {
+  anioInicio = AAAA
+  codigoAlumno = "COD_ALUMNO"
+}
+
+object "grado : GradoCursado" as grado {
+  codigoGrado = "COD_GRADO"
+}
+
+object "s1 : SemestreCursado" as s1 {
+  numero = 1
+}
+
+object "s2 : SemestreCursado" as s2 {
+  numero = 2
+}
+
+object "asig1_N : AsignaturaCursada" as a1n {
+  codigoAsignatura = "COD_ASIGNATURA"
+  numeroMatricula = 1..n
+  notaOrdinaria = 0..10 | -1
+  notaExtraordinaria = 0..10 | -1
+  estado = ESTADO
+}
+
+object "asig2_N : AsignaturaCursada" as a2n {
+  codigoAsignatura = "COD_ASIGNATURA"
+  numeroMatricula = 1..n
+  notaOrdinaria = 0..10 | -1
+  notaExtraordinaria = 0..10 | -1
+  estado = ESTADO
+}
+
+anio -d-> grado
+grado -d-> s1
+grado -d-> s2
+
+s1 -d-> a1n
+
+s2 -d-> a2n
+
+note right of grado
+  Normalmente cuelga un solo grado.
+  Se mantiene como nivel propio porque
+  un alumno con doble grado tendría dos.
+end note
+
+note bottom of s2
+  Cada semestre tiene 0..* asignaturas
+  (de asig_1 a asig_N): si el alumno solo
+  se matricula en un semestre, el otro queda vacío.
+end note
+
+note left of anio
+  Reglas de coherencia del expediente:
+  1. Nota -1 = sin nota. Cualquier otra
+     nota está entre 0 y 10.
+  2. El estado sale de la nota:
+     5 o más = APROBADA, menos de 5 = SUSPENSA.
+  3. numeroMatricula es consecutivo por
+     asignatura (1, 2, 3...) sin saltos.
+  4. Cada anioInicio es mayor que el del
+     año anterior del alumno (sin repetir).
+  5. Una asignatura no se repite en el
+     mismo año.
+  6. El semestre coincide con el que
+     indica el plan para esa asignatura.
+  7. codigoAsignatura existe en el plan
+     de codigoGrado.
+end note
+@enduml
