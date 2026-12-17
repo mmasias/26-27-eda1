@@ -1,34 +1,62 @@
-@startwbs
+@startuml
+title Año académico de un alumno
 skinparam monochrome true
 skinparam shadowing false
 
-* Año académico de un alumno
-**:AnioCurso
---
-anioInicio : int
-codigoAlumno : String;
-***:GradoCursado (1)
---
-codigoGrado : String;
-****:SemestreCursado 1
---
-numero : int;
-*****:AsignaturaCursada (1..*)
---
-codigoAsignatura : String
-numeroMatricula : int
-notaOrdinaria : double
-notaExtraordinaria : double
-estado : EstadoAsignatura;
-****:SemestreCursado 2
---
-numero : int;
-*****:AsignaturaCursada (1..*)
---
-codigoAsignatura : String
-numeroMatricula : int
-notaOrdinaria : double
-notaExtraordinaria : double
-estado : EstadoAsignatura;
+object "año : AñoAcademico" as anio {
+  anioInicio = AAAA
+  codigoAlumno = "COD_ALUMNO"
+}
 
-@endwbs
+object "grado : GradoCursado" as grado {
+  codigoGrado = "COD_GRADO"
+}
+
+object "s1 : SemestreCursado" as s1 {
+  numero = 1
+}
+
+object "s2 : SemestreCursado" as s2 {
+  numero = 2
+}
+
+
+
+object "asig1_N : AsignaturaCursada" as a1n {
+  codigoAsignatura = "COD_ASIGNATURA"
+  numeroMatricula = 1..n
+  notaOrdinaria = 0..10 | -1
+  notaExtraordinaria = 0..10 | -1
+  estado = ESTADO
+}
+
+
+
+object "asig2_N : AsignaturaCursada" as a2n {
+  codigoAsignatura = "COD_ASIGNATURA"
+  numeroMatricula = 1..n
+  notaOrdinaria = 0..10 | -1
+  notaExtraordinaria = 0..10 | -1
+  estado = ESTADO
+}
+
+anio -d-> grado
+grado -d-> s1
+grado -d-> s2
+
+s1 -d-> a1n
+
+s2 -d-> a2n
+
+note right of grado
+  Normalmente cuelga un solo grado.
+  Se mantiene como nivel propio porque
+  un alumno con doble grado tendría dos.
+end note
+
+note bottom of s2
+  Cada semestre tiene 0..* asignaturas
+  (de asig_1 a asig_N): si el alumno solo
+  se matricula en un semestre, el otro queda vacío.
+end note
+@enduml
